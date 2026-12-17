@@ -162,11 +162,11 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 ## Progress
 
 - [x] 1. Test set and baselines
-- [ ] 2. Index and keyword search
+- [x] 2. Index and keyword search
 - [ ] 3. Vector and combined search
 - [ ] 4. MCP server
 - [ ] 5. Cited answers
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 2, not started until Mahad says so. **Next action:** start Postgres with pgvector in Docker, then design the two tables: function bodies by content hash, and each commit's functions mapped to bodies.
+**Current stage:** 3, not started until Mahad says so. **Next action:** pin a `nomic-ai/CodeRankEmbed` revision, embed 100 Flask function bodies, and tell Mahad the projected time for all 2,751 distinct bodies before embedding everything.
