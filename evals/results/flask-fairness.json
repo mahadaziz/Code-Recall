@@ -1,0 +1,28 @@
+{
+  "command": "uv run python -m evals.build flask --marks",
+  "date": "2026-12-17T23:01:36+00:00",
+  "code_recall_commit": "d5236e3b60338856de7ceb14d01379edf1171e2c",
+  "code_recall_uncommitted_changes": false,
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": null,
+  "marked": 50,
+  "unfair": 11,
+  "unfair_share": 0.22,
+  "unfair_numbers": [
+    7,
+    22,
+    25,
+    27,
+    29,
+    34,
+    41,
+    42,
+    43,
+    45,
+    49
+  ],
+  "marked_by": [
+    "Mahad"
+  ]
+}
