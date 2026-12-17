@@ -161,7 +161,7 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 
 ## Progress
 
-- [ ] 1. Test set and baselines
+- [x] 1. Test set and baselines
 - [ ] 2. Index and keyword search
 - [ ] 3. Vector and combined search
 - [ ] 4. MCP server
@@ -169,4 +169,4 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 1. **Next action:** set up the project with `uv`, then write the parser and its tests.
+**Current stage:** 2, not started until Mahad says so. **Next action:** start Postgres with pgvector in Docker, then design the two tables: function bodies by content hash, and each commit's functions mapped to bodies.
