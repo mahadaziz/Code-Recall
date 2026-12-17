@@ -54,7 +54,7 @@ A question is a real commit message. The right answer is the set of functions th
 **Scrapy is off limits until stage 7.** Don't compute, print or look at any score on it before then. Once its final score is seen, nothing gets tuned again.
 
 **Keep a commit when all of these hold:**
-- Not a merge, reachable from the pinned commit, dated 2015-01-01 or later, author isn't a bot.
+- Not a merge, reachable from the pinned commit, dated 2015-01-01 or later (committer date), author isn't a bot.
 - With `--no-renames`, it touches 1 to 3 source files, and its subject line has at least 4 words.
 - The subject has none of these words: typo(s), format(ting), black, flake8, lint, style, bump, release, version, changelog, doc(s), docstring(s), documentation, whitespace, pre-commit, pyupgrade, import(s), typing, annotation(s), mypy, type hint(s), spelling, grammar, wording, revert, cleanup, clean up.
 - It changed or removed 1 to 5 functions that already existed in the parent.
