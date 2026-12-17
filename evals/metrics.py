@@ -21,7 +21,15 @@ def recall_at_k(ranked: list[str], relevant: set[str], k: int) -> float:
     >>> recall_at_k(["a", "x", "b"], {"a", "b"}, k=2)
     0.5
     """
-    raise NotImplementedError("Mahad writes this one")
+    seen = set()
+    found = 0
+    for i, id in enumerate(ranked):
+        if i >= k:
+            break
+        if id in relevant and id not in seen:
+            found += 1
+            seen.add(id)
+    return found / len(relevant) if relevant else 0.0
 
 
 def reciprocal_rank(ranked: list[str], relevant: set[str]) -> float:
@@ -33,7 +41,10 @@ def reciprocal_rank(ranked: list[str], relevant: set[str]) -> float:
     >>> reciprocal_rank(["x", "y", "a"], {"a", "b"})
     0.3333333333333333
     """
-    raise NotImplementedError("Mahad writes this one")
+    for i, id in enumerate(ranked):
+        if id in relevant:
+            return 1.0 / (i + 1)
+    return 0.0
 
 
 def p95(values: list[float]) -> float:
