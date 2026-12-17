@@ -1,23 +1,20 @@
-"""Keyword search over one commit's stored functions.
+"""Keyword search over one commit's stored functions, with BM25 computed in Python.
 
-Two ways to rank, over the same stored tokens (see store.code_tokens) and the
-same query tokens (see query_tokens):
+A query token adds more to a function's score when it is rare among the
+commit's functions, when it appears often in the function, and when the
+function is short. Code is split into tokens by store.code_tokens and the query
+by query_tokens, so a query for "session" finds both open_session and openSession.
 
-- BM25, computed in Python. A query word adds more to a function's score when
-  it is rare among the commit's functions, when it appears often in the
-  function, and when the function is short.
-- Postgres full-text search, ranked by ts_rank. It counts how often query words
-  appear, but not how rare they are.
+Search returns every function at the commit, best match first. Ties keep file order.
 
-Both return every function at the commit, best match first. Ties keep file order.
+Postgres full-text search (ts_rank) was scored too and tied with BM25 on Flask;
+see docs/decisions.md.
 """
 
 import math
 import re
 from collections import Counter
 from dataclasses import dataclass
-
-import psycopg
 
 from code_recall.store import StoredFunction, split_identifier
 
@@ -111,19 +108,3 @@ class Bm25:
         ]
         # Python's sort is stable, even with reverse=True, so ties keep file order.
         return sorted(hits, key=lambda hit: hit.score, reverse=True)
-
-
-def postgres_search(conn: psycopg.Connection, commit: str, query: str) -> list[Hit]:
-    """Rank the commit's functions with Postgres's ts_rank. Any query token can match."""
-    # Query tokens hold only [a-z0-9_], so they go into a tsquery without escaping.
-    tsquery = " | ".join(f"'{token}'" for token in query_tokens(query))
-    rows = conn.execute(
-        """
-        SELECT f.path, f.qualname, f.start_line, f.end_line, ts_rank(b.tsv, %s::tsquery) AS score
-        FROM functions f JOIN bodies b ON b.hash = f.body_hash
-        WHERE f.commit_hash = %s
-        ORDER BY score DESC, f.position
-        """,
-        (tsquery, commit),
-    ).fetchall()
-    return [Hit(*row) for row in rows]

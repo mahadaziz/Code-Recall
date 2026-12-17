@@ -12,7 +12,7 @@ scores to evals/results/<repo>-search.json.
 
 Search time covers one query on a commit that is already indexed. For BM25, the
 word counts are built once per commit before the clock starts, as a server
-would at startup. For Postgres, it includes the round trip to the database.
+would at startup.
 """
 
 import argparse
@@ -22,11 +22,9 @@ import statistics
 import sys
 import time
 
-import psycopg
-
 from code_recall import store
 from code_recall.parse import Function
-from code_recall.search import Bm25, postgres_search, query_words
+from code_recall.search import Bm25, query_words
 from evals.baselines import grep_rank, random_rank
 from evals.build import (
     RESULTS,
@@ -43,9 +41,9 @@ K = 5
 RANDOM_SEED = 0
 BOOTSTRAP_SEED = 0
 BOOTSTRAP_RESAMPLES = 10_000
-METHODS = ["random", "grep", "postgres", "bm25"]
+METHODS = ["random", "grep", "bm25"]
 # Each pair (a, b) reports how much higher a's recall@5 is than b's.
-COMPARISONS = [("bm25", "postgres"), ("bm25", "grep")]
+COMPARISONS = [("bm25", "grep")]
 
 
 def names_a_function(subject: str, answers: list[str]) -> bool:
@@ -82,10 +80,8 @@ def compare(rows: list[dict], a: str, b: str) -> dict:
 def score_question(
     subject: str,
     relevant: set[str],
-    parent: str,
     functions: list[Function],
     stored: list[store.StoredFunction],
-    conn: psycopg.Connection,
     rng: random.Random,
 ) -> dict:
     """Rank the parent commit's functions with every method and score each ranking."""
@@ -94,7 +90,6 @@ def score_question(
     methods = {
         "random": lambda: random_rank(functions, rng),
         "grep": lambda: grep_rank(functions, query_words(subject)),
-        "postgres": lambda: postgres_search(conn, parent, subject),
         "bm25": lambda: bm25.search(subject),
     }
     assert list(methods) == METHODS
@@ -151,7 +146,7 @@ def main() -> None:
                 checked_sources.add(f.source)
 
         row = {"commit": q["commit"], "names_a_function": names_a_function(subject, q["answers"])}
-        row.update(score_question(subject, relevant, parent, functions, stored, conn, rng))
+        row.update(score_question(subject, relevant, functions, stored, rng))
         rows.append(row)
         if number % 50 == 0:
             print(f"{number} of {len(questions)} questions scored", file=sys.stderr)

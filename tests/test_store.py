@@ -65,13 +65,6 @@ def test_code_tokens_keep_the_whole_identifier_and_its_parts():
     assert store.code_tokens("Session session") == ["session", "session"]
 
 
-def test_tsvector_text_counts_repeats_by_position():
-    assert store.tsvector_text(["open_session", "open", "open"]) == (
-        "'open_session':1 'open':2 'open':3"
-    )
-    assert store.tsvector_text(["ok", "x" * 3000]) == "'ok':1"
-
-
 def test_indexing_a_second_commit_stores_only_the_bodies_that_changed(db, tiny_repo):
     first = tiny_repo.commit("Start", {"app/sessions.py": FIRST})
     second = tiny_repo.commit("Reset modified after saving", {"app/sessions.py": SECOND})

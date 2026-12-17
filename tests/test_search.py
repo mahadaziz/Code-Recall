@@ -4,7 +4,7 @@ import pytest
 
 from code_recall import store
 from code_recall.parse import Function
-from code_recall.search import Bm25, postgres_search, query_tokens, query_words
+from code_recall.search import Bm25, query_tokens, query_words
 
 
 def functions(**sources: str) -> list[Function]:
@@ -88,33 +88,15 @@ def test_bm25_keeps_file_order_for_ties():
     assert [h.qualname for h in hits] == ["one", "two", "three", "four"]
 
 
-def test_postgres_ignores_how_rare_a_word_is(db):
-    store.index_commit(db, "c1", COMMON_VS_RARE)
-    hits = postgres_search(db, "c1", "app cookie")
-    # ts_rank counts the five "app"s in `one` and doesn't care that most functions have it.
-    assert hits[0].qualname == "one"
+def test_a_query_of_only_common_words_keeps_file_order():
+    assert query_words("Fix it for the") == []
+    hits = Bm25(stored(COMMON_VS_RARE)).search("Fix it for the")
+    assert [h.qualname for h in hits] == ["one", "two", "three", "four"]
+    assert all(h.score == 0 for h in hits)
 
 
-def test_postgres_ranks_the_whole_name_above_its_parts_alone(db):
-    store.index_commit(db, "c1", SNAKE_CASE)
-    hits = postgres_search(db, "c1", "open_session")
-    assert [h.qualname for h in hits] == ["open_session", "start"]
-    assert hits[0].score > hits[1].score > 0
-
-
-def test_postgres_searches_one_commit_and_keeps_file_order_for_ties(db):
+def test_search_over_stored_functions_sees_one_commit(db):
     store.index_commit(db, "c1", COMMON_VS_RARE)
     store.index_commit(db, "c2", SNAKE_CASE)
-    hits = postgres_search(db, "c1", "nothing matches this")
-    assert [h.qualname for h in hits] == ["one", "two", "three", "four"]
-
-
-def test_a_query_of_only_common_words_keeps_file_order(db):
-    assert query_words("Fix it for the") == []
-    store.index_commit(db, "c1", COMMON_VS_RARE)
-    for hits in [
-        postgres_search(db, "c1", "Fix it for the"),
-        Bm25(stored(COMMON_VS_RARE)).search("Fix it for the"),
-    ]:
-        assert [h.qualname for h in hits] == ["one", "two", "three", "four"]
-        assert all(h.score == 0 for h in hits)
+    hits = Bm25(store.load_functions(db, "c2")).search("open_session")
+    assert [h.id for h in hits] == ["m.py::open_session", "m.py::start"]

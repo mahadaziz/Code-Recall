@@ -27,8 +27,7 @@ TABLES = """
 CREATE TABLE IF NOT EXISTS bodies (
     hash   text PRIMARY KEY,  -- SHA-256 of the source
     source text NOT NULL,     -- the function's text, decorators included
-    tokens text[] NOT NULL,   -- code_tokens(source)
-    tsv    tsvector NOT NULL  -- the same tokens at their positions, for Postgres full-text search
+    tokens text[] NOT NULL    -- code_tokens(source)
 );
 CREATE TABLE IF NOT EXISTS functions (
     commit_hash text NOT NULL,
@@ -46,8 +45,6 @@ IDENTIFIER = re.compile(r"[A-Za-z0-9_]+")
 # One part of an identifier: a run of capitals not followed by a lowercase letter
 # ("HTTP" in "HTTPServer"), a lowercase word with an optional capital first, or digits.
 PART = re.compile(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+")
-# Postgres refuses longer words in a tsvector.
-MAX_TSVECTOR_WORD = 2047
 
 
 def split_identifier(word: str) -> list[str]:
@@ -69,19 +66,6 @@ def code_tokens(text: str) -> list[str]:
         if parts != [whole]:
             tokens.extend(parts)
     return tokens
-
-
-def tsvector_text(tokens: list[str]) -> str:
-    """The tokens written as a Postgres tsvector, each at its position, so that
-    Postgres can count repeats.
-
-    Written by hand because Postgres's own word splitter would turn open_session
-    into "open" and "session" and lose the whole name. Tokens hold only
-    [a-z0-9_], so they need no escaping.
-    """
-    return " ".join(
-        f"'{token}':{i}" for i, token in enumerate(tokens, 1) if len(token) <= MAX_TSVECTOR_WORD
-    )
 
 
 def body_hash(source: str) -> str:
@@ -138,17 +122,14 @@ def index_commit(conn: psycopg.Connection, commit: str, functions: list[Function
             if h not in known:
                 new_bodies[h] = f.source
 
-        body_rows = []
-        for h, source in new_bodies.items():
-            tokens = code_tokens(source)
-            body_rows.append((h, source, tokens, tsvector_text(tokens)))
+        body_rows = [(h, source, code_tokens(source)) for h, source in new_bodies.items()]
         function_rows = [
             (commit, position, f.path, f.qualname, f.start, f.end, h)
             for position, (f, h) in enumerate(zip(functions, hashes))
         ]
         with conn.cursor() as cur:
             cur.executemany(
-                "INSERT INTO bodies (hash, source, tokens, tsv) VALUES (%s, %s, %s, %s::tsvector)",
+                "INSERT INTO bodies (hash, source, tokens) VALUES (%s, %s, %s)",
                 body_rows,
             )
             cur.executemany(
