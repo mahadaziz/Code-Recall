@@ -82,7 +82,7 @@ A question is a real commit message. The right answer is the set of functions th
 - Query words are runs of `[a-z0-9_]` in the lowercased subject, at least 2 characters long, without repeats or common words.
 - Common words: a add added adds all allow allows also an and are as at be by do does don fix fixed fixes for from if in into is it its make makes more new no not now of on only or remove removed s t that the this to use used using when with.
 - Grep-style ranks functions by how many distinct query words appear anywhere in their lowercased text, and breaks ties by file order.
-- BM25 uses k1=1.2 and b=0.75, and drops the same common words from the query. It indexes each identifier whole and split.
+- BM25 uses k1=1.2 and b=0.75, and drops the same common words from the query. It indexes each identifier whole and split. BM25 splits query words the same way as code, and the parts follow the same query rules.
 
 **Unfair questions stay in.** Report their share, but never drop a question after seeing scores.
 
