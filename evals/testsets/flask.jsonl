@@ -1,0 +1,383 @@
+{"commit": "61263e08f9c763a6c2b3fec6428c972dea2f7cad", "parent": "1ba6c2248d0a2d7a191c6b3b9a9a92c10c688236", "answers": ["flask/json.py::JSONEncoder.default"]}
+{"commit": "eccee36964832577aad8d8a3108b7f39958ba8b0", "parent": "a45fce84960e3b97fe3ecc2f11de1ba613b8c5c4", "answers": ["flask/app.py::Flask.before_request"]}
+{"commit": "6a2524634dec3a7bc71a8b7076ab937d77253c6a", "parent": "eccee36964832577aad8d8a3108b7f39958ba8b0", "answers": ["flask/app.py::Flask.teardown_request", "flask/app.py::Flask.teardown_appcontext"]}
+{"commit": "fe6bcffdad73fc8f683dadf1a86229fdfd3a571c", "parent": "6a2524634dec3a7bc71a8b7076ab937d77253c6a", "answers": ["flask/app.py::Flask.before_first_request"]}
+{"commit": "29f7c10a5dea499f64188e29a4e08161dbf14eff", "parent": "f0b4b99930595f164c42f53ad9968071ad99c220", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "5d3e7b737c834595735cbeb81077739dd950f396", "parent": "3740ae492fa4a953abb86fefd025fe12f33fea92", "answers": ["flask/wrappers.py::Request.on_json_loading_failed"]}
+{"commit": "82b7983b2a0262645dd4dcb72c441b7affa816be", "parent": "5d3e7b737c834595735cbeb81077739dd950f396", "answers": ["flask/wrappers.py::Request.on_json_loading_failed"]}
+{"commit": "19df249c8907d79d58b8c9dc5fa5cea6e40ad2e7", "parent": "82b7983b2a0262645dd4dcb72c441b7affa816be", "answers": ["flask/wrappers.py::Request.on_json_loading_failed"]}
+{"commit": "1cd9e91810fcfc3b3ca4e8c157593af28de427d6", "parent": "290c371eb1d0a140203cffce6f270b3cca6783dc", "answers": ["flask/wrappers.py::Request.on_json_loading_failed"]}
+{"commit": "94a3968d69c30c54ea60939a5a84c5bac33601bb", "parent": "0748e2daac32ad3c897dddcb1a5363c0b3d9be05", "answers": ["flask/helpers.py::_PackageBoundObject._get_static_url_path"]}
+{"commit": "ec0d208bc14c49c611ae05d391b1edb35af854c7", "parent": "ec5811d0a15dc5ca2c5f231ac6aa79f9a107776e", "answers": ["flask/app.py::Flask.do_teardown_request", "flask/app.py::Flask.do_teardown_appcontext", "flask/ctx.py::AppContext.pop", "flask/ctx.py::RequestContext.pop"]}
+{"commit": "08ac3aa4e3739e20d385c4c2973893945f228470", "parent": "dac45f6c5d2dc69a59561dc70579cc16a980bd21", "answers": ["flask/app.py::Flask.create_jinja_environment"]}
+{"commit": "eae48d97b085626c1860a900a27ff63c439e0edb", "parent": "dac45f6c5d2dc69a59561dc70579cc16a980bd21", "answers": ["flask/app.py::Flask.__init__", "flask/app.py::Flask._register_error_handler", "flask/app.py::Flask.handle_http_exception", "flask/app.py::Flask.handle_user_exception"]}
+{"commit": "7126a22334c881101b5c5f8bdc00d008cb7229aa", "parent": "eae48d97b085626c1860a900a27ff63c439e0edb", "answers": ["flask/app.py::ExceptionHandlerDict.__init__", "flask/app.py::ExceptionHandlerDict.__contains__", "flask/app.py::ExceptionHandlerDict.__getitem__", "flask/app.py::ExceptionHandlerDict.__setitem__"]}
+{"commit": "a6c6cc18f5eab148cb15a65fe6543fb5f1272765", "parent": "7126a22334c881101b5c5f8bdc00d008cb7229aa", "answers": ["flask/app.py::get_http_code", "flask/app.py::ExceptionHandlerDict.get_class"]}
+{"commit": "aa4700c276999a002bd6ddf8c7d35993429ec2d7", "parent": "a6c6cc18f5eab148cb15a65fe6543fb5f1272765", "answers": ["flask/app.py::Flask._register_error_handler"]}
+{"commit": "0e44cca8e32f17e78f73a127ebe8d8c627c3fe13", "parent": "aa4700c276999a002bd6ddf8c7d35993429ec2d7", "answers": ["flask/app.py::Flask._register_error_handler", "flask/app.py::Flask.handle_exception"]}
+{"commit": "b31252db55cfac4605ad917d34eaa55fff248a38", "parent": "8c054f04b87dc7d713495d91fdb4d52bdef0e643", "answers": ["flask/app.py::Flask._get_exc_class_and_code", "flask/app.py::Flask._find_error_handler"]}
+{"commit": "7d506f2408520ecb21025f93d9ece00431004501", "parent": "aed464b92bbd9bddba2684304c141b9d65b7d01e", "answers": ["flask/app.py::Flask._find_error_handler"]}
+{"commit": "1b7fad37167095f4c1981ed7987254ff5c6de6c0", "parent": "aaebe9fe252454a319de1f0e583d0e5a8635e399", "answers": ["flask/logging.py::create_logger"]}
+{"commit": "2de525c720bea58c088decedd89bab5914e39a7e", "parent": "73c833568d33c3a270434b590cfe7355a757ee3a", "answers": ["flask/config.py::Config.from_pyfile"]}
+{"commit": "348bf52188b9f7bef1096d8fe70edf2e62ea04a8", "parent": "0d19fa0a061d91f0a6fec5cc60af4a4c1b46aa9b", "answers": ["flask/app.py::Flask._find_error_handler"]}
+{"commit": "967907ee81cbc671cd8982bdc02a9d3335fdde11", "parent": "1fbeb337c467a2be0f999606373fd1ba0e200908", "answers": ["flask/templating.py::_render"]}
+{"commit": "883f82f2617f893d024b3fcee8fd9bbe0b0d9341", "parent": "eae37b575d2106ae80edea823d50c0e4ebfebec3", "answers": ["flask/templating.py::_render"]}
+{"commit": "5e12748d0efb5fc3d1f6a68d7bf05fd8980a2fd4", "parent": "883f82f2617f893d024b3fcee8fd9bbe0b0d9341", "answers": ["flask/templating.py::_render"]}
+{"commit": "6af9690ae9800f5a6074c70498cba4b26335ec72", "parent": "87222087b333c4f9ccc665e787fdf304cabeba73", "answers": ["flask/app.py::Flask.modules"]}
+{"commit": "99c99c4c16b1327288fd76c44bc8635a1de452bc", "parent": "e4f635f8d7bade2dbd8b7e3e8be6df41e058c797", "answers": ["flask/app.py::Flask.select_jinja_autoescape", "flask/templating.py::render_template_string"]}
+{"commit": "011b129b6bc615c7a24de626dd63b6a311fa6ce6", "parent": "db09c6798eb4304aa3e6e937517bf94acd449c8f", "answers": ["flask/app.py::Flask.add_url_rule"]}
+{"commit": "93fe1d54bd44b190aa0f58990bc397bf22324452", "parent": "671c1ee0022ebc561a86e7c18ba97b2b81c24ead", "answers": ["flask/helpers.py::url_for"]}
+{"commit": "5da31f8af36012a4f76c3bd0d536ae107e0519b5", "parent": "d734baf176aa0a68c0b483741c286d8374138580", "answers": ["flask/app.py::Flask.handle_url_build_error"]}
+{"commit": "b3767ae59f8d916333ebc2cc04d962fa33f76580", "parent": "c8f19f0afc8d49a68ec969097e6127d17706b6dc", "answers": ["flask/_compat.py::with_metaclass"]}
+{"commit": "5505827a4bd759a24696258983ec14c768358af8", "parent": "04a3eeee3b02a16ba94882790839dfe2d526ad84", "answers": ["flask/app.py::Flask.add_url_rule"]}
+{"commit": "d526932a09557be4aff6d27261cabb7c5c5ebb8d", "parent": "1ac4156016a578fdf439ac69bc39b9c6687ea9f9", "answers": ["flask/helpers.py::_PackageBoundObject.get_send_file_max_age", "flask/sessions.py::total_seconds"]}
+{"commit": "daa3f272da477470d23481d409d54f989136ac32", "parent": "6a6a6d87c2aea5db42ca00c3d6bdd9c36fe80ddf", "answers": ["flask/app.py::Flask.test_request_context", "flask/testing.py::make_test_environ_builder"]}
+{"commit": "952a6c8989137bb0c44adaf37df0227b8e426a75", "parent": "f17e6061fcffdc290f615d3fdc9d949e9e719574", "answers": ["flask/app.py::Flask.run", "flask/cli.py::run_command"]}
+{"commit": "edb65cc0f056bdfb201531066976e1cb8a90ad1f", "parent": "f17e6061fcffdc290f615d3fdc9d949e9e719574", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9", "parent": "f17e6061fcffdc290f615d3fdc9d949e9e719574", "answers": ["flask/json.py::jsonify"]}
+{"commit": "a4df0fbb397e13bd7c6475dbde5f44727474c3c7", "parent": "e7367c9bbf7187d1e3650093fd4aaf96d879a331", "answers": ["flask/ctx.py::_AppCtxGlobals.setdefault"]}
+{"commit": "cc536c8a7b6f61fedb2d0cb1abdd643d8e987afe", "parent": "9a80fe691dfd46664a39edf983332b99a71766d1", "answers": ["flask/helpers.py::stream_with_context"]}
+{"commit": "9f1be8e795ace494018689c87d8a5e5601313e4d", "parent": "d3d8a4694a9c1601e213d6b5f27fab34615609b7", "answers": ["flask/helpers.py::send_from_directory"]}
+{"commit": "2bf477cfeafd87c69b88e1ec58b5eb67abf756e2", "parent": "0690ce18c276e5c0fd364663d14df6898d5e5ff4", "answers": ["flask/json.py::jsonify"]}
+{"commit": "88500f5cc709e2e931e6547ed9b58033a50215a8", "parent": "8011e1de28c82e5ab5c9727d10bcba997e8254ce", "answers": ["flask/app.py::Flask.__init__"]}
+{"commit": "6aee9f6d77e0696bd570d6095445d73c48539f8a", "parent": "883cb7cedcc23efbb7e73f8884df8f406e452541", "answers": ["flask/helpers.py::url_for"]}
+{"commit": "96ec24f6e0ff77a24d0151afe20ec7c97118019f", "parent": "883cb7cedcc23efbb7e73f8884df8f406e452541", "answers": ["flask/templating.py::DispatchingJinjaLoader.get_source"]}
+{"commit": "bdbca923ef26424f605b4c744131512a5edb0f1e", "parent": "883cb7cedcc23efbb7e73f8884df8f406e452541", "answers": ["flask/app.py::Flask.register_blueprint"]}
+{"commit": "9594876c1f6377a3f8b911d31e8c941295baa281", "parent": "21d595bee73e65a28201709bd1a8b97c42aff5d2", "answers": ["flask/cli.py::FlaskGroup.__init__", "flask/cli.py::FlaskGroup.get_command", "flask/cli.py::FlaskGroup.list_commands"]}
+{"commit": "8482ce6b8ca9f1110b86bff4c3f998655fdecf8a", "parent": "87787b130b28b97848e57b2c838e92186755cd21", "answers": ["flask/ctx.py::AppContext.pop", "flask/ctx.py::RequestContext.pop"]}
+{"commit": "ba07f5bd81f66a40333cc619d0a8a7b3c17ec49f", "parent": "70de011d5102bea6b97010643cf36698f94f97fb", "answers": ["flask/exthook.py::ExtensionImporter.load_module"]}
+{"commit": "8458cc5cd10bac1dabea3dae86424bce46926a49", "parent": "3d72099dcd8dfdf127c23e7104c19bd70ea18f82", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "fe5f714026b68b1416c3d3985bce5063901c320f", "parent": "f034d2e271403c7b3b8a1c2728b2320ed157a037", "answers": ["flask/cli.py::prepare_exec_for_file"]}
+{"commit": "03ea11fe76a593c146c347f49d8285efb36bb886", "parent": "9c236d3b84332aef0c834266a0e3d2171fe5a7bd", "answers": ["flask/helpers.py::safe_join"]}
+{"commit": "af515cc7ea561292b07195c6a93662b7ca189e21", "parent": "64a37bb9b758630c0f2c649d82e10e849c095d48", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "7c271401b284e6fcc2040fffe317342e2a17a902", "parent": "af515cc7ea561292b07195c6a93662b7ca189e21", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "501b8590dd8b262c93d52c92ab4b743af1f5d317", "parent": "4f83f705e7a5f35381841148caf04b2829873faf", "answers": ["flask/json.py::_dump_arg_defaults", "flask/json.py::_load_arg_defaults"]}
+{"commit": "6e46d0cd3969f6c13ff61c95c81a975192232fed", "parent": "724f04d30597a6d0144958e86f20e816b0d9b1f1", "answers": ["flask/_compat.py::_Mgr.__exit__"]}
+{"commit": "0514ba2de1751de1b0c9a223c96f6a7145714e6a", "parent": "433c5614946bb872b1fa4b70d6c671088066fd35", "answers": ["flask/app.py::Flask.run"]}
+{"commit": "0e4607000d1e4a33a06c98578ec06226a43cdc56", "parent": "cd1a9b7d545a9566b6d8ab861572f2e80c67916e", "answers": ["flask/cli.py::run_command"]}
+{"commit": "16471795117bb2d200888e49af5b621377bc1436", "parent": "0e4607000d1e4a33a06c98578ec06226a43cdc56", "answers": ["flask/cli.py::FlaskGroup.__init__"]}
+{"commit": "b8e826c16bbbada9128b70357c218ef79425499d", "parent": "16471795117bb2d200888e49af5b621377bc1436", "answers": ["flask/cli.py::routes_command"]}
+{"commit": "516ce59f95a3b5d2fffbcde8abfdf1951e748361", "parent": "67e391921c50f02190be8407d4a02efe8d2d28f6", "answers": ["flask/views.py::MethodViewType.__new__"]}
+{"commit": "0f1cf50f97a617114078be3dbae3152339ff13ad", "parent": "e6d7a43ccd8e13ba5e4e3f7c1e95e90de6500b52", "answers": ["flask/cli.py::locate_app"]}
+{"commit": "c4139e0e5de5ffa8f103956bdcc1ca7cf9e500fd", "parent": "0f1cf50f97a617114078be3dbae3152339ff13ad", "answers": ["flask/testing.py::make_test_environ_builder"]}
+{"commit": "6c5ef2bc5c7c304c8d4a2ddbb8666167ae73d4c4", "parent": "c4139e0e5de5ffa8f103956bdcc1ca7cf9e500fd", "answers": ["flask/testing.py::make_test_environ_builder"]}
+{"commit": "ca547f0ec375a8a3e8c623cfa6b747d68e75a239", "parent": "b099999c6cb5c3563dc4fbe45f3101116aab0d3f", "answers": ["flask/wrappers.py::Request.is_json"]}
+{"commit": "23de58682c730a67820e77605386a16303d57447", "parent": "c9ef500c5c2bbc7cfcb51e8b599e00248d290fd4", "answers": ["flask/wrappers.py::_get_data", "flask/wrappers.py::JSONMixin.get_json"]}
+{"commit": "f0f458e0c5c4610cc210ef80a89b2b0870baa1b6", "parent": "539569e5f2074427a99d31a6142cbee596b5905f", "answers": ["flask/wrappers.py::_get_data", "flask/wrappers.py::JSONMixin.get_json"]}
+{"commit": "f0d3b71a94994d52d64d315bc8ef7371db14d76f", "parent": "f0f458e0c5c4610cc210ef80a89b2b0870baa1b6", "answers": ["flask/wrappers.py::JSONMixin._get_data_for_json", "flask/wrappers.py::Response._get_data_for_json"]}
+{"commit": "1df2788a8f29a1238cbdebd7fa59b0d6218995b5", "parent": "f0d3b71a94994d52d64d315bc8ef7371db14d76f", "answers": ["flask/wrappers.py::JSONMixin.on_json_loading_failed", "flask/wrappers.py::Request.max_content_length", "flask/wrappers.py::Request.on_json_loading_failed", "flask/wrappers.py::Request._load_form_data"]}
+{"commit": "62b0b6652aab03fcf7c411de4d2cbd242ed05ec9", "parent": "866118302ef910f2b216e23783c9013d282e7807", "answers": ["flask/testing.py::make_test_environ_builder"]}
+{"commit": "5c4fa7e91cca82f769c11b098114aa6d3322599b", "parent": "62b0b6652aab03fcf7c411de4d2cbd242ed05ec9", "answers": ["flask/wrappers.py::Response._get_data_for_json"]}
+{"commit": "136a833a8d65f2b89c277d9b909fef5f8a4628de", "parent": "5c4fa7e91cca82f769c11b098114aa6d3322599b", "answers": ["flask/testing.py::make_test_environ_builder"]}
+{"commit": "e00e2c22aadf9e5b9dc353c31f1b70dad488b47a", "parent": "3313b8b0a4bd60768b047648365bffd952411d17", "answers": ["flask/logging.py::create_logger"]}
+{"commit": "71e10be28665eee6a919045f9e5d8773508dc756", "parent": "3313b8b0a4bd60768b047648365bffd952411d17", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "098ea0c8ca3b2f3c6715b1048bec6a42db6298e1", "parent": "71e10be28665eee6a919045f9e5d8773508dc756", "answers": ["flask/app.py::Flask.run", "flask/cli.py::run_command"]}
+{"commit": "92ce20eeacf5de24803abaf70a3658806fa4d74f", "parent": "96b6345c1a187e3ae78e0e4faa4a1afc1a8cc69f", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149", "parent": "ccd02bfe8c90ee8dbf30cc2be61a7d483ff24cab", "answers": ["flask/app.py::Flask.run", "flask/cli.py::run_command"]}
+{"commit": "9cd32cac32433d7ea03cbd64de6ab5c8ea64a981", "parent": "dbcd64e2ee4c21775a8b06b467e2d2aeae76c9d4", "answers": ["flask/app.py::Flask.handle_exception", "flask/app.py::Flask.full_dispatch_request", "flask/app.py::Flask.wsgi_app"]}
+{"commit": "a30951ec28e23a5d1c9380c4bd5844f2290c1dc8", "parent": "c54c538c1148c07df808acf701776f6db180302f", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "1f0ca894a27f12131079c27eccdcc3fc9283eadd", "parent": "a30951ec28e23a5d1c9380c4bd5844f2290c1dc8", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "f3d661de6676125bc765e286c5dd89e3e10ad82d", "parent": "a6a36ec72a1f65514e137b0f21708e8c61dbe4ba", "answers": ["flask/app.py::Flask.__init__"]}
+{"commit": "7186a5aaf571e1d08a617138867998cbea518522", "parent": "f3d661de6676125bc765e286c5dd89e3e10ad82d", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "0e79aba40d2497218736448ced708fcf4f8943b3", "parent": "7f288371674b420ac2df8ff2313e3b469662ee41", "answers": ["flask/sessions.py::TaggedJSONSerializer.loads"]}
+{"commit": "36425d5f91b57210f7707de9564377fea93825b2", "parent": "0e79aba40d2497218736448ced708fcf4f8943b3", "answers": ["flask/wrappers.py::Request.get_json"]}
+{"commit": "789715adb9949f58b7b0272bed1a58d7cd0fad30", "parent": "8cd0b03beeac4a41c398ea365475c651c484a9ee", "answers": ["flask/config.py::Config.from_pyfile"]}
+{"commit": "0832e77b145b226bac4ee82144221800a0f7d34a", "parent": "789715adb9949f58b7b0272bed1a58d7cd0fad30", "answers": ["flask/cli.py::locate_app"]}
+{"commit": "3fc8be5a4e9c1db58dcc74d3d48bf70b6a8db932", "parent": "47e84101173d00f70a7f28547aa0ae2fcd80086e", "answers": ["flask/helpers.py::get_debug_flag"]}
+{"commit": "1636a4c410a1bf3713bc1da8d4de7ca66cdf1681", "parent": "fe7910ccd59242af106fcc67cfd47e6e2355787d", "answers": ["flask/app.py::Flask.run"]}
+{"commit": "c9b33d0e860e347f1ed46eebadbfef4f5422b6da", "parent": "42fbbb4cbbd312464214dd66d0985828c16dce67", "answers": ["flask/app.py::Flask.run", "flask/cli.py::run_command"]}
+{"commit": "8a8a60815294eb9d5db0c2d451c6c9d959c7c499", "parent": "dc5f48f587a93d1f921d9d7e06fa05fdea6151d9", "answers": ["flask/sessions.py::_tag", "flask/sessions.py::TaggedJSONSerializer.dumps", "flask/sessions.py::TaggedJSONSerializer.loads"]}
+{"commit": "a7f1a21c1204828388eaed1e3903a74c904c8147", "parent": "f5adb61b28f240effbba5a4686647c2af6e85b94", "answers": ["flask/json.py::jsonify"]}
+{"commit": "46e8427d814589145ffcdc10cce45b791bde795b", "parent": "7a5e8ef38e0f4f110b7739253308a3356b13b0de", "answers": ["flask/app.py::Flask.run"]}
+{"commit": "5b7fd9ad889e54d4d694d310b559c921d7df75cf", "parent": "1add1f8a02976e070660d9ae0b877bc3f8a36e86", "answers": ["flask/cli.py::FlaskGroup.list_commands"]}
+{"commit": "7a7a163ff18c4491b8c2a6cd0630a6f4e4ce2984", "parent": "6efea346dd54fa9adb65fc044d72e5ec8bdf4018", "answers": ["flask/cli.py::locate_app"]}
+{"commit": "0049922f2e690a6d58f335ca9196c95f1de84370", "parent": "6efea346dd54fa9adb65fc044d72e5ec8bdf4018", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "6ef45f30ab0e95d80ee2a29168f098e9037b9e0b", "parent": "0049922f2e690a6d58f335ca9196c95f1de84370", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "bf023e7dc0bae78ff0ab14dc9f10a87e2b56f676", "parent": "6ef45f30ab0e95d80ee2a29168f098e9037b9e0b", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "00d6e339ec789e7b92007297e840a671a5e38a7b", "parent": "ec18fe94775aaa3d54238c6c75b569491803134e", "answers": ["flask/app.py::Flask.__init__"]}
+{"commit": "d50a5db5ed07a14733b8cbfc0962b793209014dd", "parent": "bf023e7dc0bae78ff0ab14dc9f10a87e2b56f676", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "09b49104f39f111b58d60a819551cca4bde305cc", "parent": "e13eaeeaf2a3502815bcf04a86227dae87ad9128", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "19fbe3a18f36b02f22f8f545e015f60343c844ac", "parent": "7481844c98e4536ae01764aa08eec681c493ef2e", "answers": ["flask/helpers.py::url_for"]}
+{"commit": "13754b6d117eb6847cca45475412fdd05025f1b8", "parent": "f22da31e7ff7f5ee30916b25c36087bdfc2ebbc1", "answers": ["flask/app.py::Flask.wsgi_app"]}
+{"commit": "697f7b9365304c45216e6c8dd307d931ea1506d0", "parent": "46f83665ef74880bbc4a1c1f17ccededa7aaa939", "answers": ["flask/app.py::Flask.make_response"]}
+{"commit": "c3d49e29ea42d2f468bc780c15683ca197b50d02", "parent": "716edfdb2921222eebf64176d416c761d21aed1d", "answers": ["flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "2a6579430649d6514384ca592730c6995e140c43", "parent": "88120e9e9db38b6ccf851348542d5cd88e249881", "answers": ["flask/helpers.py::safe_join"]}
+{"commit": "f7c35bf0d51d1ae02709e39fe29110e12f64fb87", "parent": "4ff84d537aa386fde36182ed797a79e3b582be75", "answers": ["flask/helpers.py::safe_join"]}
+{"commit": "ae133aa1734775f03560bde3d98c7f7d1c1569f7", "parent": "e2f4c0ac165aceb8c171e1f72144c17e264b0e14", "answers": ["flask/sessions.py::SecureCookieSession.__init__", "flask/sessions.py::SessionInterface.should_set_cookie", "flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "ced719ea18a56f6c4075e08dbe05f0e77eac1866", "parent": "b11f7354d17ae4d7d11bc1b204cac98573f48965", "answers": ["flask/cli.py::find_best_app"]}
+{"commit": "b4eb6534d52e86af3979b06734e5779f6bb9a4f6", "parent": "ced719ea18a56f6c4075e08dbe05f0e77eac1866", "answers": ["flask/cli.py::find_best_app"]}
+{"commit": "668061a5fc928a5055815acf818b02baf1aef37b", "parent": "c8e56d58077d29e2c9478f133b3c69ba73deead5", "answers": ["flask/app.py::Flask._find_error_handler"]}
+{"commit": "637eae548935ad1434459c1afac286c8686abeed", "parent": "668061a5fc928a5055815acf818b02baf1aef37b", "answers": ["flask/app.py::Flask._find_error_handler"]}
+{"commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7", "parent": "668061a5fc928a5055815acf818b02baf1aef37b", "answers": ["flask/app.py::Flask._find_error_handler"]}
+{"commit": "75f537fb87ea3d60465a82c5c221104bcceef1f2", "parent": "c8e56d58077d29e2c9478f133b3c69ba73deead5", "answers": ["flask/views.py::View.as_view"]}
+{"commit": "ae41df9a77ceab4469029b043e38333b8654e1da", "parent": "81c2440a054a0aa9110ec1d5aa0955055c08050e", "answers": ["flask/cli.py::find_best_app", "flask/cli.py::locate_app", "flask/cli.py::ScriptInfo.load_app"]}
+{"commit": "38df3df7357a152ae8e6fa8c596a7c9c595b2fc3", "parent": "ae41df9a77ceab4469029b043e38333b8654e1da", "answers": ["flask/cli.py::find_best_app", "flask/cli.py::check_factory_for_script_info_and_call", "flask/cli.py::ScriptInfo.load_app"]}
+{"commit": "e7cd68ba58b78309a342fbce68f6ef1edef3e5e5", "parent": "4ec1fbc9f52b4b3997a1978ab3390a5a1157ad6a", "answers": ["flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "7106fb63578deef49741096d3d5aa04db89e15ae", "parent": "a4ae7f4d3c1071ab91f0f49fc7b6558c47929e33", "answers": ["flask/cli.py::find_best_app", "flask/cli.py::locate_app"]}
+{"commit": "7a1a594b2649890fca5d0e2a24db111046d68f39", "parent": "7106fb63578deef49741096d3d5aa04db89e15ae", "answers": ["flask/cli.py::locate_app"]}
+{"commit": "bdf31cd423a295de2f6956b2e8da1d8f26c91858", "parent": "e7cd68ba58b78309a342fbce68f6ef1edef3e5e5", "answers": ["flask/sessions.py::SecureCookieSessionInterface.save_session", "flask/sessions.py::SecureCookieSessionInterface._patch_vary_cookie_header"]}
+{"commit": "48c2925664e154711e97385cc197be8bbb59572d", "parent": "7a1a594b2649890fca5d0e2a24db111046d68f39", "answers": ["flask/cli.py::call_factory", "flask/cli.py::call_factory_from_regex", "flask/cli.py::locate_app"]}
+{"commit": "4f689c41d9d5aa1161b185de9bd7fb6d85b6cc25", "parent": "6a8c8c34844334d62bf56258cb0390f5999074c7", "answers": ["flask/cli.py::call_factory"]}
+{"commit": "4a53840df00c3338e42afbf78811382a0d232484", "parent": "60feecc26c60b8b6ba5349baf8d4cca5cbfed223", "answers": ["flask/app.py::Flask.create_url_adapter", "flask/sessions.py::SessionInterface.get_cookie_path", "flask/testing.py::make_test_environ_builder"]}
+{"commit": "b8eba0a3fa940f85d43aa2a26bd31a75a446eb28", "parent": "57974165444d551d281ae25171d4ec5e571c5ca7", "answers": ["flask/helpers.py::patch_vary_header", "flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "045dccaefbb2582c260e324aebaec425d355b725", "parent": "fb90c310b9c9099118c06a95183e38157727fa92", "answers": ["flask/app.py::Flask.trap_http_exception", "flask/app.py::Flask.handle_user_exception"]}
+{"commit": "42905b8a55adf66a77b2b11797092a64b51d526e", "parent": "045dccaefbb2582c260e324aebaec425d355b725", "answers": ["flask/app.py::Flask.handle_user_exception"]}
+{"commit": "217d5f9bc063ef8a605002648035c3e03c103a5f", "parent": "daf85d3725516a17e474b143d6d67b95140db285", "answers": ["flask/wrappers.py::Request.json", "flask/wrappers.py::Request.is_json", "flask/wrappers.py::Request.get_json"]}
+{"commit": "6637e201743225f8fc840d3b7cfcdae67f2895ef", "parent": "5978a0f55f8ffd723d552645d70ac92e4e1148e4", "answers": ["flask/ctx.py::RequestContext.push"]}
+{"commit": "b5f4c5215022a01823675038bc246dd1d771a543", "parent": "5c12acefbb90d4328f896633b636c8e05d87a0dd", "answers": ["flask/app.py::Flask._find_error_handler"]}
+{"commit": "235c830759beca55a9d141c689f2a8c88a19f3d2", "parent": "b80cf057fc2b41a5f642c222dbcb79ce28d3fe0e", "answers": ["flask/helpers.py::send_file", "flask/helpers.py::_PackageBoundObject.__init__", "flask/helpers.py::_PackageBoundObject._get_static_url_path"]}
+{"commit": "0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46", "parent": "e97f6e22e6edbe35d0826766aa0995ffec9b4d77", "answers": ["flask/app.py::Flask.register_blueprint", "flask/blueprints.py::Blueprint.register"]}
+{"commit": "fe1bf3c8213c56e045ead8afa84773f181b3dab6", "parent": "0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46", "answers": ["flask/app.py::Flask.register_blueprint"]}
+{"commit": "4fc48200a58907ffdf136961b84ef7d19192e6ef", "parent": "9e39c506e0e20285f17409fc0d555f86c0ddac14", "answers": ["flask/app.py::Flask.create_jinja_environment", "flask/app.py::Flask.run", "flask/cli.py::ScriptInfo.load_app"]}
+{"commit": "d41e2e6a5db3211ecd3c3f3f55934474406ffac2", "parent": "d75d83defdbcc2e498f816b5cd20dcc24a1b7138", "answers": ["flask/json/__init__.py::JSONEncoder.default"]}
+{"commit": "e9386a72738bfc77cbfbce6c648f8b638dd7b836", "parent": "75327c0a8500ca2e90e974dfda2ab8e170de65ff", "answers": ["flask/app.py::Flask._get_request_globals_class", "flask/app.py::Flask._set_request_globals_class"]}
+{"commit": "4f30cb7c57c4b5d74ba98953f59670a647623f7a", "parent": "cce6e7dccc73c0bd86ab0c978a033bf85daa0845", "answers": ["flask/cli.py::locate_app"]}
+{"commit": "59f7966e3192bcf478a213ba0aa9cd3bda7da4e4", "parent": "817903c9c1f4c5c6e063edc971ccc75c5c94af49", "answers": ["flask/testing.py::FlaskClient.open"]}
+{"commit": "491d331e6e0a7915c9e6d9b3287688ac7a3f56ca", "parent": "77b98a2762b358b1e90c350a33971a91f8a9375d", "answers": ["flask/app.py::Flask.run", "flask/cli.py::FlaskGroup.__init__", "flask/cli.py::FlaskGroup.main", "flask/cli.py::run_command"]}
+{"commit": "66b1b752da1ccc67c1073d4a99c4141a1b2be445", "parent": "85fa8aabf5a7bd0adf204f0c2dacbba1fa6683de", "answers": ["flask/app.py::Flask.__init__", "flask/app.py::Flask.logger", "flask/logging.py::_proxy_stream", "flask/logging.py::_should_log_for", "flask/logging.py::create_logger"]}
+{"commit": "2f57a0b917478a028859b9d036b59cf1bba6cad2", "parent": "0a1090890f8425a69e5b004aceb04fd7527b8e35", "answers": ["flask/blueprints.py::Blueprint.add_url_rule"]}
+{"commit": "5436dddf64f0103088c4ca212f16efa40c88766a", "parent": "8020d5eac9e4bb0e40a47b82ca95713ee78fc73c", "answers": ["flask/cli.py::find_best_app", "flask/cli.py::call_factory", "flask/cli.py::find_app_by_string", "flask/cli.py::locate_app", "flask/cli.py::ScriptInfo.load_app"]}
+{"commit": "c23a63a185104b4dc39fe53d82254059c5ff4727", "parent": "d24bb9ee32357ac9cd122932ede32ca486431f0e", "answers": ["flask/cli.py::find_best_app", "flask/cli.py::find_app_by_string"]}
+{"commit": "2ef2000a39541d8424f3163ef5feeabacc81e681", "parent": "d24bb9ee32357ac9cd122932ede32ca486431f0e", "answers": ["flask/cli.py::run_command"]}
+{"commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6", "parent": "c23a63a185104b4dc39fe53d82254059c5ff4727", "answers": ["flask/cli.py::_called_with_wrong_args"]}
+{"commit": "c52e1b7388c17466a551391cdf81964bf0b7aef0", "parent": "f347d3c59e3304474ca85b17e24261f127b27282", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "f7983ae96a5da9c7763ebd65947fb6032e2df36c", "parent": "a43a439c7a839edc8c5ac7062acb694eceb99e55", "answers": ["flask/json/__init__.py::jsonify"]}
+{"commit": "06f96df67e291caeaeb09ad296aa368c80cc1a58", "parent": "26f413e1e55d3b57fa164114b39f6cf74669591a", "answers": ["flask/config.py::Config.from_pyfile"]}
+{"commit": "333865ea34acefbca565170881ff403fd7840d57", "parent": "ffca68fc86718b133668f341ddd8c2635d7e29ec", "answers": ["flask/helpers.py::is_ip"]}
+{"commit": "3738f7ff99661fa0319ebe2d8228ad8c479fb46a", "parent": "2433522d2967b8a5e46f16de587a8fac5088a47c", "answers": ["flask/app.py::Flask.run", "flask/cli.py::run_command"]}
+{"commit": "a1d9ebe4abebdb824aa9a397b001de5f9130e7a3", "parent": "22708b048d224a5590fa28d86ca02bac52294f90", "answers": ["flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "2beedabaafb16f2ba255c54c0875beb0d43664fd", "parent": "c3a997864efc0dfa725f21248ba0fc21a9682faa", "answers": ["flask/cli.py::run_command"]}
+{"commit": "2cba0d77eef983b605bf2f5c85a9d02fe212eda0", "parent": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6", "answers": ["flask/cli.py::_called_with_wrong_args", "flask/cli.py::find_best_app", "flask/cli.py::find_app_by_string"]}
+{"commit": "8cec2010c0564bbd6e1f9cd8881404f70178247f", "parent": "4a7db6647407de076daf31f1dd766388128f9a3d", "answers": ["flask/app.py::Flask.__init__", "flask/app.py::Flask.create_url_adapter"]}
+{"commit": "0887245bfde8e5d65cc3d807dc574a0a07511eb4", "parent": "f808c20139649b747f604492bc33b61a7dd3e13a", "answers": ["flask/blueprints.py::BlueprintSetupState.add_url_rule"]}
+{"commit": "08e61ea200d04326f8f40a3130ef613f84cd854d", "parent": "a2ea18693c763c3d61ddf74cdb20fd015d193bd1", "answers": ["flask/cli.py::load_dotenv"]}
+{"commit": "171eb28c950969260863cacefa2f08d1590ce839", "parent": "8c0d8c1c147a2534c8ed60f7dc62080371126c18", "answers": ["flask/wrappers.py::JSONMixin.get_json"]}
+{"commit": "ab4142215d836b0298fc47fa1e4b75408b9c37a0", "parent": "0cbe698958f81efe202e71ac07446b87ad694789", "answers": ["flask/json/__init__.py::loads", "flask/wrappers.py::JSONMixin.get_json"]}
+{"commit": "0e1e9a04aaf29ab78f721cfc79ac2a691f6e3929", "parent": "aab4c8c7452ba198c6096face53ac2b7cc6460b8", "answers": ["flask/json.py::loads", "flask/wrappers.py::Request.get_json"]}
+{"commit": "8f5168cb31a34c54c9a751cb386b8615e03fb148", "parent": "3a0ea726bd45280de3eb3042784613a676f68200", "answers": ["flask/cli.py::show_server_banner", "flask/cli.py::run_command"]}
+{"commit": "49a38ed9995c5fa8fd07fde732845cbc08e890b0", "parent": "3a0ea726bd45280de3eb3042784613a676f68200", "answers": ["flask/cli.py::locate_app", "flask/helpers.py::send_file"]}
+{"commit": "80a9e0edf6208b3c1c9bc28bfb1a5f04b1f59e1d", "parent": "8f5168cb31a34c54c9a751cb386b8615e03fb148", "answers": ["flask/app.py::Flask.run", "flask/cli.py::show_server_banner"]}
+{"commit": "fc6a1d9354124690e632323d46ee35c3b8c9c8d2", "parent": "16549370fd0d47285e3bedd2ee47fca7c80b59e7", "answers": ["flask/json/tag.py::TaggedJSONSerializer.register"]}
+{"commit": "6663bf1f7d5a43633e6434a5dd8ea8f8eccdd616", "parent": "8ceff653c58b7fb038b31ae96cc96fcad3999020", "answers": ["flask/blueprints.py::Blueprint.add_url_rule"]}
+{"commit": "3666a584fd24dc14585648f215a82ce1e8b71baa", "parent": "9394c389bf02af8bb3dde20fb6363992a885690f", "answers": ["flask/app.py::Flask.make_response"]}
+{"commit": "4d0cdf95e616d09b9cab0cc35c11b1d3ba1a109e", "parent": "5239458f28c5e3057f9987ceb2e6d33b9d9532d3", "answers": ["flask/blueprints.py::BlueprintSetupState.__init__", "flask/blueprints.py::BlueprintSetupState.add_url_rule"]}
+{"commit": "b573a86977161b93152dddb5bfc43195335b3c59", "parent": "5239458f28c5e3057f9987ceb2e6d33b9d9532d3", "answers": ["flask/app.py::Flask.trap_http_exception"]}
+{"commit": "bac5d6b9f458c7876163add793bdc53c2f8f413e", "parent": "4c8ec8f555af8aeba5a48c3c4cd9cc39c74dce8f", "answers": ["flask/cli.py::FlaskGroup.main"]}
+{"commit": "f13870731c100d3ed7daa5d96a75b697973def77", "parent": "6b2127b1e0ef474aed91a25492e18a361ad7f364", "answers": ["flask/blueprints.py::BlueprintSetupState.add_url_rule"]}
+{"commit": "6e1e3e03ca188a4d9b3aef493e572157c8ae2313", "parent": "81bde0db4b2a4ad97d88d36f3adcdfe7e04e3c25", "answers": ["flask/app.py::Flask.run"]}
+{"commit": "f7a3bdc6db7aefeeb974c0b9800bbe64d152f842", "parent": "3fd7abec3c8c4a32da9579d0824b10d5ba0add83", "answers": ["flask/blueprints.py::BlueprintSetupState.add_url_rule"]}
+{"commit": "b21b4d1608f5d83d7d6f503672f7eff46ed28f95", "parent": "f7a3bdc6db7aefeeb974c0b9800bbe64d152f842", "answers": ["flask/blueprints.py::BlueprintSetupState.__init__", "flask/blueprints.py::BlueprintSetupState.add_url_rule"]}
+{"commit": "b4e092600dc2cfd5326a373b4b9fd757a5d8a61a", "parent": "a6a6810d563949303bb820cdb83c63714bf98bcd", "answers": ["flask/cli.py::routes_command"]}
+{"commit": "a913b4dafd1d85cfa1d8bafeea5417748de8d487", "parent": "a35a97e49daa500a6f2fc871da3bd5f658741689", "answers": ["flask/cli.py::CertParamType.convert", "flask/cli.py::_validate_key"]}
+{"commit": "b51ab3ff2c4af7e592e649e0e97657154b79c11f", "parent": "401d7f9bb2514eb45ff98b2ac7c04952f5eaa678", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "50227f0954e06853bbadf93d1c62dd03429b6711", "parent": "b34c7174e75db5ab43ff3d76a1c7027126e8c9b3", "answers": ["flask/cli.py::ScriptInfo.__init__", "flask/cli.py::ScriptInfo.load_app", "flask/cli.py::FlaskGroup.__init__", "flask/cli.py::FlaskGroup.main"]}
+{"commit": "f036308442a2123a89dc4e2dfb61c319d9d80cf5", "parent": "161c43649d8c362c8359e0b79aeca40c754c5b51", "answers": ["flask/cli.py::load_dotenv"]}
+{"commit": "d5c465ddf4125db71a072cf3033533b02290d08f", "parent": "7627d9ce1351d66f53521fa4ea85076b7626738a", "answers": ["flask/cli.py::find_best_app"]}
+{"commit": "aa7e15dcbab208ca404bcecd94cbe6fc583150dc", "parent": "0b7a74dda3284b03fac49851eaf130e876f183bd", "answers": ["flask/app.py::Flask.handle_exception"]}
+{"commit": "9bc87d09c64780ccf1c115c216ff689a46d8f82e", "parent": "0b7a74dda3284b03fac49851eaf130e876f183bd", "answers": ["flask/cli.py::prepare_import"]}
+{"commit": "e08bcf9f9700180a09f77f52604ea6de36fb83a8", "parent": "7e714bd28b6e96d82b2848b48cf8ff48b517b09b", "answers": ["flask/ctx.py::copy_current_request_context", "flask/ctx.py::RequestContext.__init__", "flask/ctx.py::RequestContext.copy"]}
+{"commit": "ed9775fb77bc2291473c176937326aadd435f73c", "parent": "339419117fff06fa89124d04b1921b61b8865d80", "answers": ["flask/ctx.py::RequestContext.__init__"]}
+{"commit": "49efc4423398e4895cb22a772c4aa4269b4eaa78", "parent": "f7e7f2ab11513d5f36c904b7f1192d69c4c95825", "answers": ["flask/app.py::Flask.handle_user_exception"]}
+{"commit": "25de45cbb6fc7304f67b685034151f9ac6ea0df5", "parent": "f7d50d4b673c9bf1a729f7d5fb04cf092542db3b", "answers": ["flask/helpers.py::send_file", "flask/helpers.py::send_from_directory"]}
+{"commit": "d0ceb16be956ea3339dd0b7ab67ba3aceac6a9a3", "parent": "15c079f500967543c033ddeb113febc1d84abc87", "answers": ["flask/cli.py::run_command", "flask/cli.py::shell_command"]}
+{"commit": "830c77cb44d513a7c8044734a460d2b381df2f5a", "parent": "ff56126a452a8f128631fb1469201fcb32d69333", "answers": ["flask/config.py::Config.from_object"]}
+{"commit": "b570bf699c162e3223043582179db1c67b0a4c74", "parent": "4f3dbb3f3b0063b3ea14f6f2e73263defe70fde2", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "40118e785f0ec69bb519c7f34dcceb092006aa02", "parent": "232e5c81bc722c3ea87f15d0f95f8b52f064fc4c", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "b92b2e6c743c8b09744c9c9788046c719cc38eab", "parent": "38a391815b4936e9357834bb4924e09fc4384e9a", "answers": ["flask/app.py::Flask.handle_http_exception"]}
+{"commit": "e2f4b53396f4676978f86492dae5d3952446df89", "parent": "ab3f92253388df031d2947a5a76c980cba7cb694", "answers": ["flask/cli.py::show_server_banner"]}
+{"commit": "ad709be46e660b76263a50bfecdb390f0863a90c", "parent": "05a4e15ee46db41dbd2bfde8ca839efdec958b05", "answers": ["flask/helpers.py::_PackageBoundObject.open_resource"]}
+{"commit": "1f3923a999e3b4430ea76727e07fb062b24d6a61", "parent": "8ef56c8c6d0be4d4a9e844c723e70810a0be2fbc", "answers": ["flask/views.py::MethodViewType.__init__"]}
+{"commit": "8590d65a57ad57c99a82fdf4e1c57921d7e1bdcd", "parent": "d0bfb065e5c2d00927ed192c4ea5d8a02b4e19d6", "answers": ["flask/wrappers.py::JSONMixin.is_json", "flask/wrappers.py::JSONMixin.json", "flask/wrappers.py::JSONMixin._get_data_for_json", "flask/wrappers.py::JSONMixin.get_json", "flask/wrappers.py::JSONMixin.on_json_loading_failed"]}
+{"commit": "2039e2e3b62897e14790c652c92625ee9b200245", "parent": "7f98a28432f2059259a5b8e5088322fa8f42f829", "answers": ["flask/app.py::Flask.__init__", "flask/blueprints.py::Blueprint.register"]}
+{"commit": "6af14f058b6ef09214dc0e5d81902ed5b4ad12a0", "parent": "dbd38404108f5c3c3cc31310a3eff24aa6b262c9", "answers": ["flask/json/__init__.py::JSONEncoder.default"]}
+{"commit": "2a2a11b0634df4932eb0b4113009759ce4d1754a", "parent": "b0185a620522269acb9cbef01437acd01d2b551d", "answers": ["flask/app.py::Flask.__init__"]}
+{"commit": "e1cc16f8bea15f11f63eacaa6089cd6e6b8b1965", "parent": "05102f63b8dc5341d2d650da3aaa51b0b355f65d", "answers": ["flask/app.py::Flask.run"]}
+{"commit": "db8cb31f2b2c39c1b0800926969c16d44b28ea38", "parent": "d9fa28ba68809aec8df30c65d7ab1f8a5e0514c8", "answers": ["flask/cli.py::load_dotenv"]}
+{"commit": "fcf2eb4753d02caf258c5b1473fbb74721a3f489", "parent": "d3e1fed7773d1a85a9e2b434c375822edb904619", "answers": ["flask/signals.py::_FakeSignal._fail"]}
+{"commit": "2308cba407884996047790bfb77f90ae17bdb2bc", "parent": "4fe81d7c62a4ecffd238a74783c054c4e5235fae", "answers": ["flask/cli.py::run_command"]}
+{"commit": "e18cc4d71d1c0ded4a2a7afb417c5ea03ebb0861", "parent": "2308cba407884996047790bfb77f90ae17bdb2bc", "answers": ["flask/cli.py::run_command"]}
+{"commit": "7bf8366970ec49b5396a1f86f00fdd1c5fef3fed", "parent": "2616d97f326504b494304fe744cdd5adfc9c6d91", "answers": ["flask/app.py::Flask.make_response"]}
+{"commit": "ec1ccd753084c6ff3215b9a64ba46d6af56715bd", "parent": "855d59b68b71db78165e4d4e2905c280450b6214", "answers": ["flask/app.py::Flask.__init__", "flask/blueprints.py::Blueprint.__init__", "flask/blueprints.py::Blueprint.register", "flask/helpers.py::_PackageBoundObject.__init__"]}
+{"commit": "a12bf290da4e5ccc9cc7bd00a8e1ba8bccb50586", "parent": "b83760675ded7124f8a7c2cc49fa8d7eea438233", "answers": ["flask/helpers.py::_PackageBoundObject._get_static_url_path"]}
+{"commit": "ed9ab2d3b6fc005b3807ddf484e85160233ffc82", "parent": "a12bf290da4e5ccc9cc7bd00a8e1ba8bccb50586", "answers": ["flask/app.py::Flask.__init__", "flask/blueprints.py::Blueprint.register", "flask/helpers.py::_PackageBoundObject._get_static_url_path", "flask/helpers.py::_PackageBoundObject._set_static_url_path"]}
+{"commit": "a71c167836c9dd938199fc72292951359948149c", "parent": "754b72957854e0b955fe973d169daa27a2f98ef1", "answers": ["flask/testing.py::FlaskClient.__exit__"]}
+{"commit": "f25b5000fd7b85418d8ff85b070821748ef14f19", "parent": "14e9291380810d99152276c90ecb409b78504403", "answers": ["flask/blueprints.py::Blueprint.register"]}
+{"commit": "8bb71852849907d1b67ba7514cf1812348e11b44", "parent": "6ac4b937793afa54e93ed303d0a05c32f397ae54", "answers": ["flask/app.py::Flask.make_response"]}
+{"commit": "976dfedaa9efdb566333ea829b12751820268f67", "parent": "91e53da054c8e923ad6bf45cfb4c12de029de1b2", "answers": ["flask/app.py::Flask.test_request_context", "flask/testing.py::make_test_environ_builder", "flask/testing.py::FlaskClient.open"]}
+{"commit": "c7f56c5a5539143662a04ec8e54aa78777d20730", "parent": "976dfedaa9efdb566333ea829b12751820268f67", "answers": ["flask/testing.py::EnvironBuilder.__init__"]}
+{"commit": "e45370b9940823daae4c3959158ded4a9e3f7f60", "parent": "c7f56c5a5539143662a04ec8e54aa78777d20730", "answers": ["flask/testing.py::EnvironBuilder.json_dumps"]}
+{"commit": "1718f1934c4fa709b42230b3ee5d6f803ec65df4", "parent": "6e995f23792c1cc1809292c770d02797d80622fb", "answers": ["flask/cli.py::CertParamType.convert"]}
+{"commit": "1ff98a2d21f6800b7b97195e0f9c90776ffb8f9b", "parent": "29111a32594806cc217aba047de609dc913ef255", "answers": ["src/flask/ctx.py::RequestContext.__init__", "src/flask/ctx.py::RequestContext.push"]}
+{"commit": "c65863912ba3c93d014378e21402c97babca272b", "parent": "1ff98a2d21f6800b7b97195e0f9c90776ffb8f9b", "answers": ["src/flask/ctx.py::RequestContext.match_request", "src/flask/ctx.py::RequestContext.push"]}
+{"commit": "9054f6d6397607647839286ce1db6cb2ef8457fe", "parent": "2fa30f6a9e67e4515c85c6fe776783b058097498", "answers": ["src/flask/app.py::Flask.handle_exception"]}
+{"commit": "54519ef028660da63c3b2bab51c1f18e7b7c9fa2", "parent": "9054f6d6397607647839286ce1db6cb2ef8457fe", "answers": ["src/flask/app.py::Flask.handle_exception"]}
+{"commit": "871e6d6a9d1c453716f68e4e88268961d067b26d", "parent": "31d3c7e71941c3a1800f5e31064c9862da473d86", "answers": ["flask/app.py::Flask.handle_user_exception"]}
+{"commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f", "parent": "6ed68f015a50ab35b84a8ea71b0f846ca6a75281", "answers": ["flask/helpers.py::send_file"]}
+{"commit": "df470aecb96efbcb17ca76e73196c25c38ce6d17", "parent": "465da9f610a04d379bb39a0ff03fb6c0b0ea1c45", "answers": ["src/flask/app.py::Flask.logger", "src/flask/logging.py::create_logger"]}
+{"commit": "b08e35e4ab525c207144e42af1b678a78abe09cb", "parent": "6665c91e6fad7df5997c8f3ae2136049062c1b7f", "answers": ["src/flask/logging.py::create_logger"]}
+{"commit": "975f9792697c1a74bca3cfff201d1e0415bece6a", "parent": "cf4923bf586c51365970ee11a33771104241cf60", "answers": ["flask/cli.py::load_dotenv"]}
+{"commit": "c478e5d52f4985a9a58f1ac1d229b47e9f6fe24f", "parent": "ffc68840f821fb0a4c41a7b2b4eaad6d71f539b7", "answers": ["src/flask/cli.py::main"]}
+{"commit": "ded3d642a762823702848c5e5c4e041a676a10a1", "parent": "3fb368a44407aed7b5da88f6b35de9504ea8aac7", "answers": ["src/flask/cli.py::main"]}
+{"commit": "0c0b31a789f8bfeadcbcf49d1fb38a00624b3065", "parent": "4bceeccfffd09cd6d02489988444e25b07f32ae0", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.open_session", "src/flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "829aa65e642baf2f90bc29f940c8cbf180848dbc", "parent": "7df10cd8e07f734bca875cda4b591f18e7b657cd", "answers": ["src/flask/config.py::Config.from_json"]}
+{"commit": "1feb69d595575fabb569f8481c85c3568075d7ad", "parent": "a250997f75cd540bcf268c2d451ab035611aaee2", "answers": ["src/flask/config.py::Config.from_file"]}
+{"commit": "240a11052bb2ef1ba0bbcc5d503601a175926f75", "parent": "a83d6d25285bb1eb3860dd054c866d579c3c0823", "answers": ["src/flask/cli.py::DispatchingApp.__init__", "src/flask/cli.py::run_command"]}
+{"commit": "980168d08498c00a14ab0f687ffac8cc50edb326", "parent": "2659f0a5e62c9a97ef37dc2ded3ca8fda3c53c9f", "answers": ["src/flask/helpers.py::send_file"]}
+{"commit": "ef434ea9985b756f13bed283dfa55828829e5e1f", "parent": "d49cfb35d4bb45e94d8c7c1920e7be99e4e10dde", "answers": ["src/flask/debughelpers.py::explain_template_loading_attempts"]}
+{"commit": "38eb5d3b49d628785a470e2e773fc5ac82e3c8e4", "parent": "25a5d3031167566cef0fcf38b54afc6b7dcf6e86", "answers": ["src/flask/app.py::Flask.__init__"]}
+{"commit": "bcde664f9a3f6ef3b3d33c6c4e7c3cb3acc2af30", "parent": "982663d0631e1cb3bf4e66d567dc83373a3046dd", "answers": ["src/flask/cli.py::CertParamType.convert", "src/flask/cli.py::_validate_key"]}
+{"commit": "d4076cf07c70d7fccf82aba5c5acae3f3fb99447", "parent": "ef27c1b74969c48abdce76e650ecdefdab96b30e", "answers": ["src/flask/helpers.py::_PackageBoundObject.static_url_path"]}
+{"commit": "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a", "parent": "d4076cf07c70d7fccf82aba5c5acae3f3fb99447", "answers": ["src/flask/helpers.py::_PackageBoundObject.static_folder", "src/flask/helpers.py::_PackageBoundObject.static_url_path"]}
+{"commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78", "parent": "64ba43411fbfb2e435455b0df2453d7809b7c5a8", "answers": ["src/flask/app.py::Flask.run", "src/flask/app.py::Flask.create_url_adapter"]}
+{"commit": "e047dd6a32dc57cd6e4fb5f064aceddeed979756", "parent": "29d33203d0325f006c75fc88359872bd68c8bdf5", "answers": ["src/flask/config.py::Config.from_json"]}
+{"commit": "fcac7f11cf5fbdaa43c3a8c305b31cf0a43a70d3", "parent": "7e3b8abf992be711e2961bd9155bf1ae96c81b74", "answers": ["src/flask/cli.py::call_factory", "src/flask/cli.py::find_app_by_string"]}
+{"commit": "ff2f71379b719903e462ed6a83801b1736009000", "parent": "0d04b40d130a49cef0609ac95be48013528e97d9", "answers": ["src/flask/cli.py::call_factory", "src/flask/cli.py::_called_with_wrong_args", "src/flask/cli.py::find_app_by_string", "src/flask/cli.py::ScriptInfo.load_app"]}
+{"commit": "846ee2c62e369ed06190b8791088748bd3a83557", "parent": "2062d984abd3364557a6dcbd3300cfe3e4ecf156", "answers": ["src/flask/app.py::Flask._get_exc_class_and_code"]}
+{"commit": "84cbfc0698f429c93450cd6f1600e56b41a30247", "parent": "3fe5eecc2b57406bc9f14dbcc4fb1a76ba4ebab1", "answers": ["src/flask/cli.py::load_dotenv"]}
+{"commit": "7ba35c4d4fe99418cee9c87900bd0d3b38cf5bd0", "parent": "b82cca728341926399ef4c06a7342867f5c43c72", "answers": ["src/flask/helpers.py::_PackageBoundObject.static_folder"]}
+{"commit": "b724832872ae4b4cd4b5f61c153eae39f1c3b213", "parent": "88c9c68e17774b24c4a67f2abadf411c6a689c1e", "answers": ["src/flask/helpers.py::_PackageBoundObject.static_folder"]}
+{"commit": "7b09a0904c32dc8784cdd68e842442057340a361", "parent": "6f2fdc5ac4ad869a21c4c0281d7fa1eb8aa5a689", "answers": ["src/flask/app.py::Flask.make_response"]}
+{"commit": "253570784cdcc85d82142128ce33e3b9d8f8db14", "parent": "fd0a6084498e9d1990ddcf96366e8ac27b63428a", "answers": ["src/flask/cli.py::FlaskGroup.get_command", "src/flask/cli.py::FlaskGroup.list_commands"]}
+{"commit": "cf3089a8f82d50430da4cbe690c1ef11d30241ec", "parent": "1a9059dd3a0c1a8574f6555e92f3ec3c596284f5", "answers": ["src/flask/cli.py::find_best_app"]}
+{"commit": "8efea0ccbbf0985e0c3c001e5bd90b4912a18f54", "parent": "4e8b0204942d89c7956f4e1a20e97b1a16ba6800", "answers": ["src/flask/app.py::Flask.__init__"]}
+{"commit": "5d60cce2429e2c7e11e9acc5ea030464bf169f84", "parent": "070a0c1c759e686ac03e9cdfca64b116665df6d4", "answers": ["src/flask/helpers.py::url_for"]}
+{"commit": "7a444c5dab97d640282ec8fc4838bef2c128273f", "parent": "373f0dd82e68ab7cac7a77344e715dbe68faebd3", "answers": ["src/flask/testing.py::FlaskClient.open"]}
+{"commit": "22987b68173e9bf56cc450cb7aeb93f5480a2660", "parent": "7a444c5dab97d640282ec8fc4838bef2c128273f", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "aff21fd8bc4d168caf481de87bb5447adccd18ad", "parent": "7d3ae48d57e1f989dfec42e98997ca8b75370c9a", "answers": ["src/flask/json/__init__.py::loads"]}
+{"commit": "1936ca8a2e1789efd6169a901a8b60ec62ceb578", "parent": "fdba0d2526347786c05c15027e183a5ba4d81114", "answers": ["src/flask/wrappers.py::Response.max_cookie_size"]}
+{"commit": "14f56363a4992506f2b3670985fca4f0a29e5176", "parent": "1936ca8a2e1789efd6169a901a8b60ec62ceb578", "answers": ["src/flask/helpers.py::_prepare_send_file_kwargs", "src/flask/helpers.py::send_file"]}
+{"commit": "055cdc2625c0cdf8cea87524f5c6bcf07f7e5005", "parent": "64206c13c2bff0220328845db0995f451cefd3b1", "answers": ["src/flask/cli.py::main"]}
+{"commit": "01621485fdad733b0886117d59bea1adac8d4fcc", "parent": "15f0fc2d24a6e5cc35216b81b360be6ab89a7a4c", "answers": ["src/flask/ctx.py::RequestContext.push"]}
+{"commit": "b473e7c97c7c557e64fb84236c7d346b6ad16736", "parent": "fdf5d11b515aa2d0937ccc31ef7f20b94d3a8794", "answers": ["src/flask/app.py::Flask.create_jinja_environment", "src/flask/json/__init__.py::htmlsafe_dumps", "src/flask/json/__init__.py::tojson_filter"]}
+{"commit": "49b7341a491e01cd6a08238ca63bd46ae53a009f", "parent": "dcd3b5c8f86c70c34a4487a943300cbf6adce9aa", "answers": ["src/flask/json/__init__.py::JSONEncoder.default"]}
+{"commit": "83d358d2c43c79b7d7fe5365e079447296c65eaf", "parent": "fd62210f583e90764be6e8d9f295f37f33a65e48", "answers": ["src/flask/app.py::Flask.__init__", "src/flask/app.py::Flask.register_blueprint", "src/flask/app.py::Flask.iter_blueprints"]}
+{"commit": "33145c36991c503aeb1e5870c27b720ec80d5079", "parent": "6d9d79c70da0104474564dfed510fc74eef1cb85", "answers": ["src/flask/cli.py::load_dotenv"]}
+{"commit": "25ab05e6a2ae248ab76002807d47c23952492f17", "parent": "7029674775023c076a1dc03367214d178423809a", "answers": ["src/flask/app.py::Flask.handle_exception"]}
+{"commit": "3dfc12e8d82a66c4041783fcaec58a7a24dbe348", "parent": "ef52e3e4a379b16a8b906ff101c6edae71d80dc9", "answers": ["src/flask/blueprints.py::Blueprint.__init__", "src/flask/blueprints.py::Blueprint.record", "src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "c6c6408c3fb96245a2e2afc4b754cdf065fdad47", "parent": "6979265fa643ed982d062f38d386c37bbbef0d9b", "answers": ["src/flask/helpers.py::run_async"]}
+{"commit": "5c6a0f0c121297362b4c78e4240dd8445b9d9f12", "parent": "fab26dcbe9215492420d28c47d50167716faaf4f", "answers": ["src/flask/app.py::Flask.add_url_rule", "src/flask/helpers.py::run_async"]}
+{"commit": "10b0d6b33f7a4414fd3f4474c0deceed2e40117e", "parent": "1a8549debb914eecc85cf63034093b55792c7e8f", "answers": ["src/flask/scaffold.py::get_root_path"]}
+{"commit": "26a6cc0f94dd25390e2b2d7462bb4a414a862b16", "parent": "1a8549debb914eecc85cf63034093b55792c7e8f", "answers": ["src/flask/cli.py::main"]}
+{"commit": "cb13128cf03b2f1b3c5b48eab518e57e7b5f6516", "parent": "188f4785adc4eddd0b185f33b400c2812915624f", "answers": ["src/flask/helpers.py::run_async"]}
+{"commit": "2889da67cb15ac6d5d882781d54014286d9ae010", "parent": "7f87f3dd93baf45d5f69f02a2dcf4493dfc4a1be", "answers": ["src/flask/app.py::Flask.ensure_sync", "src/flask/helpers.py::async_to_sync"]}
+{"commit": "fc82dd50e39700b14799df17578e2497b8f0248c", "parent": "80d9519a9c6f6e84d93432a675326da0a983bd46", "answers": ["src/flask/helpers.py::send_from_directory"]}
+{"commit": "7c5261407dae61679c268b44c63d73909c3fe652", "parent": "d8c37f43724cd9fb0870f77877b7c4c7e38a19e0", "answers": ["src/flask/blueprints.py::Blueprint.__init__", "src/flask/blueprints.py::Blueprint.add_url_rule"]}
+{"commit": "e93704fbfd5f40e48f8fe9034b6b0fe420d28fb3", "parent": "08e459e823235eecd86c635653f4bd6d6003c2b3", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "3ace642ef32eae3fa096bef85a87545eba3f53fc", "parent": "c04b0de558fe8e1ccb8edb4525d40e725ae9a24d", "answers": ["src/flask/helpers.py::_PackageBoundObject.static_folder"]}
+{"commit": "a7b02b3a07ae292ce376df2459eae3ffb4c06d52", "parent": "864875099762fd0209bacbb26985ce2bcd7f2ec0", "answers": ["src/flask/ctx.py::RequestContext.push"]}
+{"commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361", "parent": "f64fff64762c96b4ec1752f9a4e261fdc2ba4e33", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e", "parent": "0d594b8c0f13c70507aa61a7666c844c5e2aeda0", "answers": ["src/flask/blueprints.py::Blueprint.add_url_rule", "src/flask/scaffold.py::Scaffold.add_url_rule"]}
+{"commit": "8796b2a784bc45fcc6865cd80b2cba0601448727", "parent": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e", "answers": ["src/flask/scaffold.py::setupmethod"]}
+{"commit": "99afbb277d25d3b052e00b9a8da216054d51d62a", "parent": "a541c2ac8b05c2b23e11bd8540088fce1abc2373", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "c2920e2bd98cdb3dcccc2868c25b695d4780c620", "parent": "141fde1d8ec8663b4be98777750d2f58c6fe44ad", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "67b0b7e30d2304f628e966896748032022ac0257", "parent": "c2920e2bd98cdb3dcccc2868c25b695d4780c620", "answers": ["src/flask/app.py::Flask.inject_url_defaults", "src/flask/wrappers.py::Request.endpoint", "src/flask/wrappers.py::Request.blueprint", "src/flask/wrappers.py::Request.blueprints"]}
+{"commit": "9409be6e34e153bfdb0aac2c9eb7f60110109172", "parent": "63b306743fccdd52079034e82cbbeee182a4361d", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "714b0a467acab54091d8aeb73403d808abfbcf5b", "parent": "9409be6e34e153bfdb0aac2c9eb7f60110109172", "answers": ["src/flask/blueprints.py::Blueprint.register_blueprint"]}
+{"commit": "491ea32803cb05fb8fc4dfb81ec6c96f94529eb0", "parent": "0ce270d1f3615f222226fb316e505a60c1e3baab", "answers": ["src/flask/app.py::Flask._find_error_handler"]}
+{"commit": "270eb2df2a1606383f50ff079a32240966b43fbc", "parent": "491ea32803cb05fb8fc4dfb81ec6c96f94529eb0", "answers": ["src/flask/views.py::View.as_view", "src/flask/views.py::MethodView.dispatch_request"]}
+{"commit": "a44c7228600044f530856a33c7da147c528644ff", "parent": "399b851ed78ed985a222822114a01961c087f8fd", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "e18ed45c8863ac645f3ce17a155034b8384e726f", "parent": "a0afb6f37558261acb914b3c6afd04d918016cfb", "answers": ["src/flask/config.py::Config.from_envvar", "src/flask/config.py::Config.from_pyfile", "src/flask/config.py::Config.from_file", "src/flask/config.py::Config.from_json", "src/flask/config.py::Config.from_mapping"]}
+{"commit": "9a2adfba4d4310b005c222fcdfb85e96e3e6661d", "parent": "187f6ce4096222119b8490d7e3c671e4e41f64b6", "answers": ["src/flask/app.py::Flask.__init__", "src/flask/blueprints.py::Blueprint.__init__", "src/flask/scaffold.py::Scaffold.__init__", "src/flask/scaffold.py::Scaffold.static_folder"]}
+{"commit": "892ae955093cc3b7925230ff7bc346a6afb14f5d", "parent": "06cf349bb8b69d9946c3a6a64d32eb552cc7c28b", "answers": ["src/flask/json/__init__.py::JSONEncoder.default", "src/flask/json/__init__.py::dumps", "src/flask/json/__init__.py::jsonify"]}
+{"commit": "aa6dd09c2cab5eb15a45d73b5ade24b7b4131c5a", "parent": "66d9d4fa8d07dd50e4cb3036a9ae5f92c4693b84", "answers": ["src/flask/cli.py::DispatchingApp.__init__", "src/flask/cli.py::DispatchingApp._load_in_background", "src/flask/cli.py::DispatchingApp._flush_bg_loading_exception", "src/flask/cli.py::DispatchingApp._load_unlocked"]}
+{"commit": "9f0da9b770abfe3376ca0bbb09c535b42071feeb", "parent": "c3f923d0e0aba3ed5b6013c5d022021e4ae059cf", "answers": ["src/flask/cli.py::call_factory"]}
+{"commit": "aa1d34dc51fc63dabc46f388822ba73b15d3ef97", "parent": "24aab7a08d0b3f40d9fc9e49706854ef8be7a05f", "answers": ["src/flask/scaffold.py::Scaffold.teardown_request"]}
+{"commit": "166a2a6207027bff07fdfc5590ce04f9b37e9e8f", "parent": "4346498c85848c53843b810537b83a8f6124c9d3", "answers": ["src/flask/app.py::Flask.update_template_context", "src/flask/app.py::Flask.inject_url_defaults", "src/flask/app.py::Flask.preprocess_request", "src/flask/app.py::Flask.process_response", "src/flask/app.py::Flask.do_teardown_request"]}
+{"commit": "218534a9f20c98600e7c41321edb4063a8e158ca", "parent": "2bd7aed1a4e257b00df4282b96e7e96edc4567f6", "answers": ["src/flask/json/__init__.py::dumps", "src/flask/json/__init__.py::dump", "src/flask/json/__init__.py::loads", "src/flask/json/__init__.py::load"]}
+{"commit": "48f2afbf900560af061d50c73e4d3f9422ce4dbe", "parent": "f8cdc78ce10f32a46390799e7ac16d231fb35803", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "15a3e82823c894185771486510027a65295bcf94", "parent": "48f2afbf900560af061d50c73e4d3f9422ce4dbe", "answers": ["src/flask/helpers.py::_prepare_send_file_kwargs", "src/flask/helpers.py::send_from_directory"]}
+{"commit": "46b39e2698697408c6f8f8693e526cd1bb085684", "parent": "372066983fb206d4871a4a98c8db8b3953ce4394", "answers": ["src/flask/typing.py::ErrorHandlerCallable.__call__"]}
+{"commit": "e679a85b80df354f8632f8ab3e40135f16f5e6d0", "parent": "b831e8507c8849899ea3b30eb4b6af19de2bf06a", "answers": ["src/flask/cli.py::locate_app"]}
+{"commit": "282d8621dd4bdc3ee74e0d67b180e03f5f23899f", "parent": "c8bf420483469ad9aa11f617188637445daf80ea", "answers": ["src/flask/sessions.py::SessionInterface.open_session", "src/flask/sessions.py::SessionInterface.save_session"]}
+{"commit": "47e4bd5059fbe1e7f39b56f52c821ba0b39ded1c", "parent": "6b0c8cdac1fb9bbec88de3a514907c19e372c72a", "answers": ["src/flask/ctx.py::copy_current_request_context"]}
+{"commit": "a841cfabb58d3c1ac1d11b09353f458e759a63c2", "parent": "c5ca175004f1a153aff914eb14404973be05fb9b", "answers": ["src/flask/json/__init__.py::_dump_arg_defaults", "src/flask/json/__init__.py::_load_arg_defaults"]}
+{"commit": "b1a00ebc4c6f15055ddf15ecb17243a089f52a60", "parent": "633449a36c959d25577799eb3da76005a803d5cd", "answers": ["src/flask/ctx.py::after_this_request", "src/flask/ctx.py::copy_current_request_context"]}
+{"commit": "aab064fee164aa9f0ee35ba3065b031655888ce5", "parent": "d03df1fff396052d55bedbfc10cbe41a98caad14", "answers": ["src/flask/testing.py::FlaskClient.open"]}
+{"commit": "751d85f3de3f726446bb12e4ddfae885a6645ba1", "parent": "fdac8a5404e3e3a316568107a293f134707c75bb", "answers": ["src/flask/cli.py::FlaskGroup._load_plugin_commands"]}
+{"commit": "1be65b1b699b0512e3b38e3e05d42d083cfd12f1", "parent": "7c5f17a55e8cd233db17f4944a482cc497a6e7c6", "answers": ["src/flask/testing.py::FlaskClient.open"]}
+{"commit": "beae1249f7e580779ae18d2d831f7ec51e5aff98", "parent": "e06dad62f6b49dff935f241114b3590774e2786a", "answers": ["src/flask/cli.py::run_command"]}
+{"commit": "aa13521d42bfdb66bb0d89005cbe54a84eaa4fda", "parent": "3897a518014931a82c77a353e1e9c2248529b856", "answers": ["src/flask/cli.py::DispatchingApp._load_in_background"]}
+{"commit": "b707bf443afe856b77e09b7a41592f10d46e02df", "parent": "b655a9db30d8e78d2fe1044d6301a432f214a16b", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "190dd4df86874495f56bb088fbd0cb1d9f0e77a0", "parent": "88863288225d5ee13a79c463f2a39391b6a52c61", "answers": ["src/flask/app.py::Flask.make_response", "src/flask/helpers.py::make_response"]}
+{"commit": "faaa5594b2406260c3e4197fa6e80c3d19b6ab23", "parent": "cb7cd1e79b280d3fd80978ca82ae52881525a476", "answers": ["src/flask/ctx.py::AppContext.__exit__", "src/flask/ctx.py::RequestContext.__exit__", "src/flask/testing.py::FlaskClient.__exit__"]}
+{"commit": "c9a1f7ad6545c9cc27c41c385f1d4cd9c7cf1a98", "parent": "cb7cd1e79b280d3fd80978ca82ae52881525a476", "answers": ["src/flask/app.py::Flask.raise_routing_exception", "src/flask/debughelpers.py::FormDataRoutingRedirect.__init__"]}
+{"commit": "0a300d007d3a5ef902e0b3c91f6189267fbed182", "parent": "c9a1f7ad6545c9cc27c41c385f1d4cd9c7cf1a98", "answers": ["src/flask/debughelpers.py::attach_enctype_error_multidict", "src/flask/wrappers.py::Request._load_form_data"]}
+{"commit": "6578b493c8c8d5d9b4135cb964dbbc43318cfb12", "parent": "0a300d007d3a5ef902e0b3c91f6189267fbed182", "answers": ["src/flask/wrappers.py::Request.on_json_loading_failed"]}
+{"commit": "5050a18a0057df4cda6f6b00483d12d29cb59239", "parent": "dba2be9311d2abfd1b973c6bb578f416ee771fda", "answers": ["src/flask/cli.py::run_command"]}
+{"commit": "1e5dd430223369d13ea94ffffe22bca53a98e730", "parent": "f976d5bb88216e921a96998f767df31d7039e4ef", "answers": ["src/flask/scaffold.py::Scaffold.register_error_handler", "src/flask/scaffold.py::Scaffold._get_exc_class_and_code"]}
+{"commit": "eb5dd9f5ef255c578cbbe13c1cb4dd11389d5519", "parent": "a25d234cdddf584528dd6af21db736b6faad27af", "answers": ["src/flask/app.py::Flask.__init__"]}
+{"commit": "92acd05d9bd33419ab885e4472b28a1d5cc15d2e", "parent": "fac630379d31baaa1667894c2b5613304285a4bb", "answers": ["src/flask/helpers.py::url_for"]}
+{"commit": "39f93632964ecabfcb9c1980e2add922098aad80", "parent": "92acd05d9bd33419ab885e4472b28a1d5cc15d2e", "answers": ["src/flask/app.py::Flask.__init__", "src/flask/app.py::Flask.url_for", "src/flask/app.py::Flask.handle_url_build_error", "src/flask/helpers.py::url_for"]}
+{"commit": "69e2300608497bba103fd05735c878c0d642dd68", "parent": "00e2aac9371d94011279a6340ec3e7ecc86f097e", "answers": ["src/flask/app.py::Flask.__init__", "src/flask/app.py::Flask.create_jinja_environment", "src/flask/app.py::Flask.redirect"]}
+{"commit": "eb36135cfe6a17350617e47b70b9ad383206eded", "parent": "ca8e6217fe450435e024bcff3082d2a37445f7e1", "answers": ["src/flask/blueprints.py::Blueprint._is_setup_finished", "src/flask/blueprints.py::Blueprint.record", "src/flask/scaffold.py::Scaffold.route", "src/flask/scaffold.py::Scaffold.endpoint"]}
+{"commit": "3351a8677e5bd1e1b8cfe2860b73b3422cde4f31", "parent": "81be290ec8889c157c84bc7ce857f883396c5daf", "answers": ["src/flask/blueprints.py::Blueprint.app_errorhandler", "src/flask/scaffold.py::Scaffold.errorhandler"]}
+{"commit": "88bcf78439b66b5fcba9f4d3a1c56307f98dbf1d", "parent": "fb89745408cc02515815c792355c7e883b2d08a4", "answers": ["src/flask/scaffold.py::_find_package_path", "src/flask/scaffold.py::find_package"]}
+{"commit": "3ba37d2afe6511c3f3153248f7342174bea5b131", "parent": "88bcf78439b66b5fcba9f4d3a1c56307f98dbf1d", "answers": ["src/flask/scaffold.py::_find_package_path", "src/flask/scaffold.py::find_package"]}
+{"commit": "45174bf9a1e96e51ce589c7aa2c151249d1fdf11", "parent": "bab5a65e6eaee20ac1706fc9439ee538f59e652f", "answers": ["src/flask/views.py::MethodViewType.__init__"]}
+{"commit": "4f03a769d44f6740490dd4ddf70e094c12a6090c", "parent": "97298e06fe19298c3ff9d2e0ed9ba70bb3fda2c8", "answers": ["src/flask/app.py::Flask.run", "src/flask/cli.py::DispatchingApp.__init__", "src/flask/cli.py::FlaskGroup.main", "src/flask/cli.py::show_server_banner", "src/flask/debughelpers.py::explain_ignored_app_run"]}
+{"commit": "aa801c431ad1f979bce3ea1afbd88e7796ebfd7e", "parent": "4f03a769d44f6740490dd4ddf70e094c12a6090c", "answers": ["src/flask/cli.py::FlaskGroup.__init__", "src/flask/cli.py::FlaskGroup.main"]}
+{"commit": "c9e000b9cea2e117218d460874d86301fbb43c43", "parent": "ae547270e935b08d4deada9e28b049ff53debefe", "answers": ["src/flask/cli.py::with_appcontext", "src/flask/cli.py::FlaskGroup.get_command"]}
+{"commit": "ed42e9292811a95f2a68e06a9ae50cb5872216a3", "parent": "cec5f74110a7369992be1651c24b695d9fe55ab3", "answers": ["src/flask/sessions.py::SessionInterface.get_expiration_time"]}
+{"commit": "762382e436062183b1e1fa6f3bda594090a452e7", "parent": "7f2a0f4806e40fb5c139b5b20ca443948ce1f4dd", "answers": ["src/flask/app.py::Flask.make_response"]}
+{"commit": "46433e9807a1c960d6b2bb0e125cf16a90167d97", "parent": "762382e436062183b1e1fa6f3bda594090a452e7", "answers": ["src/flask/templating.py::_render"]}
+{"commit": "5544d09477af3221d988ec18b086930c2d9e67cd", "parent": "ab36542260c61f178b6e8f61312b706ac4c5f73e", "answers": ["src/flask/app.py::Flask.run", "src/flask/cli.py::FlaskGroup.make_context"]}
+{"commit": "c2810ffdd2f2becbc37d35f63b69034b8b9ed5b8", "parent": "9e686d93b69f0e73f801cc11a57839f4dfe2ca1a", "answers": ["src/flask/helpers.py::_prepare_send_file_kwargs", "src/flask/helpers.py::send_file", "src/flask/helpers.py::send_from_directory"]}
+{"commit": "ca2bfbb0ac66fbbeeedbf6bbe317bee45cb23d29", "parent": "1626aff602e3316642e69927333041370095c321", "answers": ["src/flask/app.py::Flask.make_response"]}
+{"commit": "0b2f809f9b56861dae3ae5154d73b4afaf632a0a", "parent": "89463cb77c7f3830c308cdfcc250255fd7377d01", "answers": ["src/flask/globals.py::_lookup_req_object", "src/flask/globals.py::_lookup_app_object", "src/flask/globals.py::_find_app"]}
+{"commit": "58f3536a8f5dfc18e559c518ae38cba52bec90a9", "parent": "7096b2c4b13660998ad9a7bc845c3e6c5779afaa", "answers": ["src/flask/templating.py::render_template", "src/flask/templating.py::render_template_string"]}
+{"commit": "095651be9eec58ddb0c2eb6158318b1c703c67c5", "parent": "02a08512527f997e43d1c01d03d4d473cab3b239", "answers": ["src/flask/ctx.py::has_request_context", "src/flask/ctx.py::has_app_context"]}
+{"commit": "a6a7a57380cd8f7410753c3b819ba6d09198d8c9", "parent": "4984753dbf5a247f46e2903011c981d0709973ff", "answers": ["src/flask/app.py::Flask.make_config"]}
+{"commit": "e3df23374cdb9342a823556170c53c9d987d0d33", "parent": "a0458efef6c8a5669bb6e78044a290bf560f962b", "answers": ["src/flask/cli.py::shell_command"]}
+{"commit": "de16718b39e3544688130339a0813997e3790c48", "parent": "6ab3cb8d0cb1fa28dd2e0118c07e481720bd684a", "answers": ["src/flask/cli.py::show_server_banner"]}
+{"commit": "cc66213e579d6b35d9951c21b685d0078f373c44", "parent": "3dc6db9d0cfddcfb971c382b014bb56ac3761d3c", "answers": ["src/flask/app.py::Flask.select_jinja_autoescape"]}
+{"commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98", "parent": "d9e56c7f4b04b050b28cf90778f44dcb2e0287f4", "answers": ["src/flask/app.py::Flask.__init__", "src/flask/blueprints.py::Blueprint.__init__", "src/flask/scaffold.py::Scaffold.__init__"]}
+{"commit": "79032ca5f1c4747e5aeaa193bdeb2e4eae410ea6", "parent": "631b6dd54619f5e71134297e3daa9bdbd1bc123b", "answers": ["src/flask/app.py::Flask.select_jinja_autoescape"]}
+{"commit": "4bc0e4943dfa637361aec2bb18dc9e1fabeaad12", "parent": "79032ca5f1c4747e5aeaa193bdeb2e4eae410ea6", "answers": ["src/flask/cli.py::run_command"]}
+{"commit": "d7b6c1f6703df405c69da45e7e0ba3d1aed512ce", "parent": "fa1ee7066807c21256e90089731c548b313394d2", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "cabda5935322d75e7aedb3ee6d59fb7ab62bd674", "parent": "d7b6c1f6703df405c69da45e7e0ba3d1aed512ce", "answers": ["src/flask/blueprints.py::Blueprint.register"]}
+{"commit": "fc03d0dfab64945169e1114cdc1fb39519a1e0c1", "parent": "2a33c1785412075c09f9f55b3e25f2bc995ca461", "answers": ["src/flask/blueprints.py::Blueprint._check_setup_finished"]}
+{"commit": "b10b6d4af1127fdfb0a74221af0c020ced71fece", "parent": "4c288bc97ea371817199908d0d9b12de9dae327e", "answers": ["src/flask/config.py::Config.from_file"]}
+{"commit": "c4b39ba2f3fede0555f18fc03b0f2499bb0d424b", "parent": "e7f8ae016696a6224d1db5c121bcf0282d528da8", "answers": ["src/flask/app.py::Flask.url_for", "src/flask/testing.py::EnvironBuilder.__init__"]}
+{"commit": "b8b410014d85f9861acc87c5f21c9a55a42d09c9", "parent": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d", "answers": ["src/flask/blueprints.py::Blueprint.__init__"]}
+{"commit": "04c21387dbc454fb59cae9c9bb21a13358cb5a34", "parent": "a30b6e723c4b58356176cc3f6cf63ce7320250e2", "answers": ["src/flask/testing.py::FlaskClient.session_transaction"]}
+{"commit": "c24f8c8199f8ceda7a7cfb5e91773eba595f5b67", "parent": "fa0ceb62f26579c3c7d9e18926af3e6f3e6e425c", "answers": ["src/flask/helpers.py::is_ip", "src/flask/sessions.py::SessionInterface.get_cookie_domain"]}
+{"commit": "9cb1a7a52d7927071e2b737d52f902f006969e82", "parent": "e1e4e82096efbf25aa3c65b706aec60f1b00dec7", "answers": ["src/flask/__init__.py::__getattr__", "src/flask/signals.py::Namespace.signal", "src/flask/signals.py::_FakeSignal.__init__", "src/flask/signals.py::_FakeSignal.send", "src/flask/signals.py::_FakeSignal._fail"]}
+{"commit": "84c007d34f7f0b8737310fe4d67be12c463e0130", "parent": "182ce3dd15dfa3537391c3efaf9c3ff407d134d4", "answers": ["src/flask/cli.py::routes_command"]}
+{"commit": "2e8fe7b2f2b541a60c90c625446647b22c5cacc2", "parent": "9659b11a45281662c6aa1194dc95b46b1f566ba6", "answers": ["src/flask/app.py::iscoroutinefunction", "src/flask/app.py::Flask.raise_routing_exception", "src/flask/helpers.py::abort", "src/flask/sessions.py::NullSession._fail"]}
+{"commit": "0ec9192cf25f5187d6521f2539489fa8d55336bb", "parent": "345f18442ceb29f9e365af99fc85bdc5986323d2", "answers": ["src/flask/__init__.py::__getattr__"]}
+{"commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d", "parent": "9532cba45d2339e90ebf04f178b1e4f2064e7328", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "8646edca6f47e2cd57464081b3911218d4734f8d", "parent": "a6367dac747c1e149c60767eee7e8aa9c281c58e", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.save_session"]}
+{"commit": "2abb7513dc52e9d9f2c73dde91f3b89d8f9492e4", "parent": "4911012cf426af25668e5d9beb756a732ca1a4f4", "answers": ["src/flask/config.py::Config.__init__", "src/flask/config.py::Config.from_pyfile", "src/flask/config.py::Config.from_file"]}
+{"commit": "84e11a1e827c0f55f9b9ee15952eddcf8a6492e0", "parent": "367e1df785a71e9004d9a87a221652bfc5a964ac", "answers": ["src/flask/helpers.py::get_root_path", "src/flask/scaffold.py::_find_package_path"]}
+{"commit": "bda295d37fa3809c95a93d01dd605d0222109889", "parent": "c8cf4694c60f0d81809468a1b45ec730496cc546", "answers": ["src/flask/helpers.py::get_root_path", "src/flask/scaffold.py::_matching_loader_thinks_module_is_package", "src/flask/scaffold.py::_find_package_path"]}
+{"commit": "17e146ad949b3d80438faf95e81b53c543cb50f5", "parent": "8a72b741616556b4f739ea79ab502c2d2038844a", "answers": ["src/flask/cli.py::ScriptInfo.load_app"]}
+{"commit": "72c85e80c8ef9e6d5b5644f7bb23cdc175ca3873", "parent": "0ec7f713d679ceed2c605e62ac5d38d579f29fa0", "answers": ["src/flask/sansio/blueprints.py::Blueprint.register"]}
+{"commit": "3f6b243cec6859185ea4064e84b33c07cc7febf6", "parent": "72c85e80c8ef9e6d5b5644f7bb23cdc175ca3873", "answers": ["src/flask/app.py::Flask.update_template_context"]}
+{"commit": "65271c105f7c247ecffc9a7121815276e092bd10", "parent": "90967ccb9ab1f757c2637a68ea2e16b8da2605f4", "answers": ["src/flask/app.py::Flask.create_url_adapter"]}
+{"commit": "438edcdf01c392619449a6bdbb18f6cf72ef7bb9", "parent": "b7c1290528f907c9f41afcdfd33a2227c73e26d3", "answers": ["src/flask/app.py::Flask.url_for"]}
+{"commit": "1d5abfadd7132c9a78e14e5ba6c07aed47115280", "parent": "b97165db75c6f4e99c3307b4a5a1f3b0d9f4de25", "answers": ["src/flask/cli.py::_validate_key"]}
+{"commit": "1af8f95785b85d0937153ee63d504c0b51934d80", "parent": "3435d2ff1589eb0c1a85cc294a20985910a1a606", "answers": ["src/flask/cli.py::SeparatedPathType.convert"]}
+{"commit": "87d5f5b9a9697434e6d972b021201105eabb54e6", "parent": "d5e321b792cd6f3cd7b072d175f47eacbd5ee14f", "answers": ["src/flask/cli.py::locate_app", "src/flask/config.py::ConfigAttribute.__get__"]}
+{"commit": "d718ecf6d3dfc4656d262154c59672437c1ea075", "parent": "0ce27278d234c13ce00019540ff8e9891542d1f2", "answers": ["src/flask/sansio/app.py::App.add_url_rule"]}
+{"commit": "28d5a4d71824ff5823ae310e3fd014b48b33d583", "parent": "66af0e55ef6631d05c691707da19d0f1c46921ea", "answers": ["src/flask/app.py::Flask.open_resource", "src/flask/app.py::Flask.open_instance_resource", "src/flask/blueprints.py::Blueprint.open_resource"]}
+{"commit": "2c3160304278d323da8485057770926d1b582579", "parent": "ce08bc704e24c01582052f5c544fae181d08386f", "answers": ["src/flask/cli.py::ScriptInfo.__init__", "src/flask/cli.py::_env_file_callback", "src/flask/cli.py::FlaskGroup.make_context", "src/flask/cli.py::load_dotenv"]}
+{"commit": "e13373f838ab34027c5a80e16a6cb8262d41eab7", "parent": "7522c4bcdb10449dc919e0ffbdebb92fe66822b5", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer"]}
+{"commit": "4f7156f2c3271613b34d04040b502b9d7ae35eb9", "parent": "10bdf61a0f751f3cb000f8f8ac5ac5b4bb535677", "answers": ["src/flask/app.py::Flask.create_url_adapter"]}
+{"commit": "f49dbfd3e451006a485e81ebce030495131c4454", "parent": "7b21d43d4c763b874bc86d4c2d69a48ee492dc22", "answers": ["src/flask/sessions.py::SecureCookieSession.__init__"]}
+{"commit": "d22bfcd4cfe3b93daddfce8521f77447ca8d6b84", "parent": "4fec712f329ceecd38729af6404a2c32aed83648", "answers": ["src/flask/__init__.py::__getattr__"]}
+{"commit": "da600394865c06a4772c433c1a560453dcf4f868", "parent": "08c480b3b31e896698bb773069026a61eb53d158", "answers": ["src/flask/cli.py::FlaskGroup.parse_args"]}
+{"commit": "7d5d1874581209f66ad7bcdfb7f85b2b9a7ca471", "parent": "c7c8dc38ea2890d62b7aaff7e4c016e4b98101b0", "answers": ["src/flask/__init__.py::__getattr__"]}
+{"commit": "fb54159861708558b5f5658ebdc14709d984361c", "parent": "941efd4a36ed0f27e13758874f95e3aa1d3ee163", "answers": ["src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer"]}
+{"commit": "53b8f08218796d95764c5252bccd8a50a173a6fb", "parent": "5addaf833b2e8c7a616f89dd8ad5a44b07d7c000", "answers": ["src/flask/testing.py::FlaskClient.open"]}
+{"commit": "9822a0351574790cb66c652fcc396ad7aa2b09d8", "parent": "49b7e7bc8fb69d605719991d1c0a99fcee689053", "answers": ["src/flask/helpers.py::stream_with_context"]}
+{"commit": "d8259eb11900285af9b80b0fa47f841174c054e3", "parent": "38b4c1e19b50494cfcdc9332899e09b7fed34979", "answers": ["src/flask/sansio/app.py::App.create_global_jinja_loader"]}
+{"commit": "dbd4c2882593f6118103120aa96fa9acdf7deedb", "parent": "85793d6c223dd845e8f218403a5ced83041d37e1", "answers": ["src/flask/sansio/app.py::App.select_jinja_autoescape"]}
+{"commit": "eca5fd1dfdc614c2df876cc32018a7d71f84ea82", "parent": "eb58d862cc4a8f31a369b6e9ad1724e9e642f13f", "answers": ["src/flask/helpers.py::redirect", "src/flask/sansio/app.py::App.redirect"]}
+{"commit": "3709c4a9a87e6ce8c26dc4a951e1df52ac9ecad0", "parent": "709f83f6a32da8cdaec196d7b785ab6827322008", "answers": ["src/flask/app.py::Flask.__init__", "src/flask/app.py::Flask.wsgi_app"]}
+{"commit": "a411a2434b09d9cbaa4074232b2c247d591bb655", "parent": "daca74d93a0edc458e618136de7d14803f06bc28", "answers": ["src/flask/ctx.py::AppContext.session", "src/flask/ctx.py::AppContext.push"]}
+{"commit": "fbb6f0bc4c60a0bada0e03c3480d0ccf30a3c1df", "parent": "7b0088693ece1bd3a9238a6fdf56ed8df7a4d43b", "answers": ["src/flask/app.py::Flask.do_teardown_request", "src/flask/app.py::Flask.do_teardown_appcontext", "src/flask/ctx.py::AppContext.pop"]}
+{"commit": "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6", "parent": "f00ad424ee3b050d382cc5b4aabb18afbb5e4ae7", "answers": ["src/flask/ctx.py::copy_current_request_context", "src/flask/helpers.py::stream_with_context"]}
+{"commit": "06ea505ce2b2042af26e96d35ebf159af7c0869d", "parent": "2ac89889f4cc330eabd50f295dcef02828522c69", "answers": ["src/flask/ctx.py::copy_current_request_context"]}
+{"commit": "de8429ffda8cfb54db175529e2bae72a24e1fa7e", "parent": "514fc6b3e8402e4c646d5284e97a4f0ab50a7c4b", "answers": ["src/flask/testing.py::FlaskClient.session_transaction"]}
+{"commit": "7203feabf723edae0286ae5dc64fec8ac4c91735", "parent": "de8429ffda8cfb54db175529e2bae72a24e1fa7e", "answers": ["src/flask/app.py::Flask.run"]}
+{"commit": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a", "parent": "d73fa1cdcbd8b1465c151db8924ba58b1dd14e35", "answers": ["src/flask/cli.py::SeparatedPathType.convert", "src/flask/helpers.py::_CollectErrors.raise_any", "src/flask/sessions.py::SessionInterface.get_expiration_time"]}
