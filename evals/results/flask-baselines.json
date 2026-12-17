@@ -1,0 +1,5420 @@
+{
+  "command": "uv run python -m evals.run flask",
+  "date": "2026-12-17T18:53:00+00:00",
+  "code_recall_commit": "7be6a2ebef58a82c9af23ec1ed5d13f56d9e4881",
+  "code_recall_uncommitted_changes": false,
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": null,
+  "k": 5,
+  "random_seed": 0,
+  "functions_indexed_across_all_questions": 121865,
+  "distinct_function_bodies": 2751,
+  "files_skipped_unparseable": 0,
+  "summary": {
+    "random": {
+      "all": {
+        "questions": 383,
+        "recall@5": 0.0195822454308094,
+        "mrr": 0.02830515532846315,
+        "p95_ms": 0.13249926269054413
+      },
+      "names a function": {
+        "questions": 80,
+        "recall@5": 0.029166666666666667,
+        "mrr": 0.035045385321919156,
+        "p95_ms": 0.12120045721530914
+      },
+      "doesn't": {
+        "questions": 303,
+        "recall@5": 0.017051705170517052,
+        "mrr": 0.026525556650322954,
+        "p95_ms": 0.1354999840259552
+      }
+    },
+    "grep": {
+      "all": {
+        "questions": 383,
+        "recall@5": 0.4994778067885117,
+        "mrr": 0.4236173464948237,
+        "p95_ms": 1.6703996807336807
+      },
+      "names a function": {
+        "questions": 80,
+        "recall@5": 0.584375,
+        "mrr": 0.5647780986936392,
+        "p95_ms": 1.5866998583078384
+      },
+      "doesn't": {
+        "questions": 303,
+        "recall@5": 0.4770627062706271,
+        "mrr": 0.38634718089777675,
+        "p95_ms": 1.6853008419275284
+      }
+    }
+  },
+  "per_question": [
+    {
+      "commit": "61263e08f9c763a6c2b3fec6428c972dea2f7cad",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00909090909090909,
+        "seconds": 6.579980254173279e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007655993103981018
+      }
+    },
+    {
+      "commit": "eccee36964832577aad8d8a3108b7f39958ba8b0",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009900990099009901,
+        "seconds": 6.800144910812378e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.0008578989654779434
+      }
+    },
+    {
+      "commit": "6a2524634dec3a7bc71a8b7076ab937d77253c6a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.016666666666666666,
+        "seconds": 6.249919533729553e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0009319987148046494
+      }
+    },
+    {
+      "commit": "fe6bcffdad73fc8f683dadf1a86229fdfd3a571c",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005714285714285714,
+        "seconds": 7.249973714351654e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.0010049007833003998
+      }
+    },
+    {
+      "commit": "29f7c10a5dea499f64188e29a4e08161dbf14eff",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005263157894736842,
+        "seconds": 7.059983909130096e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009439997375011444
+      }
+    },
+    {
+      "commit": "5d3e7b737c834595735cbeb81077739dd950f396",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008695652173913044,
+        "seconds": 6.570108234882355e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0006463006138801575
+      }
+    },
+    {
+      "commit": "82b7983b2a0262645dd4dcb72c441b7affa816be",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.07142857142857142,
+        "seconds": 6.30989670753479e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.015625,
+        "seconds": 0.0009441990405321121
+      }
+    },
+    {
+      "commit": "19df249c8907d79d58b8c9dc5fa5cea6e40ad2e7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008695652173913044,
+        "seconds": 6.400048732757568e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0625,
+        "seconds": 0.0007959995418787003
+      }
+    },
+    {
+      "commit": "1cd9e91810fcfc3b3ca4e8c157593af28de427d6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015151515151515152,
+        "seconds": 6.699934601783752e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.08333333333333333,
+        "seconds": 0.0010067988187074661
+      }
+    },
+    {
+      "commit": "94a3968d69c30c54ea60939a5a84c5bac33601bb",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0136986301369863,
+        "seconds": 6.439909338951111e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.004784688995215311,
+        "seconds": 0.000609399750828743
+      }
+    },
+    {
+      "commit": "ec0d208bc14c49c611ae05d391b1edb35af854c7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01818181818181818,
+        "seconds": 6.929971277713776e-05
+      },
+      "grep": {
+        "recall@5": 0.25,
+        "rr": 0.25,
+        "seconds": 0.0012632999569177628
+      }
+    },
+    {
+      "commit": "08ac3aa4e3739e20d385c4c2973893945f228470",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0037593984962406013,
+        "seconds": 6.400048732757568e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0005766004323959351
+      }
+    },
+    {
+      "commit": "eae48d97b085626c1860a900a27ff63c439e0edb",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.25,
+        "rr": 0.2,
+        "seconds": 6.869994103908539e-05
+      },
+      "grep": {
+        "recall@5": 0.25,
+        "rr": 0.2,
+        "seconds": 0.0006264001131057739
+      }
+    },
+    {
+      "commit": "7126a22334c881101b5c5f8bdc00d008cb7229aa",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.013513513513513514,
+        "seconds": 8.540041744709015e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05,
+        "seconds": 0.0017024986445903778
+      }
+    },
+    {
+      "commit": "a6c6cc18f5eab148cb15a65fe6543fb5f1272765",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007042253521126761,
+        "seconds": 7.500126957893372e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0008992012590169907
+      }
+    },
+    {
+      "commit": "aa4700c276999a002bd6ddf8c7d35993429ec2d7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00847457627118644,
+        "seconds": 7.00000673532486e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008623991161584854
+      }
+    },
+    {
+      "commit": "0e44cca8e32f17e78f73a127ebe8d8c627c3fe13",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0064516129032258064,
+        "seconds": 7.040053606033325e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.0008535012602806091
+      }
+    },
+    {
+      "commit": "b31252db55cfac4605ad917d34eaa55fff248a38",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005208333333333333,
+        "seconds": 7.520057260990143e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.02631578947368421,
+        "seconds": 0.0007658004760742188
+      }
+    },
+    {
+      "commit": "7d506f2408520ecb21025f93d9ece00431004501",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006134969325153374,
+        "seconds": 8.030049502849579e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009297002106904984
+      }
+    },
+    {
+      "commit": "1b7fad37167095f4c1981ed7987254ff5c6de6c0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0048543689320388345,
+        "seconds": 7.970072329044342e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007213987410068512
+      }
+    },
+    {
+      "commit": "2de525c720bea58c088decedd89bab5914e39a7e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035335689045936395,
+        "seconds": 7.650069892406464e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.006711409395973154,
+        "seconds": 0.0005837008357048035
+      }
+    },
+    {
+      "commit": "348bf52188b9f7bef1096d8fe70edf2e62ea04a8",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007633587786259542,
+        "seconds": 0.00013730116188526154
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.001164199784398079
+      }
+    },
+    {
+      "commit": "967907ee81cbc671cd8982bdc02a9d3335fdde11",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005780346820809248,
+        "seconds": 6.859935820102692e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009438004344701767
+      }
+    },
+    {
+      "commit": "883f82f2617f893d024b3fcee8fd9bbe0b0d9341",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.038461538461538464,
+        "seconds": 7.330067455768585e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.016666666666666666,
+        "seconds": 0.0007565002888441086
+      }
+    },
+    {
+      "commit": "5e12748d0efb5fc3d1f6a68d7bf05fd8980a2fd4",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 6.77015632390976e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05,
+        "seconds": 0.0007582996040582657
+      }
+    },
+    {
+      "commit": "6af9690ae9800f5a6074c70498cba4b26335ec72",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0049261083743842365,
+        "seconds": 6.780028343200684e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0006400998681783676
+      }
+    },
+    {
+      "commit": "99c99c4c16b1327288fd76c44bc8635a1de452bc",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004878048780487805,
+        "seconds": 6.630085408687592e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0006744991987943649
+      }
+    },
+    {
+      "commit": "011b129b6bc615c7a24de626dd63b6a311fa6ce6",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005376344086021506,
+        "seconds": 6.340071558952332e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008132997900247574
+      }
+    },
+    {
+      "commit": "93fe1d54bd44b190aa0f58990bc397bf22324452",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01020408163265306,
+        "seconds": 0.0001113004982471466
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007144995033740997
+      }
+    },
+    {
+      "commit": "5da31f8af36012a4f76c3bd0d536ae107e0519b5",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02127659574468085,
+        "seconds": 5.719996988773346e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0003750994801521301
+      }
+    },
+    {
+      "commit": "b3767ae59f8d916333ebc2cc04d962fa33f76580",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.013513513513513514,
+        "seconds": 6.859935820102692e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.010869565217391304,
+        "seconds": 0.0006593987345695496
+      }
+    },
+    {
+      "commit": "5505827a4bd759a24696258983ec14c768358af8",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.045454545454545456,
+        "seconds": 8.129887282848358e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.000874299556016922
+      }
+    },
+    {
+      "commit": "d526932a09557be4aff6d27261cabb7c5c5ebb8d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006802721088435374,
+        "seconds": 6.650015711784363e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0008613001555204391
+      }
+    },
+    {
+      "commit": "daa3f272da477470d23481d409d54f989136ac32",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014492753623188406,
+        "seconds": 7.020123302936554e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.022727272727272728,
+        "seconds": 0.0009711999446153641
+      }
+    },
+    {
+      "commit": "952a6c8989137bb0c44adaf37df0227b8e426a75",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008771929824561403,
+        "seconds": 6.759911775588989e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0009327996522188187
+      }
+    },
+    {
+      "commit": "edb65cc0f056bdfb201531066976e1cb8a90ad1f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.03333333333333333,
+        "seconds": 7.459893822669983e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008979011327028275
+      }
+    },
+    {
+      "commit": "daceb3e3a028b4b408c4bbdbdef0047f1de3a7c9",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006024096385542169,
+        "seconds": 7.249973714351654e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009415987879037857
+      }
+    },
+    {
+      "commit": "a4df0fbb397e13bd7c6475dbde5f44727474c3c7",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0036900369003690036,
+        "seconds": 6.249919533729553e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.008403361344537815,
+        "seconds": 0.0008907988667488098
+      }
+    },
+    {
+      "commit": "cc536c8a7b6f61fedb2d0cb1abdd643d8e987afe",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0037593984962406013,
+        "seconds": 7.750093936920166e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0009068995714187622
+      }
+    },
+    {
+      "commit": "9f1be8e795ace494018689c87d8a5e5601313e4d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 7.859990000724792e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0009623002260923386
+      }
+    },
+    {
+      "commit": "2bf477cfeafd87c69b88e1ec58b5eb67abf756e2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 7.589906454086304e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.00423728813559322,
+        "seconds": 0.000683000311255455
+      }
+    },
+    {
+      "commit": "88500f5cc709e2e931e6547ed9b58033a50215a8",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00510204081632653,
+        "seconds": 6.750039756298065e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0010106004774570465
+      }
+    },
+    {
+      "commit": "6aee9f6d77e0696bd570d6095445d73c48539f8a",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0625,
+        "seconds": 0.00015369988977909088
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0016383007168769836
+      }
+    },
+    {
+      "commit": "96ec24f6e0ff77a24d0151afe20ec7c97118019f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01818181818181818,
+        "seconds": 7.610023021697998e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.001048000529408455
+      }
+    },
+    {
+      "commit": "bdbca923ef26424f605b4c744131512a5edb0f1e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007246376811594203,
+        "seconds": 7.509998977184296e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.029411764705882353,
+        "seconds": 0.0006961002945899963
+      }
+    },
+    {
+      "commit": "9594876c1f6377a3f8b911d31e8c941295baa281",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006756756756756757,
+        "seconds": 6.789900362491608e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0006575994193553925
+      }
+    },
+    {
+      "commit": "8482ce6b8ca9f1110b86bff4c3f998655fdecf8a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015873015873015872,
+        "seconds": 6.509944796562195e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.01282051282051282,
+        "seconds": 0.0006678998470306396
+      }
+    },
+    {
+      "commit": "ba07f5bd81f66a40333cc619d0a8a7b3c17ec49f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004098360655737705,
+        "seconds": 7.160007953643799e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0009164996445178986
+      }
+    },
+    {
+      "commit": "8458cc5cd10bac1dabea3dae86424bce46926a49",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003663003663003663,
+        "seconds": 7.610023021697998e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010599009692668915
+      }
+    },
+    {
+      "commit": "fe5f714026b68b1416c3d3985bce5063901c320f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 6.689876317977905e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0005725007504224777
+      }
+    },
+    {
+      "commit": "03ea11fe76a593c146c347f49d8285efb36bb886",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00392156862745098,
+        "seconds": 0.00012310035526752472
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0016703996807336807
+      }
+    },
+    {
+      "commit": "af515cc7ea561292b07195c6a93662b7ca189e21",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0045045045045045045,
+        "seconds": 6.970018148422241e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0006782002747058868
+      }
+    },
+    {
+      "commit": "7c271401b284e6fcc2040fffe317342e2a17a902",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.00011599995195865631
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008680988103151321
+      }
+    },
+    {
+      "commit": "501b8590dd8b262c93d52c92ab4b743af1f5d317",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015873015873015872,
+        "seconds": 7.499940693378448e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.0011092983186244965
+      }
+    },
+    {
+      "commit": "6e46d0cd3969f6c13ff61c95c81a975192232fed",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004048582995951417,
+        "seconds": 7.419846951961517e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.022727272727272728,
+        "seconds": 0.0011097993701696396
+      }
+    },
+    {
+      "commit": "0514ba2de1751de1b0c9a223c96f6a7145714e6a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005263157894736842,
+        "seconds": 6.59991055727005e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009409002959728241
+      }
+    },
+    {
+      "commit": "0e4607000d1e4a33a06c98578ec06226a43cdc56",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007352941176470588,
+        "seconds": 7.399916648864746e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.0007620006799697876
+      }
+    },
+    {
+      "commit": "16471795117bb2d200888e49af5b621377bc1436",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 6.810016930103302e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05263157894736842,
+        "seconds": 0.0010120999068021774
+      }
+    },
+    {
+      "commit": "b8e826c16bbbada9128b70357c218ef79425499d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.023255813953488372,
+        "seconds": 6.869994103908539e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.006535947712418301,
+        "seconds": 0.0009658001363277435
+      }
+    },
+    {
+      "commit": "516ce59f95a3b5d2fffbcde8abfdf1951e748361",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.047619047619047616,
+        "seconds": 7.970072329044342e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0036101083032490976,
+        "seconds": 0.000713299959897995
+      }
+    },
+    {
+      "commit": "0f1cf50f97a617114078be3dbae3152339ff13ad",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00425531914893617,
+        "seconds": 7.670000195503235e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05263157894736842,
+        "seconds": 0.0012710001319646835
+      }
+    },
+    {
+      "commit": "c4139e0e5de5ffa8f103956bdcc1ca7cf9e500fd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015873015873015872,
+        "seconds": 6.520003080368042e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.01020408163265306,
+        "seconds": 0.0008454993367195129
+      }
+    },
+    {
+      "commit": "6c5ef2bc5c7c304c8d4a2ddbb8666167ae73d4c4",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003676470588235294,
+        "seconds": 6.699934601783752e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0007936991751194
+      }
+    },
+    {
+      "commit": "ca547f0ec375a8a3e8c623cfa6b747d68e75a239",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 7.599964737892151e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.012345679012345678,
+        "seconds": 0.0012378990650177002
+      }
+    },
+    {
+      "commit": "23de58682c730a67820e77605386a16303d57447",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.06666666666666667,
+        "seconds": 7.58003443479538e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0625,
+        "seconds": 0.000673200935125351
+      }
+    },
+    {
+      "commit": "f0f458e0c5c4610cc210ef80a89b2b0870baa1b6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004694835680751174,
+        "seconds": 6.520003080368042e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03571428571428571,
+        "seconds": 0.0008013993501663208
+      }
+    },
+    {
+      "commit": "f0d3b71a94994d52d64d315bc8ef7371db14d76f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0072992700729927005,
+        "seconds": 6.890110671520233e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0035335689045936395,
+        "seconds": 0.0007473006844520569
+      }
+    },
+    {
+      "commit": "1df2788a8f29a1238cbdebd7fa59b0d6218995b5",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02631578947368421,
+        "seconds": 6.680004298686981e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.02127659574468085,
+        "seconds": 0.0007093008607625961
+      }
+    },
+    {
+      "commit": "62b0b6652aab03fcf7c411de4d2cbd242ed05ec9",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008264462809917356,
+        "seconds": 7.819943130016327e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 0.0006623994559049606
+      }
+    },
+    {
+      "commit": "5c4fa7e91cca82f769c11b098114aa6d3322599b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004405286343612335,
+        "seconds": 6.859935820102692e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0034602076124567475,
+        "seconds": 0.0006779991090297699
+      }
+    },
+    {
+      "commit": "136a833a8d65f2b89c277d9b909fef5f8a4628de",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0056179775280898875,
+        "seconds": 6.360001862049103e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.000853201374411583
+      }
+    },
+    {
+      "commit": "e00e2c22aadf9e5b9dc353c31f1b70dad488b47a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.045454545454545456,
+        "seconds": 6.929971277713776e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.013157894736842105,
+        "seconds": 0.000738801434636116
+      }
+    },
+    {
+      "commit": "71e10be28665eee6a919045f9e5d8773508dc756",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035971223021582736,
+        "seconds": 7.049925625324249e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.0007835999131202698
+      }
+    },
+    {
+      "commit": "098ea0c8ca3b2f3c6715b1048bec6a42db6298e1",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.00016869977116584778
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.000555800274014473
+      }
+    },
+    {
+      "commit": "92ce20eeacf5de24803abaf70a3658806fa4d74f",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00625,
+        "seconds": 6.670132279396057e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0007163994014263153
+      }
+    },
+    {
+      "commit": "c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 7.149949669837952e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007096994668245316
+      }
+    },
+    {
+      "commit": "9cd32cac32433d7ea03cbd64de6ab5c8ea64a981",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02564102564102564,
+        "seconds": 7.729977369308472e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0009525995701551437
+      }
+    },
+    {
+      "commit": "a30951ec28e23a5d1c9380c4bd5844f2290c1dc8",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006622516556291391,
+        "seconds": 6.750039756298065e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010326001793146133
+      }
+    },
+    {
+      "commit": "1f0ca894a27f12131079c27eccdcc3fc9283eadd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006802721088435374,
+        "seconds": 6.780028343200684e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03571428571428571,
+        "seconds": 0.0006074998527765274
+      }
+    },
+    {
+      "commit": "f3d661de6676125bc765e286c5dd89e3e10ad82d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008547008547008548,
+        "seconds": 9.899958968162537e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0005952008068561554
+      }
+    },
+    {
+      "commit": "7186a5aaf571e1d08a617138867998cbea518522",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006993006993006993,
+        "seconds": 7.110089063644409e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03333333333333333,
+        "seconds": 0.001035798341035843
+      }
+    },
+    {
+      "commit": "0e79aba40d2497218736448ced708fcf4f8943b3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0036363636363636364,
+        "seconds": 6.520003080368042e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.004,
+        "seconds": 0.0008281990885734558
+      }
+    },
+    {
+      "commit": "36425d5f91b57210f7707de9564377fea93825b2",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0038910505836575876,
+        "seconds": 9.66005027294159e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0014347992837429047
+      }
+    },
+    {
+      "commit": "789715adb9949f58b7b0272bed1a58d7cd0fad30",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.05263157894736842,
+        "seconds": 7.22985714673996e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007255002856254578
+      }
+    },
+    {
+      "commit": "0832e77b145b226bac4ee82144221800a0f7d34a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003663003663003663,
+        "seconds": 0.00010590068995952606
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0013974010944366455
+      }
+    },
+    {
+      "commit": "3fc8be5a4e9c1db58dcc74d3d48bf70b6a8db932",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 6.769970059394836e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.001136699691414833
+      }
+    },
+    {
+      "commit": "1636a4c410a1bf3713bc1da8d4de7ca66cdf1681",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0036900369003690036,
+        "seconds": 6.899982690811157e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010150987654924393
+      }
+    },
+    {
+      "commit": "c9b33d0e860e347f1ed46eebadbfef4f5422b6da",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014084507042253521,
+        "seconds": 7.110089063644409e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0012785997241735458
+      }
+    },
+    {
+      "commit": "8a8a60815294eb9d5db0c2d451c6c9d959c7c499",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.07142857142857142,
+        "seconds": 8.220039308071136e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03225806451612903,
+        "seconds": 0.0015866998583078384
+      }
+    },
+    {
+      "commit": "a7f1a21c1204828388eaed1e3903a74c904c8147",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00398406374501992,
+        "seconds": 8.230097591876984e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0012845993041992188
+      }
+    },
+    {
+      "commit": "46e8427d814589145ffcdc10cce45b791bde795b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003703703703703704,
+        "seconds": 0.00011930055916309357
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0015341006219387054
+      }
+    },
+    {
+      "commit": "5b7fd9ad889e54d4d694d310b559c921d7df75cf",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.025,
+        "seconds": 8.63000750541687e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.001138400286436081
+      }
+    },
+    {
+      "commit": "7a7a163ff18c4491b8c2a6cd0630a6f4e4ce2984",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007751937984496124,
+        "seconds": 6.920099258422852e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.0009467005729675293
+      }
+    },
+    {
+      "commit": "0049922f2e690a6d58f335ca9196c95f1de84370",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0051813471502590676,
+        "seconds": 6.929971277713776e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007918011397123337
+      }
+    },
+    {
+      "commit": "6ef45f30ab0e95d80ee2a29168f098e9037b9e0b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015151515151515152,
+        "seconds": 7.370114326477051e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.02857142857142857,
+        "seconds": 0.0007195994257926941
+      }
+    },
+    {
+      "commit": "bf023e7dc0bae78ff0ab14dc9f10a87e2b56f676",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0037174721189591076,
+        "seconds": 6.979890167713165e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.000799400731921196
+      }
+    },
+    {
+      "commit": "00d6e339ec789e7b92007297e840a671a5e38a7b",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003952569169960474,
+        "seconds": 7.780082523822784e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0014770012348890305
+      }
+    },
+    {
+      "commit": "d50a5db5ed07a14733b8cbfc0962b793209014dd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006289308176100629,
+        "seconds": 7.219985127449036e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0007869992405176163
+      }
+    },
+    {
+      "commit": "09b49104f39f111b58d60a819551cca4bde305cc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004484304932735426,
+        "seconds": 7.770024240016937e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0020134001970291138
+      }
+    },
+    {
+      "commit": "19fbe3a18f36b02f22f8f545e015f60343c844ac",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007874015748031496,
+        "seconds": 7.089972496032715e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008966997265815735
+      }
+    },
+    {
+      "commit": "13754b6d117eb6847cca45475412fdd05025f1b8",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011111111111111112,
+        "seconds": 8.359923958778381e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0017802007496356964
+      }
+    },
+    {
+      "commit": "697f7b9365304c45216e6c8dd307d931ea1506d0",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003676470588235294,
+        "seconds": 0.00010300055146217346
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007096994668245316
+      }
+    },
+    {
+      "commit": "c3d49e29ea42d2f468bc780c15683ca197b50d02",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004424778761061947,
+        "seconds": 7.459893822669983e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0015401989221572876
+      }
+    },
+    {
+      "commit": "2a6579430649d6514384ca592730c6995e140c43",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.041666666666666664,
+        "seconds": 6.850063800811768e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010666996240615845
+      }
+    },
+    {
+      "commit": "f7c35bf0d51d1ae02709e39fe29110e12f64fb87",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004291845493562232,
+        "seconds": 7.599964737892151e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007974989712238312
+      }
+    },
+    {
+      "commit": "ae133aa1734775f03560bde3d98c7f7d1c1569f7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.5,
+        "seconds": 7.660128176212311e-05
+      },
+      "grep": {
+        "recall@5": 0.6666666666666666,
+        "rr": 1.0,
+        "seconds": 0.0011237002909183502
+      }
+    },
+    {
+      "commit": "ced719ea18a56f6c4075e08dbe05f0e77eac1866",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006134969325153374,
+        "seconds": 6.970018148422241e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.030303030303030304,
+        "seconds": 0.0009915996342897415
+      }
+    },
+    {
+      "commit": "b4eb6534d52e86af3979b06734e5779f6bb9a4f6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.016129032258064516,
+        "seconds": 7.189996540546417e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.000870000571012497
+      }
+    },
+    {
+      "commit": "668061a5fc928a5055815acf818b02baf1aef37b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003436426116838488,
+        "seconds": 7.58003443479538e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03333333333333333,
+        "seconds": 0.0007389988750219345
+      }
+    },
+    {
+      "commit": "637eae548935ad1434459c1afac286c8686abeed",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011764705882352941,
+        "seconds": 8.33999365568161e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.0011090990155935287
+      }
+    },
+    {
+      "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007462686567164179,
+        "seconds": 7.059983909130096e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.0009417999535799026
+      }
+    },
+    {
+      "commit": "75f537fb87ea3d60465a82c5c221104bcceef1f2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014705882352941176,
+        "seconds": 9.590014815330505e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.0007194001227617264
+      }
+    },
+    {
+      "commit": "ae41df9a77ceab4469029b043e38333b8654e1da",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02040816326530612,
+        "seconds": 8.470006287097931e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.5,
+        "seconds": 0.0014374982565641403
+      }
+    },
+    {
+      "commit": "38df3df7357a152ae8e6fa8c596a7c9c595b2fc3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.022222222222222223,
+        "seconds": 7.249973714351654e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.5,
+        "seconds": 0.0010656006634235382
+      }
+    },
+    {
+      "commit": "e7cd68ba58b78309a342fbce68f6ef1edef3e5e5",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007518796992481203,
+        "seconds": 7.169879972934723e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.001109899953007698
+      }
+    },
+    {
+      "commit": "7106fb63578deef49741096d3d5aa04db89e15ae",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009345794392523364,
+        "seconds": 0.00014089979231357574
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.000828498974442482
+      }
+    },
+    {
+      "commit": "7a1a594b2649890fca5d0e2a24db111046d68f39",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005376344086021506,
+        "seconds": 9.949877858161926e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05263157894736842,
+        "seconds": 0.0011234991252422333
+      }
+    },
+    {
+      "commit": "bdf31cd423a295de2f6956b2e8da1d8f26c91858",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00425531914893617,
+        "seconds": 7.099844515323639e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0037593984962406013,
+        "seconds": 0.0006233006715774536
+      }
+    },
+    {
+      "commit": "48c2925664e154711e97385cc197be8bbb59572d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004807692307692308,
+        "seconds": 7.059983909130096e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.0012314990162849426
+      }
+    },
+    {
+      "commit": "4f689c41d9d5aa1161b185de9bd7fb6d85b6cc25",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.03333333333333333,
+        "seconds": 7.17993825674057e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.029411764705882353,
+        "seconds": 0.001296401023864746
+      }
+    },
+    {
+      "commit": "4a53840df00c3338e42afbf78811382a0d232484",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014925373134328358,
+        "seconds": 7.960014045238495e-05
+      },
+      "grep": {
+        "recall@5": 0.6666666666666666,
+        "rr": 1.0,
+        "seconds": 0.0005802996456623077
+      }
+    },
+    {
+      "commit": "b8eba0a3fa940f85d43aa2a26bd31a75a446eb28",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01,
+        "seconds": 6.850063800811768e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0011929012835025787
+      }
+    },
+    {
+      "commit": "045dccaefbb2582c260e324aebaec425d355b725",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006711409395973154,
+        "seconds": 7.06985592842102e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0008090995252132416
+      }
+    },
+    {
+      "commit": "42905b8a55adf66a77b2b11797092a64b51d526e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.013888888888888888,
+        "seconds": 8.120015263557434e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0014320015907287598
+      }
+    },
+    {
+      "commit": "217d5f9bc063ef8a605002648035c3e03c103a5f",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.06666666666666667,
+        "seconds": 8.819997310638428e-05
+      },
+      "grep": {
+        "recall@5": 0.6666666666666666,
+        "rr": 1.0,
+        "seconds": 0.0008908994495868683
+      }
+    },
+    {
+      "commit": "6637e201743225f8fc840d3b7cfcdae67f2895ef",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003861003861003861,
+        "seconds": 9.560026228427887e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0019295010715723038
+      }
+    },
+    {
+      "commit": "b5f4c5215022a01823675038bc246dd1d771a543",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004739336492890996,
+        "seconds": 7.769837975502014e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0013481993228197098
+      }
+    },
+    {
+      "commit": "235c830759beca55a9d141c689f2a8c88a19f3d2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015873015873015872,
+        "seconds": 8.499994874000549e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.024390243902439025,
+        "seconds": 0.0014169011265039444
+      }
+    },
+    {
+      "commit": "0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003105590062111801,
+        "seconds": 8.380040526390076e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0010087992995977402
+      }
+    },
+    {
+      "commit": "fe1bf3c8213c56e045ead8afa84773f181b3dab6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003278688524590164,
+        "seconds": 8.310005068778992e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008662007749080658
+      }
+    },
+    {
+      "commit": "4fc48200a58907ffdf136961b84ef7d19192e6ef",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014925373134328358,
+        "seconds": 7.900036871433258e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.25,
+        "seconds": 0.0015334989875555038
+      }
+    },
+    {
+      "commit": "d41e2e6a5db3211ecd3c3f3f55934474406ffac2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010869565217391304,
+        "seconds": 7.559917867183685e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.007633587786259542,
+        "seconds": 0.0011470001190900803
+      }
+    },
+    {
+      "commit": "e9386a72738bfc77cbfbce6c648f8b638dd7b836",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015384615384615385,
+        "seconds": 9.050033986568451e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009591002017259598
+      }
+    },
+    {
+      "commit": "4f30cb7c57c4b5d74ba98953f59670a647623f7a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0036231884057971015,
+        "seconds": 0.00011670030653476715
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.025,
+        "seconds": 0.0007611997425556183
+      }
+    },
+    {
+      "commit": "59f7966e3192bcf478a213ba0aa9cd3bda7da4e4",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00641025641025641,
+        "seconds": 7.789954543113708e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0011912006884813309
+      }
+    },
+    {
+      "commit": "491d331e6e0a7915c9e6d9b3287688ac7a3f56ca",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.25,
+        "rr": 0.2,
+        "seconds": 9.990110993385315e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 0.0008685998618602753
+      }
+    },
+    {
+      "commit": "66b1b752da1ccc67c1073d4a99c4141a1b2be445",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011363636363636364,
+        "seconds": 8.190050721168518e-05
+      },
+      "grep": {
+        "recall@5": 0.6,
+        "rr": 1.0,
+        "seconds": 0.002413099631667137
+      }
+    },
+    {
+      "commit": "2f57a0b917478a028859b9d036b59cf1bba6cad2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014925373134328358,
+        "seconds": 9.399838745594025e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.001178000122308731
+      }
+    },
+    {
+      "commit": "5436dddf64f0103088c4ca212f16efa40c88766a",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.03125,
+        "seconds": 7.629953324794769e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05,
+        "seconds": 0.00194539874792099
+      }
+    },
+    {
+      "commit": "c23a63a185104b4dc39fe53d82254059c5ff4727",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00558659217877095,
+        "seconds": 8.640065789222717e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.0008937008678913116
+      }
+    },
+    {
+      "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.08333333333333333,
+        "seconds": 0.0001683998852968216
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0017464999109506607
+      }
+    },
+    {
+      "commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010416666666666666,
+        "seconds": 7.189996540546417e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.007518796992481203,
+        "seconds": 0.0005153995007276535
+      }
+    },
+    {
+      "commit": "c52e1b7388c17466a551391cdf81964bf0b7aef0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006802721088435374,
+        "seconds": 8.480064570903778e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0010818000882863998
+      }
+    },
+    {
+      "commit": "f7983ae96a5da9c7763ebd65947fb6032e2df36c",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00510204081632653,
+        "seconds": 0.00012120045721530914
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 0.0011873990297317505
+      }
+    },
+    {
+      "commit": "06f96df67e291caeaeb09ad296aa368c80cc1a58",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0044444444444444444,
+        "seconds": 7.729977369308472e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.001033000648021698
+      }
+    },
+    {
+      "commit": "333865ea34acefbca565170881ff403fd7840d57",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009615384615384616,
+        "seconds": 7.379986345767975e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03571428571428571,
+        "seconds": 0.001168699935078621
+      }
+    },
+    {
+      "commit": "3738f7ff99661fa0319ebe2d8228ad8c479fb46a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 7.940083742141724e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.002229999750852585
+      }
+    },
+    {
+      "commit": "a1d9ebe4abebdb824aa9a397b001de5f9130e7a3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003424657534246575,
+        "seconds": 8.090026676654816e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.027777777777777776,
+        "seconds": 0.0010407008230686188
+      }
+    },
+    {
+      "commit": "2beedabaafb16f2ba255c54c0875beb0d43664fd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004901960784313725,
+        "seconds": 0.00011309981346130371
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0008791014552116394
+      }
+    },
+    {
+      "commit": "2cba0d77eef983b605bf2f5c85a9d02fe212eda0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004878048780487805,
+        "seconds": 8.019991219043732e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.2,
+        "seconds": 0.0006754007190465927
+      }
+    },
+    {
+      "commit": "8cec2010c0564bbd6e1f9cd8881404f70178247f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010638297872340425,
+        "seconds": 7.42003321647644e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.25,
+        "seconds": 0.0015501994639635086
+      }
+    },
+    {
+      "commit": "0887245bfde8e5d65cc3d807dc574a0a07511eb4",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0053475935828877,
+        "seconds": 8.1600621342659e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0013826005160808563
+      }
+    },
+    {
+      "commit": "08e61ea200d04326f8f40a3130ef613f84cd854d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011111111111111112,
+        "seconds": 9.029917418956757e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 0.0005294997245073318
+      }
+    },
+    {
+      "commit": "171eb28c950969260863cacefa2f08d1590ce839",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005555555555555556,
+        "seconds": 9.700097143650055e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0014351997524499893
+      }
+    },
+    {
+      "commit": "ab4142215d836b0298fc47fa1e4b75408b9c37a0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015384615384615385,
+        "seconds": 8.589960634708405e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.001133400946855545
+      }
+    },
+    {
+      "commit": "0e1e9a04aaf29ab78f721cfc79ac2a691f6e3929",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0196078431372549,
+        "seconds": 9.300000965595245e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0012226998805999756
+      }
+    },
+    {
+      "commit": "8f5168cb31a34c54c9a751cb386b8615e03fb148",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00398406374501992,
+        "seconds": 0.00010300055146217346
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0016962997615337372
+      }
+    },
+    {
+      "commit": "49a38ed9995c5fa8fd07fde732845cbc08e890b0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0037174721189591076,
+        "seconds": 8.280016481876373e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.000935899093747139
+      }
+    },
+    {
+      "commit": "80a9e0edf6208b3c1c9bc28bfb1a5f04b1f59e1d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009900990099009901,
+        "seconds": 8.060038089752197e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0011353995651006699
+      }
+    },
+    {
+      "commit": "fc6a1d9354124690e632323d46ee35c3b8c9c8d2",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 8.390098810195923e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008348003029823303
+      }
+    },
+    {
+      "commit": "6663bf1f7d5a43633e6434a5dd8ea8f8eccdd616",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008928571428571428,
+        "seconds": 9.340047836303711e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.030303030303030304,
+        "seconds": 0.000911099836230278
+      }
+    },
+    {
+      "commit": "3666a584fd24dc14585648f215a82ce1e8b71baa",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.012658227848101266,
+        "seconds": 9.349919855594635e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.043478260869565216,
+        "seconds": 0.0011649001389741898
+      }
+    },
+    {
+      "commit": "4d0cdf95e616d09b9cab0cc35c11b1d3ba1a109e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005405405405405406,
+        "seconds": 8.709914982318878e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.001202799379825592
+      }
+    },
+    {
+      "commit": "b573a86977161b93152dddb5bfc43195335b3c59",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0040650406504065045,
+        "seconds": 8.310005068778992e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008626002818346024
+      }
+    },
+    {
+      "commit": "bac5d6b9f458c7876163add793bdc53c2f8f413e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005376344086021506,
+        "seconds": 7.599964737892151e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0008413009345531464
+      }
+    },
+    {
+      "commit": "f13870731c100d3ed7daa5d96a75b697973def77",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0033003300330033004,
+        "seconds": 8.150003850460052e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0625,
+        "seconds": 0.0011205989867448807
+      }
+    },
+    {
+      "commit": "6e1e3e03ca188a4d9b3aef493e572157c8ae2313",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008928571428571428,
+        "seconds": 7.80988484621048e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 0.0006976984441280365
+      }
+    },
+    {
+      "commit": "f7a3bdc6db7aefeeb974c0b9800bbe64d152f842",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010752688172043012,
+        "seconds": 8.800067007541656e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.06666666666666667,
+        "seconds": 0.0008966997265815735
+      }
+    },
+    {
+      "commit": "b21b4d1608f5d83d7d6f503672f7eff46ed28f95",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02631578947368421,
+        "seconds": 0.00016560032963752747
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.011764705882352941,
+        "seconds": 0.0007947012782096863
+      }
+    },
+    {
+      "commit": "b4e092600dc2cfd5326a373b4b9fd757a5d8a61a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003676470588235294,
+        "seconds": 8.33999365568161e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 0.0010177996009588242
+      }
+    },
+    {
+      "commit": "a913b4dafd1d85cfa1d8bafeea5417748de8d487",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0043859649122807015,
+        "seconds": 8.799880743026733e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.037037037037037035,
+        "seconds": 0.0007718000560998917
+      }
+    },
+    {
+      "commit": "b51ab3ff2c4af7e592e649e0e97657154b79c11f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005050505050505051,
+        "seconds": 7.900036871433258e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.00159359909594059
+      }
+    },
+    {
+      "commit": "50227f0954e06853bbadf93d1c62dd03429b6711",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01694915254237288,
+        "seconds": 8.120015263557434e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.0009280983358621597
+      }
+    },
+    {
+      "commit": "f036308442a2123a89dc4e2dfb61c319d9d80cf5",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00909090909090909,
+        "seconds": 8.419901132583618e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0007770992815494537
+      }
+    },
+    {
+      "commit": "d5c465ddf4125db71a072cf3033533b02290d08f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0033112582781456954,
+        "seconds": 0.00013249926269054413
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03571428571428571,
+        "seconds": 0.0010507013648748398
+      }
+    },
+    {
+      "commit": "aa7e15dcbab208ca404bcecd94cbe6fc583150dc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008928571428571428,
+        "seconds": 8.179992437362671e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.001918800175189972
+      }
+    },
+    {
+      "commit": "9bc87d09c64780ccf1c115c216ff689a46d8f82e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035714285714285713,
+        "seconds": 7.909908890724182e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.006944444444444444,
+        "seconds": 0.0011326000094413757
+      }
+    },
+    {
+      "commit": "e08bcf9f9700180a09f77f52604ea6de36fb83a8",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.047619047619047616,
+        "seconds": 8.45007598400116e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 1.0,
+        "seconds": 0.0011192988604307175
+      }
+    },
+    {
+      "commit": "ed9775fb77bc2291473c176937326aadd435f73c",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003215434083601286,
+        "seconds": 7.949955761432648e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.021739130434782608,
+        "seconds": 0.0008832011371850967
+      }
+    },
+    {
+      "commit": "49efc4423398e4895cb22a772c4aa4269b4eaa78",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0033112582781456954,
+        "seconds": 7.959827780723572e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0008201003074645996
+      }
+    },
+    {
+      "commit": "25de45cbb6fc7304f67b685034151f9ac6ea0df5",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01098901098901099,
+        "seconds": 9.629875421524048e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0011366009712219238
+      }
+    },
+    {
+      "commit": "d0ceb16be956ea3339dd0b7ab67ba3aceac6a9a3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009009009009009009,
+        "seconds": 8.830055594444275e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.001159200444817543
+      }
+    },
+    {
+      "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0049504950495049506,
+        "seconds": 9.169988334178925e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0010874997824430466
+      }
+    },
+    {
+      "commit": "b570bf699c162e3223043582179db1c67b0a4c74",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003745318352059925,
+        "seconds": 8.019991219043732e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007364004850387573
+      }
+    },
+    {
+      "commit": "40118e785f0ec69bb519c7f34dcceb092006aa02",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01818181818181818,
+        "seconds": 7.990002632141113e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.002987898886203766
+      }
+    },
+    {
+      "commit": "b92b2e6c743c8b09744c9c9788046c719cc38eab",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01639344262295082,
+        "seconds": 8.179992437362671e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 0.0009909998625516891
+      }
+    },
+    {
+      "commit": "e2f4b53396f4676978f86492dae5d3952446df89",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004273504273504274,
+        "seconds": 0.0001026000827550888
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0011908989399671555
+      }
+    },
+    {
+      "commit": "ad709be46e660b76263a50bfecdb390f0863a90c",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006024096385542169,
+        "seconds": 0.00015990063548088074
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05555555555555555,
+        "seconds": 0.0011333003640174866
+      }
+    },
+    {
+      "commit": "1f3923a999e3b4430ea76727e07fb062b24d6a61",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006369426751592357,
+        "seconds": 0.00010989978909492493
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0006949994713068008
+      }
+    },
+    {
+      "commit": "8590d65a57ad57c99a82fdf4e1c57921d7e1bdcd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.06666666666666667,
+        "seconds": 0.0001430995762348175
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.009615384615384616,
+        "seconds": 0.0010136011987924576
+      }
+    },
+    {
+      "commit": "2039e2e3b62897e14790c652c92625ee9b200245",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 0.0001305006444454193
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0007982011884450912
+      }
+    },
+    {
+      "commit": "6af14f058b6ef09214dc0e5d81902ed5b4ad12a0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0043859649122807015,
+        "seconds": 8.069910109043121e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0006288010627031326
+      }
+    },
+    {
+      "commit": "2a2a11b0634df4932eb0b4113009759ce4d1754a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0033444816053511705,
+        "seconds": 8.399970829486847e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007530003786087036
+      }
+    },
+    {
+      "commit": "e1cc16f8bea15f11f63eacaa6089cd6e6b8b1965",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005319148936170213,
+        "seconds": 9.060092270374298e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.001066099852323532
+      }
+    },
+    {
+      "commit": "db8cb31f2b2c39c1b0800926969c16d44b28ea38",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009009009009009009,
+        "seconds": 8.280016481876373e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05,
+        "seconds": 0.0013299006968736649
+      }
+    },
+    {
+      "commit": "fcf2eb4753d02caf258c5b1473fbb74721a3f489",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035460992907801418,
+        "seconds": 7.810071110725403e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.003257328990228013,
+        "seconds": 0.0009403005242347717
+      }
+    },
+    {
+      "commit": "2308cba407884996047790bfb77f90ae17bdb2bc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004166666666666667,
+        "seconds": 0.00011160038411617279
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0010492000728845596
+      }
+    },
+    {
+      "commit": "e18cc4d71d1c0ded4a2a7afb417c5ea03ebb0861",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0196078431372549,
+        "seconds": 8.480064570903778e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.000987200066447258
+      }
+    },
+    {
+      "commit": "7bf8366970ec49b5396a1f86f00fdd1c5fef3fed",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003389830508474576,
+        "seconds": 7.87004828453064e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0011665988713502884
+      }
+    },
+    {
+      "commit": "ec1ccd753084c6ff3215b9a64ba46d6af56715bd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01,
+        "seconds": 8.999928832054138e-05
+      },
+      "grep": {
+        "recall@5": 0.25,
+        "rr": 1.0,
+        "seconds": 0.0010476000607013702
+      }
+    },
+    {
+      "commit": "a12bf290da4e5ccc9cc7bd00a8e1ba8bccb50586",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0051813471502590676,
+        "seconds": 9.159930050373077e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 0.0008952002972364426
+      }
+    },
+    {
+      "commit": "ed9ab2d3b6fc005b3807ddf484e85160233ffc82",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01818181818181818,
+        "seconds": 8.390098810195923e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0010844003409147263
+      }
+    },
+    {
+      "commit": "a71c167836c9dd938199fc72292951359948149c",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008,
+        "seconds": 8.129887282848358e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.003115264797507788,
+        "seconds": 0.0007286984473466873
+      }
+    },
+    {
+      "commit": "f25b5000fd7b85418d8ff85b070821748ef14f19",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005128205128205128,
+        "seconds": 0.00011839903891086578
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0013611000031232834
+      }
+    },
+    {
+      "commit": "8bb71852849907d1b67ba7514cf1812348e11b44",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004424778761061947,
+        "seconds": 0.0001580994576215744
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.001997200772166252
+      }
+    },
+    {
+      "commit": "976dfedaa9efdb566333ea829b12751820268f67",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.038461538461538464,
+        "seconds": 0.0001406986266374588
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0009304005652666092
+      }
+    },
+    {
+      "commit": "c7f56c5a5539143662a04ec8e54aa78777d20730",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011494252873563218,
+        "seconds": 9.730085730552673e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0009978003799915314
+      }
+    },
+    {
+      "commit": "e45370b9940823daae4c3959158ded4a9e3f7f60",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008695652173913044,
+        "seconds": 9.960122406482697e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0030864197530864196,
+        "seconds": 0.0007112007588148117
+      }
+    },
+    {
+      "commit": "1718f1934c4fa709b42230b3ee5d6f803ec65df4",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006024096385542169,
+        "seconds": 7.919967174530029e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008889008313417435
+      }
+    },
+    {
+      "commit": "1ff98a2d21f6800b7b97195e0f9c90776ffb8f9b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.020833333333333332,
+        "seconds": 8.209981024265289e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0011944007128477097
+      }
+    },
+    {
+      "commit": "c65863912ba3c93d014378e21402c97babca272b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004545454545454545,
+        "seconds": 8.079968392848969e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 0.00116720050573349
+      }
+    },
+    {
+      "commit": "9054f6d6397607647839286ce1db6cb2ef8457fe",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011764705882352941,
+        "seconds": 8.070096373558044e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0009973011910915375
+      }
+    },
+    {
+      "commit": "54519ef028660da63c3b2bab51c1f18e7b7c9fa2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.023255813953488372,
+        "seconds": 8.299946784973145e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 0.0011085998266935349
+      }
+    },
+    {
+      "commit": "871e6d6a9d1c453716f68e4e88268961d067b26d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00392156862745098,
+        "seconds": 8.109956979751587e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0007096007466316223
+      }
+    },
+    {
+      "commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003745318352059925,
+        "seconds": 9.96999442577362e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009558014571666718
+      }
+    },
+    {
+      "commit": "df470aecb96efbcb17ca76e73196c25c38ce6d17",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.06666666666666667,
+        "seconds": 0.0001008007675409317
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.000808199867606163
+      }
+    },
+    {
+      "commit": "b08e35e4ab525c207144e42af1b678a78abe09cb",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003236245954692557,
+        "seconds": 0.00011090002954006195
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 0.0011660996824502945
+      }
+    },
+    {
+      "commit": "975f9792697c1a74bca3cfff201d1e0415bece6a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.012345679012345678,
+        "seconds": 7.859990000724792e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05555555555555555,
+        "seconds": 0.0008425991982221603
+      }
+    },
+    {
+      "commit": "c478e5d52f4985a9a58f1ac1d229b47e9f6fe24f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007575757575757576,
+        "seconds": 8.299946784973145e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.02702702702702703,
+        "seconds": 0.0008420012891292572
+      }
+    },
+    {
+      "commit": "ded3d642a762823702848c5e5c4e041a676a10a1",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.043478260869565216,
+        "seconds": 8.45007598400116e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.02702702702702703,
+        "seconds": 0.0008591990917921066
+      }
+    },
+    {
+      "commit": "0c0b31a789f8bfeadcbcf49d1fb38a00624b3065",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010869565217391304,
+        "seconds": 8.419901132583618e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0033003300330033004,
+        "seconds": 0.0010039005428552628
+      }
+    },
+    {
+      "commit": "829aa65e642baf2f90bc29f940c8cbf180848dbc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010309278350515464,
+        "seconds": 7.839873433113098e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.06666666666666667,
+        "seconds": 0.0009422004222869873
+      }
+    },
+    {
+      "commit": "1feb69d595575fabb569f8481c85c3568075d7ad",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004464285714285714,
+        "seconds": 7.779896259307861e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009316001087427139
+      }
+    },
+    {
+      "commit": "240a11052bb2ef1ba0bbcc5d503601a175926f75",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004608294930875576,
+        "seconds": 8.440017700195312e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0008048992604017258
+      }
+    },
+    {
+      "commit": "980168d08498c00a14ab0f687ffac8cc50edb326",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006756756756756757,
+        "seconds": 8.619949221611023e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008493009954690933
+      }
+    },
+    {
+      "commit": "ef434ea9985b756f13bed283dfa55828829e5e1f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008264462809917356,
+        "seconds": 8.570030331611633e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009873006492853165
+      }
+    },
+    {
+      "commit": "38eb5d3b49d628785a470e2e773fc5ac82e3c8e4",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0056179775280898875,
+        "seconds": 7.500126957893372e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010832007974386215
+      }
+    },
+    {
+      "commit": "bcde664f9a3f6ef3b3d33c6c4e7c3cb3acc2af30",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003816793893129771,
+        "seconds": 8.089840412139893e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.045454545454545456,
+        "seconds": 0.0007406007498502731
+      }
+    },
+    {
+      "commit": "d4076cf07c70d7fccf82aba5c5acae3f3fb99447",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006944444444444444,
+        "seconds": 8.1600621342659e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007901005446910858
+      }
+    },
+    {
+      "commit": "e6178fe489b7828acc2bb8fd4b56a70b11ab6c6a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01818181818181818,
+        "seconds": 8.109956979751587e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.012658227848101266,
+        "seconds": 0.0010895002633333206
+      }
+    },
+    {
+      "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0196078431372549,
+        "seconds": 8.1600621342659e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008266996592283249
+      }
+    },
+    {
+      "commit": "e047dd6a32dc57cd6e4fb5f064aceddeed979756",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00390625,
+        "seconds": 8.310005068778992e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008106008172035217
+      }
+    },
+    {
+      "commit": "fcac7f11cf5fbdaa43c3a8c305b31cf0a43a70d3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007407407407407408,
+        "seconds": 7.539987564086914e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0008340999484062195
+      }
+    },
+    {
+      "commit": "ff2f71379b719903e462ed6a83801b1736009000",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.05555555555555555,
+        "seconds": 8.830055594444275e-05
+      },
+      "grep": {
+        "recall@5": 0.25,
+        "rr": 1.0,
+        "seconds": 0.0008696001023054123
+      }
+    },
+    {
+      "commit": "846ee2c62e369ed06190b8791088748bd3a83557",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005405405405405406,
+        "seconds": 7.879920303821564e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.001025499776005745
+      }
+    },
+    {
+      "commit": "84cbfc0698f429c93450cd6f1600e56b41a30247",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0072992700729927005,
+        "seconds": 7.650069892406464e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010096002370119095
+      }
+    },
+    {
+      "commit": "7ba35c4d4fe99418cee9c87900bd0d3b38cf5bd0",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00684931506849315,
+        "seconds": 8.060038089752197e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.0009845998138189316
+      }
+    },
+    {
+      "commit": "b724832872ae4b4cd4b5f61c153eae39f1c3b213",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02702702702702703,
+        "seconds": 8.919835090637207e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0014798007905483246
+      }
+    },
+    {
+      "commit": "7b09a0904c32dc8784cdd68e842442057340a361",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005025125628140704,
+        "seconds": 0.00010699965059757233
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009759999811649323
+      }
+    },
+    {
+      "commit": "253570784cdcc85d82142128ce33e3b9d8f8db14",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008130081300813009,
+        "seconds": 8.930079638957977e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.0012627989053726196
+      }
+    },
+    {
+      "commit": "cf3089a8f82d50430da4cbe690c1ef11d30241ec",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01639344262295082,
+        "seconds": 8.87010246515274e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008321013301610947
+      }
+    },
+    {
+      "commit": "8efea0ccbbf0985e0c3c001e5bd90b4912a18f54",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006369426751592357,
+        "seconds": 8.150003850460052e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0012759994715452194
+      }
+    },
+    {
+      "commit": "5d60cce2429e2c7e11e9acc5ea030464bf169f84",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.047619047619047616,
+        "seconds": 7.560104131698608e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0008390005677938461
+      }
+    },
+    {
+      "commit": "7a444c5dab97d640282ec8fc4838bef2c128273f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00684931506849315,
+        "seconds": 8.270144462585449e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009370986372232437
+      }
+    },
+    {
+      "commit": "22987b68173e9bf56cc450cb7aeb93f5480a2660",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009009009009009009,
+        "seconds": 7.619895040988922e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0012304000556468964
+      }
+    },
+    {
+      "commit": "aff21fd8bc4d168caf481de87bb5447adccd18ad",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0031545741324921135,
+        "seconds": 8.299946784973145e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.003875968992248062,
+        "seconds": 0.0008843988180160522
+      }
+    },
+    {
+      "commit": "1936ca8a2e1789efd6169a901a8b60ec62ceb578",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006711409395973154,
+        "seconds": 8.060038089752197e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0005760006606578827
+      }
+    },
+    {
+      "commit": "14f56363a4992506f2b3670985fca4f0a29e5176",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006172839506172839,
+        "seconds": 7.859990000724792e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008939988911151886
+      }
+    },
+    {
+      "commit": "055cdc2625c0cdf8cea87524f5c6bcf07f7e5005",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011627906976744186,
+        "seconds": 8.779950439929962e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.001157199963927269
+      }
+    },
+    {
+      "commit": "01621485fdad733b0886117d59bea1adac8d4fcc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008264462809917356,
+        "seconds": 9.6101313829422e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0016887988895177841
+      }
+    },
+    {
+      "commit": "b473e7c97c7c557e64fb84236c7d346b6ad16736",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004,
+        "seconds": 9.139999747276306e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008451994508504868
+      }
+    },
+    {
+      "commit": "49b7341a491e01cd6a08238ca63bd46ae53a009f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01098901098901099,
+        "seconds": 7.640011608600616e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.001010499894618988
+      }
+    },
+    {
+      "commit": "83d358d2c43c79b7d7fe5365e079447296c65eaf",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.016666666666666666,
+        "seconds": 8.030049502849579e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0006949007511138916
+      }
+    },
+    {
+      "commit": "33145c36991c503aeb1e5870c27b720ec80d5079",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014925373134328358,
+        "seconds": 8.079968392848969e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.034482758620689655,
+        "seconds": 0.0009675994515419006
+      }
+    },
+    {
+      "commit": "25ab05e6a2ae248ab76002807d47c23952492f17",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0064516129032258064,
+        "seconds": 7.789954543113708e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0011270008981227875
+      }
+    },
+    {
+      "commit": "3dfc12e8d82a66c4041783fcaec58a7a24dbe348",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0044444444444444444,
+        "seconds": 7.87004828453064e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 1.0,
+        "seconds": 0.000717800110578537
+      }
+    },
+    {
+      "commit": "c6c6408c3fb96245a2e2afc4b754cdf065fdad47",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004201680672268907,
+        "seconds": 8.350051939487457e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.0014482997357845306
+      }
+    },
+    {
+      "commit": "5c6a0f0c121297362b4c78e4240dd8445b9d9f12",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0078125,
+        "seconds": 8.930079638957977e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0012138988822698593
+      }
+    },
+    {
+      "commit": "10b0d6b33f7a4414fd3f4474c0deceed2e40117e",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035087719298245615,
+        "seconds": 7.349997758865356e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.04,
+        "seconds": 0.0008463002741336823
+      }
+    },
+    {
+      "commit": "26a6cc0f94dd25390e2b2d7462bb4a414a862b16",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004975124378109453,
+        "seconds": 0.000238100066781044
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 0.0008198004215955734
+      }
+    },
+    {
+      "commit": "cb13128cf03b2f1b3c5b48eab518e57e7b5f6516",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003968253968253968,
+        "seconds": 7.919967174530029e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.000744398683309555
+      }
+    },
+    {
+      "commit": "2889da67cb15ac6d5d882781d54014286d9ae010",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 7.490068674087524e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0006741993129253387
+      }
+    },
+    {
+      "commit": "fc82dd50e39700b14799df17578e2497b8f0248c",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00390625,
+        "seconds": 9.460002183914185e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.0008749999105930328
+      }
+    },
+    {
+      "commit": "7c5261407dae61679c268b44c63d73909c3fe652",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005076142131979695,
+        "seconds": 0.00010789930820465088
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.001176200807094574
+      }
+    },
+    {
+      "commit": "e93704fbfd5f40e48f8fe9034b6b0fe420d28fb3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0625,
+        "seconds": 0.00017299875617027283
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.001283399760723114
+      }
+    },
+    {
+      "commit": "3ace642ef32eae3fa096bef85a87545eba3f53fc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02040816326530612,
+        "seconds": 8.950009942054749e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.027777777777777776,
+        "seconds": 0.0022245999425649643
+      }
+    },
+    {
+      "commit": "a7b02b3a07ae292ce376df2459eae3ffb4c06d52",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005988023952095809,
+        "seconds": 0.00017589889466762543
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0015290994197130203
+      }
+    },
+    {
+      "commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006097560975609756,
+        "seconds": 0.00016300007700920105
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0009674001485109329
+      }
+    },
+    {
+      "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007874015748031496,
+        "seconds": 8.85985791683197e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.2,
+        "seconds": 0.0008510984480381012
+      }
+    },
+    {
+      "commit": "8796b2a784bc45fcc6865cd80b2cba0601448727",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0049504950495049506,
+        "seconds": 0.00010570138692855835
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.08333333333333333,
+        "seconds": 0.0006687995046377182
+      }
+    },
+    {
+      "commit": "99afbb277d25d3b052e00b9a8da216054d51d62a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035842293906810036,
+        "seconds": 9.929947555065155e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0008681993931531906
+      }
+    },
+    {
+      "commit": "c2920e2bd98cdb3dcccc2868c25b695d4780c620",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0032258064516129032,
+        "seconds": 0.00010509975254535675
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.000941399484872818
+      }
+    },
+    {
+      "commit": "67b0b7e30d2304f628e966896748032022ac0257",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014084507042253521,
+        "seconds": 8.030049502849579e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.08333333333333333,
+        "seconds": 0.0009084995836019516
+      }
+    },
+    {
+      "commit": "9409be6e34e153bfdb0aac2c9eb7f60110109172",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003125,
+        "seconds": 9.159930050373077e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0016777999699115753
+      }
+    },
+    {
+      "commit": "714b0a467acab54091d8aeb73403d808abfbcf5b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.125,
+        "seconds": 8.230097591876984e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05555555555555555,
+        "seconds": 0.0007699001580476761
+      }
+    },
+    {
+      "commit": "491ea32803cb05fb8fc4dfb81ec6c96f94529eb0",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004166666666666667,
+        "seconds": 0.00012060068547725677
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 0.0012412983924150467
+      }
+    },
+    {
+      "commit": "270eb2df2a1606383f50ff079a32240966b43fbc",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007751937984496124,
+        "seconds": 8.67992639541626e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.019230769230769232,
+        "seconds": 0.001344500109553337
+      }
+    },
+    {
+      "commit": "a44c7228600044f530856a33c7da147c528644ff",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0031545741324921135,
+        "seconds": 0.00010500103235244751
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0014254003763198853
+      }
+    },
+    {
+      "commit": "e18ed45c8863ac645f3ce17a155034b8384e726f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009433962264150943,
+        "seconds": 9.039975702762604e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.0012442991137504578
+      }
+    },
+    {
+      "commit": "9a2adfba4d4310b005c222fcdfb85e96e3e6661d",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 9.069964289665222e-05
+      },
+      "grep": {
+        "recall@5": 0.25,
+        "rr": 1.0,
+        "seconds": 0.000957198441028595
+      }
+    },
+    {
+      "commit": "892ae955093cc3b7925230ff7bc346a6afb14f5d",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.030303030303030304,
+        "seconds": 7.970072329044342e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.012048192771084338,
+        "seconds": 0.0008038990199565887
+      }
+    },
+    {
+      "commit": "aa6dd09c2cab5eb15a45d73b5ade24b7b4131c5a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009174311926605505,
+        "seconds": 9.189918637275696e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.023255813953488372,
+        "seconds": 0.0015128999948501587
+      }
+    },
+    {
+      "commit": "9f0da9b770abfe3376ca0bbb09c535b42071feeb",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0036900369003690036,
+        "seconds": 9.849853813648224e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0012272000312805176
+      }
+    },
+    {
+      "commit": "aa1d34dc51fc63dabc46f388822ba73b15d3ef97",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0049504950495049506,
+        "seconds": 9.43988561630249e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0136986301369863,
+        "seconds": 0.0007229000329971313
+      }
+    },
+    {
+      "commit": "166a2a6207027bff07fdfc5590ce04f9b37e9e8f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014492753623188406,
+        "seconds": 0.00017279945313930511
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.015622599050402641
+      }
+    },
+    {
+      "commit": "218534a9f20c98600e7c41321edb4063a8e158ca",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.07142857142857142,
+        "seconds": 0.00012540072202682495
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009039994329214096
+      }
+    },
+    {
+      "commit": "48f2afbf900560af061d50c73e4d3f9422ce4dbe",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0031746031746031746,
+        "seconds": 8.989870548248291e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0011206995695829391
+      }
+    },
+    {
+      "commit": "15a3e82823c894185771486510027a65295bcf94",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.03225806451612903,
+        "seconds": 8.190050721168518e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010489001870155334
+      }
+    },
+    {
+      "commit": "46b39e2698697408c6f8f8693e526cd1bb085684",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035587188612099642,
+        "seconds": 9.799934923648834e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.003067484662576687,
+        "seconds": 0.0008218009024858475
+      }
+    },
+    {
+      "commit": "e679a85b80df354f8632f8ab3e40135f16f5e6d0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006622516556291391,
+        "seconds": 8.389912545681e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05,
+        "seconds": 0.0010559000074863434
+      }
+    },
+    {
+      "commit": "282d8621dd4bdc3ee74e0d67b180e03f5f23899f",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01694915254237288,
+        "seconds": 8.319877088069916e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03571428571428571,
+        "seconds": 0.0011682994663715363
+      }
+    },
+    {
+      "commit": "47e4bd5059fbe1e7f39b56f52c821ba0b39ded1c",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005235602094240838,
+        "seconds": 8.060038089752197e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.000974901020526886
+      }
+    },
+    {
+      "commit": "a841cfabb58d3c1ac1d11b09353f458e759a63c2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015151515151515152,
+        "seconds": 8.87010246515274e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 0.0006895009428262711
+      }
+    },
+    {
+      "commit": "b1a00ebc4c6f15055ddf15ecb17243a089f52a60",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0044444444444444444,
+        "seconds": 7.949955761432648e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0009236987680196762
+      }
+    },
+    {
+      "commit": "aab064fee164aa9f0ee35ba3065b031655888ce5",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004761904761904762,
+        "seconds": 8.060038089752197e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008735992014408112
+      }
+    },
+    {
+      "commit": "751d85f3de3f726446bb12e4ddfae885a6645ba1",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004016064257028112,
+        "seconds": 7.990002632141113e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.038461538461538464,
+        "seconds": 0.0010206997394561768
+      }
+    },
+    {
+      "commit": "1be65b1b699b0512e3b38e3e05d42d083cfd12f1",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.05555555555555555,
+        "seconds": 8.179992437362671e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.001039300113916397
+      }
+    },
+    {
+      "commit": "beae1249f7e580779ae18d2d831f7ec51e5aff98",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005434782608695652,
+        "seconds": 7.940083742141724e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.001219000667333603
+      }
+    },
+    {
+      "commit": "aa13521d42bfdb66bb0d89005cbe54a84eaa4fda",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003952569169960474,
+        "seconds": 8.92002135515213e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.027777777777777776,
+        "seconds": 0.0009713992476463318
+      }
+    },
+    {
+      "commit": "b707bf443afe856b77e09b7a41592f10d46e02df",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003389830508474576,
+        "seconds": 8.039921522140503e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0010298006236553192
+      }
+    },
+    {
+      "commit": "190dd4df86874495f56bb088fbd0cb1d9f0e77a0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.016666666666666666,
+        "seconds": 7.87004828453064e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0007728002965450287
+      }
+    },
+    {
+      "commit": "faaa5594b2406260c3e4197fa6e80c3d19b6ab23",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.3333333333333333,
+        "rr": 1.0,
+        "seconds": 8.070096373558044e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007465984672307968
+      }
+    },
+    {
+      "commit": "c9a1f7ad6545c9cc27c41c385f1d4cd9c7cf1a98",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.012048192771084338,
+        "seconds": 7.869862020015717e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.25,
+        "seconds": 0.0009128004312515259
+      }
+    },
+    {
+      "commit": "0a300d007d3a5ef902e0b3c91f6189267fbed182",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0038461538461538464,
+        "seconds": 8.579902350902557e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0009333007037639618
+      }
+    },
+    {
+      "commit": "6578b493c8c8d5d9b4135cb964dbbc43318cfb12",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005917159763313609,
+        "seconds": 7.529929280281067e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0625,
+        "seconds": 0.0009691007435321808
+      }
+    },
+    {
+      "commit": "5050a18a0057df4cda6f6b00483d12d29cb59239",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0041841004184100415,
+        "seconds": 0.00010980106890201569
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0012839995324611664
+      }
+    },
+    {
+      "commit": "1e5dd430223369d13ea94ffffe22bca53a98e730",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.009259259259259259,
+        "seconds": 9.95006412267685e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0010454002767801285
+      }
+    },
+    {
+      "commit": "eb5dd9f5ef255c578cbbe13c1cb4dd11389d5519",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004149377593360996,
+        "seconds": 0.00013219937682151794
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009545013308525085
+      }
+    },
+    {
+      "commit": "92acd05d9bd33419ab885e4472b28a1d5cc15d2e",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006896551724137931,
+        "seconds": 7.720105350017548e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0006575994193553925
+      }
+    },
+    {
+      "commit": "39f93632964ecabfcb9c1980e2add922098aad80",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.018518518518518517,
+        "seconds": 8.650124073028564e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.000781601294875145
+      }
+    },
+    {
+      "commit": "69e2300608497bba103fd05735c878c0d642dd68",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02127659574468085,
+        "seconds": 7.859990000724792e-05
+      },
+      "grep": {
+        "recall@5": 0.6666666666666666,
+        "rr": 1.0,
+        "seconds": 0.0007281005382537842
+      }
+    },
+    {
+      "commit": "eb36135cfe6a17350617e47b70b9ad383206eded",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 8.609890937805176e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0012145992368459702
+      }
+    },
+    {
+      "commit": "3351a8677e5bd1e1b8cfe2860b73b3422cde4f31",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.022222222222222223,
+        "seconds": 7.64988362789154e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.25,
+        "seconds": 0.0007946006953716278
+      }
+    },
+    {
+      "commit": "88bcf78439b66b5fcba9f4d3a1c56307f98dbf1d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.022727272727272728,
+        "seconds": 7.830001413822174e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0012206993997097015
+      }
+    },
+    {
+      "commit": "3ba37d2afe6511c3f3153248f7342174bea5b131",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0048543689320388345,
+        "seconds": 7.909908890724182e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0010086987167596817
+      }
+    },
+    {
+      "commit": "45174bf9a1e96e51ce589c7aa2c151249d1fdf11",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005917159763313609,
+        "seconds": 8.470006287097931e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.003048780487804878,
+        "seconds": 0.0009017009288072586
+      }
+    },
+    {
+      "commit": "4f03a769d44f6740490dd4ddf70e094c12a6090c",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02702702702702703,
+        "seconds": 8.960068225860596e-05
+      },
+      "grep": {
+        "recall@5": 0.2,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0010366011410951614
+      }
+    },
+    {
+      "commit": "aa801c431ad1f979bce3ea1afbd88e7796ebfd7e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015151515151515152,
+        "seconds": 8.460134267807007e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.006944444444444444,
+        "seconds": 0.0008188001811504364
+      }
+    },
+    {
+      "commit": "c9e000b9cea2e117218d460874d86301fbb43c43",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.013513513513513514,
+        "seconds": 8.780136704444885e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0011007003486156464
+      }
+    },
+    {
+      "commit": "ed42e9292811a95f2a68e06a9ae50cb5872216a3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0038314176245210726,
+        "seconds": 7.880106568336487e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0013069994747638702
+      }
+    },
+    {
+      "commit": "762382e436062183b1e1fa6f3bda594090a452e7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0049504950495049506,
+        "seconds": 0.00012310035526752472
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 0.0013754982501268387
+      }
+    },
+    {
+      "commit": "46433e9807a1c960d6b2bb0e125cf16a90167d97",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005434782608695652,
+        "seconds": 0.00018800050020217896
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.0031645569620253164,
+        "seconds": 0.0009273011237382889
+      }
+    },
+    {
+      "commit": "5544d09477af3221d988ec18b086930c2d9e67cd",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 8.369982242584229e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0015437006950378418
+      }
+    },
+    {
+      "commit": "c2810ffdd2f2becbc37d35f63b69034b8b9ed5b8",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007633587786259542,
+        "seconds": 7.930025458335876e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 1.0,
+        "seconds": 0.0009022001177072525
+      }
+    },
+    {
+      "commit": "ca2bfbb0ac66fbbeeedbf6bbe317bee45cb23d29",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00819672131147541,
+        "seconds": 8.209981024265289e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0009617004543542862
+      }
+    },
+    {
+      "commit": "0b2f809f9b56861dae3ae5154d73b4afaf632a0a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015873015873015872,
+        "seconds": 8.1600621342659e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.005128205128205128,
+        "seconds": 0.0010147001594305038
+      }
+    },
+    {
+      "commit": "58f3536a8f5dfc18e559c518ae38cba52bec90a9",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.037037037037037035,
+        "seconds": 8.220039308071136e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.045454545454545456,
+        "seconds": 0.000986199826002121
+      }
+    },
+    {
+      "commit": "095651be9eec58ddb0c2eb6158318b1c703c67c5",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004291845493562232,
+        "seconds": 9.90014523267746e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0005898997187614441
+      }
+    },
+    {
+      "commit": "a6a7a57380cd8f7410753c3b819ba6d09198d8c9",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011904761904761904,
+        "seconds": 0.00014279969036579132
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1111111111111111,
+        "seconds": 0.001089099794626236
+      }
+    },
+    {
+      "commit": "e3df23374cdb9342a823556170c53c9d987d0d33",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.024390243902439025,
+        "seconds": 9.8399817943573e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.000894300639629364
+      }
+    },
+    {
+      "commit": "de16718b39e3544688130339a0813997e3790c48",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.01,
+        "seconds": 8.58008861541748e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.00684931506849315,
+        "seconds": 0.0005709007382392883
+      }
+    },
+    {
+      "commit": "cc66213e579d6b35d9951c21b685d0078f373c44",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006578947368421052,
+        "seconds": 8.520111441612244e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.000744398683309555
+      }
+    },
+    {
+      "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005555555555555556,
+        "seconds": 8.410029113292694e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010634008795022964
+      }
+    },
+    {
+      "commit": "79032ca5f1c4747e5aeaa193bdeb2e4eae410ea6",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005555555555555556,
+        "seconds": 0.00010790117084980011
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0007256008684635162
+      }
+    },
+    {
+      "commit": "4bc0e4943dfa637361aec2bb18dc9e1fabeaad12",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004032258064516129,
+        "seconds": 0.00011730007827281952
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.07692307692307693,
+        "seconds": 0.0010229013860225677
+      }
+    },
+    {
+      "commit": "d7b6c1f6703df405c69da45e7e0ba3d1aed512ce",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003246753246753247,
+        "seconds": 0.0001354999840259552
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0016453992575407028
+      }
+    },
+    {
+      "commit": "cabda5935322d75e7aedb3ee6d59fb7ab62bd674",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003246753246753247,
+        "seconds": 0.00010520033538341522
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.03225806451612903,
+        "seconds": 0.0015316009521484375
+      }
+    },
+    {
+      "commit": "fc03d0dfab64945169e1114cdc1fb39519a1e0c1",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010416666666666666,
+        "seconds": 9.630061686038971e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.0011417008936405182
+      }
+    },
+    {
+      "commit": "b10b6d4af1127fdfb0a74221af0c020ced71fece",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.007352941176470588,
+        "seconds": 8.319877088069916e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0008856002241373062
+      }
+    },
+    {
+      "commit": "c4b39ba2f3fede0555f18fc03b0f2499bb0d424b",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005681818181818182,
+        "seconds": 9.110011160373688e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.001152699813246727
+      }
+    },
+    {
+      "commit": "b8b410014d85f9861acc87c5f21c9a55a42d09c9",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00641025641025641,
+        "seconds": 8.1600621342659e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.07142857142857142,
+        "seconds": 0.0010739993304014206
+      }
+    },
+    {
+      "commit": "04c21387dbc454fb59cae9c9bb21a13358cb5a34",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004761904761904762,
+        "seconds": 8.529983460903168e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0010861996561288834
+      }
+    },
+    {
+      "commit": "c24f8c8199f8ceda7a7cfb5e91773eba595f5b67",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.018867924528301886,
+        "seconds": 8.529983460903168e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.09090909090909091,
+        "seconds": 0.0008290000259876251
+      }
+    },
+    {
+      "commit": "9cb1a7a52d7927071e2b737d52f902f006969e82",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014925373134328358,
+        "seconds": 8.239969611167908e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 0.0009471997618675232
+      }
+    },
+    {
+      "commit": "84c007d34f7f0b8737310fe4d67be12c463e0130",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010416666666666666,
+        "seconds": 0.00018970109522342682
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0017013996839523315
+      }
+    },
+    {
+      "commit": "2e8fe7b2f2b541a60c90c625446647b22c5cacc2",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.015384615384615385,
+        "seconds": 8.640065789222717e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.023255813953488372,
+        "seconds": 0.0007269997149705887
+      }
+    },
+    {
+      "commit": "0ec9192cf25f5187d6521f2539489fa8d55336bb",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.14285714285714285,
+        "seconds": 8.600018918514252e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0007236003875732422
+      }
+    },
+    {
+      "commit": "8705dd39c4fa563ea0fe0bf84c85da8fcc98b88d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004484304932735426,
+        "seconds": 7.750093936920166e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0011280998587608337
+      }
+    },
+    {
+      "commit": "8646edca6f47e2cd57464081b3911218d4734f8d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005649717514124294,
+        "seconds": 8.120015263557434e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0013049989938735962
+      }
+    },
+    {
+      "commit": "2abb7513dc52e9d9f2c73dde91f3b89d8f9492e4",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 8.410029113292694e-05
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.2,
+        "seconds": 0.0011323001235723495
+      }
+    },
+    {
+      "commit": "84e11a1e827c0f55f9b9ee15952eddcf8a6492e0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.018867924528301886,
+        "seconds": 8.429959416389465e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 1.0,
+        "seconds": 0.0007211994379758835
+      }
+    },
+    {
+      "commit": "bda295d37fa3809c95a93d01dd605d0222109889",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.3333333333333333,
+        "seconds": 8.089840412139893e-05
+      },
+      "grep": {
+        "recall@5": 0.6666666666666666,
+        "rr": 1.0,
+        "seconds": 0.0007731001824140549
+      }
+    },
+    {
+      "commit": "17e146ad949b3d80438faf95e81b53c543cb50f5",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004464285714285714,
+        "seconds": 7.920153439044952e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.022727272727272728,
+        "seconds": 0.00111360102891922
+      }
+    },
+    {
+      "commit": "72c85e80c8ef9e6d5b5644f7bb23cdc175ca3873",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0045871559633027525,
+        "seconds": 7.909908890724182e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0012872982770204544
+      }
+    },
+    {
+      "commit": "3f6b243cec6859185ea4064e84b33c07cc7febf6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006097560975609756,
+        "seconds": 8.09989869594574e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0010010991245508194
+      }
+    },
+    {
+      "commit": "65271c105f7c247ecffc9a7121815276e092bd10",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.004366812227074236,
+        "seconds": 8.090026676654816e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008418988436460495
+      }
+    },
+    {
+      "commit": "438edcdf01c392619449a6bdbb18f6cf72ef7bb9",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02564102564102564,
+        "seconds": 7.859990000724792e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0006578005850315094
+      }
+    },
+    {
+      "commit": "1d5abfadd7132c9a78e14e5ba6c07aed47115280",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.034482758620689655,
+        "seconds": 7.64988362789154e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.01098901098901099,
+        "seconds": 0.0012666992843151093
+      }
+    },
+    {
+      "commit": "1af8f95785b85d0937153ee63d504c0b51934d80",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.006289308176100629,
+        "seconds": 0.00010150112211704254
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.017857142857142856,
+        "seconds": 0.000987699255347252
+      }
+    },
+    {
+      "commit": "87d5f5b9a9697434e6d972b021201105eabb54e6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 9.169988334178925e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.012345679012345678,
+        "seconds": 0.0010836999863386154
+      }
+    },
+    {
+      "commit": "d718ecf6d3dfc4656d262154c59672437c1ea075",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008849557522123894,
+        "seconds": 8.170120418071747e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.001123199239373207
+      }
+    },
+    {
+      "commit": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.023255813953488372,
+        "seconds": 0.00011399947106838226
+      },
+      "grep": {
+        "recall@5": 0.3333333333333333,
+        "rr": 0.2,
+        "seconds": 0.0008618999272584915
+      }
+    },
+    {
+      "commit": "2c3160304278d323da8485057770926d1b582579",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011111111111111112,
+        "seconds": 0.00011030025780200958
+      },
+      "grep": {
+        "recall@5": 0.25,
+        "rr": 0.5,
+        "seconds": 0.0012412983924150467
+      }
+    },
+    {
+      "commit": "e13373f838ab34027c5a80e16a6cb8262d41eab7",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00392156862745098,
+        "seconds": 0.00010349974036216736
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.2,
+        "seconds": 0.0012268014252185822
+      }
+    },
+    {
+      "commit": "4f7156f2c3271613b34d04040b502b9d7ae35eb9",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003937007874015748,
+        "seconds": 7.990002632141113e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.023809523809523808,
+        "seconds": 0.0008348003029823303
+      }
+    },
+    {
+      "commit": "f49dbfd3e451006a485e81ebce030495131c4454",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.041666666666666664,
+        "seconds": 8.389912545681e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.003367003367003367,
+        "seconds": 0.0011890996247529984
+      }
+    },
+    {
+      "commit": "d22bfcd4cfe3b93daddfce8521f77447ca8d6b84",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0036496350364963502,
+        "seconds": 9.169988334178925e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.5,
+        "seconds": 0.0008354987949132919
+      }
+    },
+    {
+      "commit": "da600394865c06a4772c433c1a560453dcf4f868",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011764705882352941,
+        "seconds": 8.700042963027954e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0013516992330551147
+      }
+    },
+    {
+      "commit": "7d5d1874581209f66ad7bcdfb7f85b2b9a7ca471",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.005076142131979695,
+        "seconds": 9.940005838871002e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.1,
+        "seconds": 0.001329200342297554
+      }
+    },
+    {
+      "commit": "fb54159861708558b5f5658ebdc14709d984361c",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.00303951367781155,
+        "seconds": 0.00010539963841438293
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0016853008419275284
+      }
+    },
+    {
+      "commit": "53b8f08218796d95764c5252bccd8a50a173a6fb",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003484320557491289,
+        "seconds": 9.199976921081543e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 1.0,
+        "seconds": 0.0011688005179166794
+      }
+    },
+    {
+      "commit": "9822a0351574790cb66c652fcc396ad7aa2b09d8",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.03225806451612903,
+        "seconds": 0.00011879950761795044
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.08333333333333333,
+        "seconds": 0.0009484011679887772
+      }
+    },
+    {
+      "commit": "d8259eb11900285af9b80b0fa47f841174c054e3",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.010526315789473684,
+        "seconds": 8.380040526390076e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.012048192771084338,
+        "seconds": 0.0007736999541521072
+      }
+    },
+    {
+      "commit": "dbd4c2882593f6118103120aa96fa9acdf7deedb",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 1.0,
+        "rr": 0.25,
+        "seconds": 9.519979357719421e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.006329113924050633,
+        "seconds": 0.002107899636030197
+      }
+    },
+    {
+      "commit": "eca5fd1dfdc614c2df876cc32018a7d71f84ea82",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008695652173913044,
+        "seconds": 0.00010899826884269714
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.058823529411764705,
+        "seconds": 0.0007505994290113449
+      }
+    },
+    {
+      "commit": "3709c4a9a87e6ce8c26dc4a951e1df52ac9ecad0",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.02631578947368421,
+        "seconds": 8.179992437362671e-05
+      },
+      "grep": {
+        "recall@5": 0.5,
+        "rr": 0.5,
+        "seconds": 0.0009438991546630859
+      }
+    },
+    {
+      "commit": "a411a2434b09d9cbaa4074232b2c247d591bb655",
+      "names_a_function": true,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.011627906976744186,
+        "seconds": 8.819997310638428e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.04,
+        "seconds": 0.0010231994092464447
+      }
+    },
+    {
+      "commit": "fbb6f0bc4c60a0bada0e03c3480d0ccf30a3c1df",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.008130081300813009,
+        "seconds": 0.00010009855031967163
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.16666666666666666,
+        "seconds": 0.001217300072312355
+      }
+    },
+    {
+      "commit": "a29f88ce6f2f9843bd6fcbbfce1390a2071965d6",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.03225806451612903,
+        "seconds": 8.299946784973145e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.08333333333333333,
+        "seconds": 0.0013338010758161545
+      }
+    },
+    {
+      "commit": "06ea505ce2b2042af26e96d35ebf159af7c0869d",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0058823529411764705,
+        "seconds": 8.559972047805786e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.05555555555555555,
+        "seconds": 0.0008764993399381638
+      }
+    },
+    {
+      "commit": "de8429ffda8cfb54db175529e2bae72a24e1fa7e",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.0035087719298245615,
+        "seconds": 8.940137922763824e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.02857142857142857,
+        "seconds": 0.0007447004318237305
+      }
+    },
+    {
+      "commit": "7203feabf723edae0286ae5dc64fec8ac4c91735",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.003048780487804878,
+        "seconds": 8.079968392848969e-05
+      },
+      "grep": {
+        "recall@5": 1.0,
+        "rr": 0.3333333333333333,
+        "seconds": 0.0008394010365009308
+      }
+    },
+    {
+      "commit": "7689f98403e2c0b0bc8d1031e60f8cff2620e86a",
+      "names_a_function": false,
+      "random": {
+        "recall@5": 0.0,
+        "rr": 0.014285714285714285,
+        "seconds": 8.939951658248901e-05
+      },
+      "grep": {
+        "recall@5": 0.0,
+        "rr": 0.047619047619047616,
+        "seconds": 0.0009321998804807663
+      }
+    }
+  ]
+}

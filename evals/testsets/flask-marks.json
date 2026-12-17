@@ -1,0 +1,307 @@
+{
+  "sample": "uv run python -m evals.build flask --sample 50",
+  "seed": 1,
+  "definition": "Fair: someone who knows Flask could point to at least one of the changed functions from the subject alone. Unfair: the subject is too vague to point anywhere, or it is about something other than what the commit changed in code.",
+  "marks": [
+    {
+      "number": 1,
+      "commit": "62b0b6652aab03fcf7c411de4d2cbd242ed05ec9",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 2,
+      "commit": "47e4bd5059fbe1e7f39b56f52c821ba0b39ded1c",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 3,
+      "commit": "d526932a09557be4aff6d27261cabb7c5c5ebb8d",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 4,
+      "commit": "4fc48200a58907ffdf136961b84ef7d19192e6ef",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 5,
+      "commit": "0f1cf50f97a617114078be3dbae3152339ff13ad",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 6,
+      "commit": "33145c36991c503aeb1e5870c27b720ec80d5079",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 7,
+      "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 8,
+      "commit": "8efea0ccbbf0985e0c3c001e5bd90b4912a18f54",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 9,
+      "commit": "79032ca5f1c4747e5aeaa193bdeb2e4eae410ea6",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 10,
+      "commit": "db8cb31f2b2c39c1b0800926969c16d44b28ea38",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 11,
+      "commit": "b4eb6534d52e86af3979b06734e5779f6bb9a4f6",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 12,
+      "commit": "8458cc5cd10bac1dabea3dae86424bce46926a49",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 13,
+      "commit": "01621485fdad733b0886117d59bea1adac8d4fcc",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 14,
+      "commit": "a6c6cc18f5eab148cb15a65fe6543fb5f1272765",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 15,
+      "commit": "ec1ccd753084c6ff3215b9a64ba46d6af56715bd",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 16,
+      "commit": "829aa65e642baf2f90bc29f940c8cbf180848dbc",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 17,
+      "commit": "eb36135cfe6a17350617e47b70b9ad383206eded",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 18,
+      "commit": "eccee36964832577aad8d8a3108b7f39958ba8b0",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 19,
+      "commit": "438edcdf01c392619449a6bdbb18f6cf72ef7bb9",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 20,
+      "commit": "d4076cf07c70d7fccf82aba5c5acae3f3fb99447",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 21,
+      "commit": "66b1b752da1ccc67c1073d4a99c4141a1b2be445",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 22,
+      "commit": "fb54159861708558b5f5658ebdc14709d984361c",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 23,
+      "commit": "bdf31cd423a295de2f6956b2e8da1d8f26c91858",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 24,
+      "commit": "c9a1f7ad6545c9cc27c41c385f1d4cd9c7cf1a98",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 25,
+      "commit": "7c271401b284e6fcc2040fffe317342e2a17a902",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 26,
+      "commit": "4d0cdf95e616d09b9cab0cc35c11b1d3ba1a109e",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 27,
+      "commit": "aa4700c276999a002bd6ddf8c7d35993429ec2d7",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 28,
+      "commit": "08ac3aa4e3739e20d385c4c2973893945f228470",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 29,
+      "commit": "7126a22334c881101b5c5f8bdc00d008cb7229aa",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 30,
+      "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 31,
+      "commit": "a44c7228600044f530856a33c7da147c528644ff",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 32,
+      "commit": "29f7c10a5dea499f64188e29a4e08161dbf14eff",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 33,
+      "commit": "fcf2eb4753d02caf258c5b1473fbb74721a3f489",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 34,
+      "commit": "bda295d37fa3809c95a93d01dd605d0222109889",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 35,
+      "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 36,
+      "commit": "b08e35e4ab525c207144e42af1b678a78abe09cb",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 37,
+      "commit": "9822a0351574790cb66c652fcc396ad7aa2b09d8",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 38,
+      "commit": "99afbb277d25d3b052e00b9a8da216054d51d62a",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 39,
+      "commit": "38df3df7357a152ae8e6fa8c596a7c9c595b2fc3",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 40,
+      "commit": "980168d08498c00a14ab0f687ffac8cc50edb326",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 41,
+      "commit": "aa1d34dc51fc63dabc46f388822ba73b15d3ef97",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 42,
+      "commit": "4f689c41d9d5aa1161b185de9bd7fb6d85b6cc25",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 43,
+      "commit": "9bc87d09c64780ccf1c115c216ff689a46d8f82e",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 44,
+      "commit": "48c2925664e154711e97385cc197be8bbb59572d",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 45,
+      "commit": "0ec9192cf25f5187d6521f2539489fa8d55336bb",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 46,
+      "commit": "ae41df9a77ceab4469029b043e38333b8654e1da",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 47,
+      "commit": "84cbfc0698f429c93450cd6f1600e56b41a30247",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 48,
+      "commit": "2beedabaafb16f2ba255c54c0875beb0d43664fd",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 49,
+      "commit": "871e6d6a9d1c453716f68e4e88268961d067b26d",
+      "mark": "unfair",
+      "marked_by": "Mahad"
+    },
+    {
+      "number": 50,
+      "commit": "166a2a6207027bff07fdfc5590ce04f9b37e9e8f",
+      "mark": "fair",
+      "marked_by": "Mahad"
+    }
+  ]
+}

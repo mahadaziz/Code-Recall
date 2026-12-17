@@ -2,7 +2,15 @@ import pytest
 
 from code_recall.gitsource import GitRepo
 from code_recall.parse import parse_functions
-from evals.build import SKIP_WORDS, TARGETS, Target, build, changed_functions, is_bot
+from evals.build import (
+    SKIP_WORDS,
+    TARGETS,
+    Target,
+    build,
+    changed_functions,
+    count_marks,
+    is_bot,
+)
 
 
 def funcs(code: str):
@@ -125,3 +133,22 @@ def test_build_applies_every_rule(tiny_repo):
         {"commit": kept_1, "parent": parent(kept_1), "answers": ["pkg/app.py::a", "pkg/app.py::b"]},
         {"commit": kept_2, "parent": parent(kept_2), "answers": ["pkg/app.py::c"]},
     ]
+
+
+def test_count_marks():
+    marks = [
+        {"number": 1, "mark": "fair", "marked_by": "Mahad"},
+        {"number": 2, "mark": "unfair", "marked_by": "Mahad"},
+        {"number": 3, "mark": "fair", "marked_by": "Mahad"},
+        {"number": 4, "mark": "unfair", "marked_by": "Mahad"},
+    ]
+    counts = count_marks(marks)
+    assert counts["unfair"] == 2
+    assert counts["unfair_share"] == 0.5
+    assert counts["unfair_numbers"] == [2, 4]
+    assert counts["marked_by"] == ["Mahad"]
+
+
+def test_count_marks_refuses_unmarked_questions():
+    with pytest.raises(ValueError):
+        count_marks([{"number": 1, "mark": None, "marked_by": None}])

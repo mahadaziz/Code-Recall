@@ -215,15 +215,43 @@ def print_sample(repo: GitRepo, target: Target, n: int) -> None:
             print(f"      {answer}")
 
 
+def count_marks(marks: list[dict]) -> dict:
+    """How many of the marked sample questions are unfair."""
+    unmarked = [m["number"] for m in marks if m["mark"] is None]
+    if unmarked:
+        raise ValueError(f"questions not marked yet: {unmarked}")
+    unfair = [m["number"] for m in marks if m["mark"] == "unfair"]
+    return {
+        "marked": len(marks),
+        "unfair": len(unfair),
+        "unfair_share": len(unfair) / len(marks),
+        "unfair_numbers": unfair,
+        "marked_by": sorted({m["marked_by"] for m in marks}),
+    }
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # subjects can contain any character
     parser = argparse.ArgumentParser(description="Build a test set from a repo's history.")
     parser.add_argument("repo", choices=TARGETS)
     parser.add_argument("--sample", type=int, metavar="N", help="print N questions to mark")
+    parser.add_argument("--marks", action="store_true", help="record the share marked unfair")
     args = parser.parse_args()
     target = TARGETS[args.repo]
-    repo = ensure_clone(target)
+    command = "uv run python -m evals.build " + " ".join(sys.argv[1:])
 
+    if args.marks:
+        marks_file = TESTSETS / f"{target.name}-marks.json"
+        counts = count_marks(json.loads(marks_file.read_text(encoding="utf-8"))["marks"])
+        write_json(
+            RESULTS / f"{target.name}-fairness.json", {**provenance(command, target), **counts}
+        )
+        print(
+            f"{counts['unfair']} of {counts['marked']} marked unfair ({counts['unfair_share']:.0%})"
+        )
+        return
+
+    repo = ensure_clone(target)
     if args.sample:
         print_sample(repo, target, args.sample)
         return
@@ -232,7 +260,6 @@ def main() -> None:
     TESTSETS.mkdir(parents=True, exist_ok=True)
     with open(testset_path(target), "w", encoding="utf-8", newline="\n") as f:
         f.writelines(json.dumps(q) + "\n" for q in questions)
-    command = "uv run python -m evals.build " + " ".join(sys.argv[1:])
     write_json(
         RESULTS / f"{target.name}-testset.json",
         {**provenance(command, target), "commits_left_after_each_rule": counts},
