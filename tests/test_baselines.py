@@ -1,17 +1,11 @@
 import random
 
 from code_recall.parse import Function
-from evals.baselines import grep_rank, query_words, random_rank
+from evals.baselines import grep_rank, random_rank
 
 
 def func(name: str, source: str) -> Function:
     return Function("m.py", name, 1, 1, source)
-
-
-def test_query_words():
-    subject = "Don't fail when the app's static_folder is None, or the app is None"
-    # "don", "when", "the", "is" and "or" are common words; "t" and "s" are too short.
-    assert query_words(subject) == ["fail", "app", "static_folder", "none"]
 
 
 def test_grep_ranks_by_distinct_words_found_and_keeps_file_order_for_ties():

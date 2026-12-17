@@ -1,8 +1,12 @@
 import os
 import subprocess
+import uuid
 from pathlib import Path
 
+import psycopg
 import pytest
+
+from code_recall import store
 
 
 class TinyRepo:
@@ -62,3 +66,22 @@ class TinyRepo:
 @pytest.fixture
 def tiny_repo(tmp_path: Path) -> TinyRepo:
     return TinyRepo(tmp_path / "repo")
+
+
+@pytest.fixture
+def db():
+    """A connection to the local Postgres, with empty tables in a throwaway schema.
+
+    Skips the test if Postgres isn't running (start it with `docker compose up -d`).
+    """
+    try:
+        conn = psycopg.connect(store.DATABASE_URL, autocommit=True, connect_timeout=3)
+    except psycopg.OperationalError:
+        pytest.skip("Postgres isn't running; start it with: docker compose up -d")
+    schema = f"test_{uuid.uuid4().hex}"
+    conn.execute(f"CREATE SCHEMA {schema}")
+    conn.execute(f"SET search_path TO {schema}")
+    store.create_tables(conn)
+    yield conn
+    conn.execute(f"DROP SCHEMA {schema} CASCADE")
+    conn.close()

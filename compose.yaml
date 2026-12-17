@@ -1,0 +1,17 @@
+# Postgres with pgvector for the index. Start it with: docker compose up -d
+# The port is bound to 127.0.0.1, so only this computer can reach it.
+services:
+  db:
+    image: pgvector/pgvector:pg19-trixie
+    environment:
+      POSTGRES_USER: code_recall
+      POSTGRES_PASSWORD: code_recall  # local only; the port isn't reachable from outside
+      POSTGRES_DB: code_recall
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # From Postgres 18 on, the data volume mounts here, not at .../data.
+      - pgdata:/var/lib/postgresql
+
+volumes:
+  pgdata:

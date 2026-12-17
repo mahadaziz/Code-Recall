@@ -2,7 +2,7 @@
 
 import pytest
 
-from evals.metrics import p95, recall_at_k, reciprocal_rank
+from evals.metrics import p95, paired_bootstrap, percentile, recall_at_k, reciprocal_rank
 
 
 def test_recall_counts_right_answers_in_the_top_k():
@@ -48,3 +48,27 @@ def test_p95():
     assert p95([5.0]) == 5.0
     assert p95(list(range(1, 101))) == 95
     assert p95(list(range(1, 21))) == 19
+
+
+def test_percentile():
+    assert percentile(list(range(1, 101)), 0.025) == 3
+    assert percentile(list(range(1, 101)), 0.975) == 98
+
+
+def test_paired_bootstrap_with_the_same_difference_on_every_question():
+    # Every resample has the same mean difference, so the interval has no width.
+    assert paired_bootstrap([0.5, 1.0, 0.0], [0.0, 0.5, -0.5], resamples=100) == (0.5, 0.5, 0.5)
+
+
+def test_paired_bootstrap_interval_contains_the_difference_and_repeats():
+    a = [1.0, 0.0, 1.0, 1.0, 0.5, 0.0, 1.0, 0.0, 1.0, 1.0]
+    b = [0.0, 0.0, 1.0, 0.0, 0.5, 1.0, 0.0, 0.0, 1.0, 0.0]
+    difference, low, high = paired_bootstrap(a, b, resamples=2000, seed=3)
+    assert difference == pytest.approx(0.3)
+    assert low < 0.3 < high
+    assert paired_bootstrap(a, b, resamples=2000, seed=3) == (difference, low, high)
+
+
+def test_paired_bootstrap_needs_scores_for_the_same_questions():
+    with pytest.raises(ValueError):
+        paired_bootstrap([1.0, 0.0], [1.0])

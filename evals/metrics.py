@@ -1,9 +1,11 @@
-"""Scores for one question: how good is a ranked list of function IDs?
+"""Scores for one question (how good is a ranked list of function IDs?), and the
+statistics that summarize and compare them across questions.
 
 A function ID is "path::qualname", e.g. "src/flask/app.py::Flask.run".
 """
 
 import math
+import random
 
 
 def recall_at_k(ranked: list[str], relevant: set[str], k: int) -> float:
@@ -47,8 +49,37 @@ def reciprocal_rank(ranked: list[str], relevant: set[str]) -> float:
     return 0.0
 
 
-def p95(values: list[float]) -> float:
-    """The 95th percentile by the nearest-rank method: the smallest value that
-    at least 95% of the values are at or below."""
+def percentile(values: list[float], share: float) -> float:
+    """The nearest-rank percentile: the smallest value that at least `share` of
+    the values are at or below. share=0.95 gives the 95th percentile."""
     ordered = sorted(values)
-    return ordered[math.ceil(0.95 * len(ordered)) - 1]
+    return ordered[math.ceil(share * len(ordered)) - 1]
+
+
+def p95(values: list[float]) -> float:
+    return percentile(values, 0.95)
+
+
+def paired_bootstrap(
+    a: list[float], b: list[float], resamples: int = 10_000, seed: int = 0
+) -> tuple[float, float, float]:
+    """How much higher method A scores than method B, with a 95% interval.
+
+    a and b hold each question's score, in the same question order. Each resample
+    draws as many questions as there are, with replacement, and keeps every drawn
+    question's pair of scores together. The interval is the middle 95% of the
+    resampled mean differences. If it is all above zero, A is better beyond chance.
+
+    Returns (mean difference, low end, high end).
+    """
+    differences = [x - y for x, y in zip(a, b, strict=True)]
+    rng = random.Random(seed)
+    means = []
+    for _ in range(resamples):
+        drawn = rng.choices(differences, k=len(differences))
+        means.append(sum(drawn) / len(drawn))
+    return (
+        sum(differences) / len(differences),
+        percentile(means, 0.025),
+        percentile(means, 0.975),
+    )
