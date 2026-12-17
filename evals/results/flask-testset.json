@@ -1,0 +1,19 @@
+{
+  "command": "uv run python -m evals.build flask",
+  "date": "2026-12-17T16:52:37+00:00",
+  "code_recall_commit": "828f2bfcbe2c3d934be9eb00d09c7938cccf5895",
+  "code_recall_uncommitted_changes": false,
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": null,
+  "commits_left_after_each_rule": {
+    "non-merge commits with a parent": 3831,
+    "dated 2015-01-01 or later": 2137,
+    "author isn't a bot": 1986,
+    "touches 1 to 3 source files": 783,
+    "subject has at least 4 words": 604,
+    "subject has no skipped words": 442,
+    "touched files parse as Python 3, before and after": 441,
+    "changed or removed 1 to 5 existing functions": 383
+  }
+}
