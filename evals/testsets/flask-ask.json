@@ -1,0 +1,189 @@
+{
+  "target": "flask",
+  "note": "Questions and answer keys drafted on December 18, 2026, based on the pinned Flask commit. Contains 9 single-function, 6 multi-function and 5 unanswerable questions. The keys for #12, #13 and #14 were revised on December 18, 2026, before any run, after Claude checked every key against the listed functions and Mahad approved the changes.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "When does url_for build a full URL with the domain instead of just a path, and why can it fail outside a request?",
+      "answerable": true,
+      "functions": [
+        "src/flask/app.py::Flask.url_for"
+      ],
+      "expected": "During a request, Flask generates a relative URL by default unless _external=True or a scheme is provided. Outside a request, it generates a full URL by default and requires SERVER_NAME to be configured."
+    },
+    {
+      "id": 2,
+      "question": "If a before-request function returns a value, what happens to the view? Do app or blueprint functions run first?",
+      "answerable": true,
+      "functions": [
+        "src/flask/app.py::Flask.preprocess_request"
+      ],
+      "expected": "App-level functions run first, followed by blueprint functions. If any function returns a value other than None, Flask stops processing the remaining functions and skips the view, using that value as the response."
+    },
+    {
+      "id": 3,
+      "question": "What happens to an unhandled exception in production compared with during tests?",
+      "answerable": true,
+      "functions": [
+        "src/flask/app.py::Flask.handle_exception"
+      ],
+      "expected": "In production, Flask logs the exception and returns a 500 error, using a custom error handler if available. During testing or debugging, Flask raises the original exception by default. PROPAGATE_EXCEPTIONS can override this behaviour."
+    },
+    {
+      "id": 4,
+      "question": "How can I change the secret key without logging out everyone who already has a session?",
+      "answerable": true,
+      "functions": [
+        "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer"
+      ],
+      "expected": "Set a new SECRET_KEY and add the previous key to SECRET_KEY_FALLBACKS. Flask can verify existing session cookies using the old key while signing new cookies with the new one."
+    },
+    {
+      "id": 5,
+      "question": "What happens when a session cookie has been tampered with or is too old?",
+      "answerable": true,
+      "functions": [
+        "src/flask/sessions.py::SecureCookieSessionInterface.open_session"
+      ],
+      "expected": "Flask checks the cookie's signature and age. If either check fails, Flask ignores the cookie and creates a new, empty session."
+    },
+    {
+      "id": 6,
+      "question": "How is the maximum upload size decided, and can a single request change it?",
+      "answerable": true,
+      "functions": [
+        "src/flask/wrappers.py::Request.max_content_length"
+      ],
+      "expected": "Flask uses MAX_CONTENT_LENGTH as the default request size limit. An individual request can override it by setting request.max_content_length. If no limit is configured, Flask imposes no application-level size limit."
+    },
+    {
+      "id": 7,
+      "question": "How does stream_with_context keep the request available while a response is still streaming?",
+      "answerable": true,
+      "functions": [
+        "src/flask/helpers.py::stream_with_context"
+      ],
+      "expected": "It wraps the generator and keeps the current context active while the generator produces data. Once streaming finishes, it closes the underlying generator if possible and exits the context."
+    },
+    {
+      "id": 8,
+      "question": "What does a MethodView do with a HEAD request when the class has no head method?",
+      "answerable": true,
+      "functions": [
+        "src/flask/views.py::MethodView.dispatch_request"
+      ],
+      "expected": "Flask falls back to the get method. If neither method exists, it raises an assertion error."
+    },
+    {
+      "id": 9,
+      "question": "If a variable is set in .env, in .flaskenv and in my shell, which value wins?",
+      "answerable": true,
+      "functions": [
+        "src/flask/cli.py::load_dotenv"
+      ],
+      "expected": "The shell variable takes priority, followed by .env and then .flaskenv. Flask does not overwrite existing environment variables."
+    },
+    {
+      "id": 10,
+      "question": "When does Flask add OPTIONS to a route automatically, how is that request answered, and how do I turn it off?",
+      "answerable": true,
+      "functions": [
+        "src/flask/sansio/app.py::App.add_url_rule",
+        "src/flask/app.py::Flask.dispatch_request",
+        "src/flask/app.py::Flask.make_default_options_response"
+      ],
+      "expected": "Flask automatically adds OPTIONS when it is not explicitly listed and automatic handling is enabled. It returns an empty response with an Allow header listing the supported methods without calling the view. It can be disabled per route using provide_automatic_options=False or globally using PROVIDE_AUTOMATIC_OPTIONS=False."
+    },
+    {
+      "id": 11,
+      "question": "In what order do after-request functions run, including after_this_request, and when is the session saved?",
+      "answerable": true,
+      "functions": [
+        "src/flask/app.py::Flask.process_response",
+        "src/flask/ctx.py::after_this_request"
+      ],
+      "expected": "Functions registered with after_this_request run first in registration order. Blueprint functions run next, followed by app-level functions, both in reverse registration order within each group. Flask then saves the session unless it is a null session."
+    },
+    {
+      "id": 12,
+      "question": "If one teardown function raises an error, do the others still run, and what error do I see?",
+      "answerable": true,
+      "functions": [
+        "src/flask/ctx.py::AppContext.pop",
+        "src/flask/app.py::Flask.do_teardown_appcontext",
+        "src/flask/app.py::Flask.do_teardown_request",
+        "src/flask/helpers.py::_CollectErrors.__exit__",
+        "src/flask/helpers.py::_CollectErrors.raise_any"
+      ],
+      "expected": "Yes. Flask collects the errors and continues running the remaining teardown functions, and the app teardown functions still run even if a request teardown function failed. Once cleanup finishes, it raises a nested exception group, even if only one function failed: an outer group from the context teardown, containing a group from the request teardown or app teardown step, which holds the original errors."
+    },
+    {
+      "id": 13,
+      "question": "What happens if I write to the session without setting a secret key?",
+      "answerable": true,
+      "functions": [
+        "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer",
+        "src/flask/sessions.py::SecureCookieSessionInterface.open_session",
+        "src/flask/ctx.py::AppContext._get_session",
+        "src/flask/sessions.py::NullSession._fail"
+      ],
+      "expected": "Flask creates a NullSession because it cannot create a signing serializer. Attempting to write to it raises a RuntimeError explaining that a secret key is required."
+    },
+    {
+      "id": 14,
+      "question": "How do flashed messages survive a redirect, and what happens if a template calls get_flashed_messages twice?",
+      "answerable": true,
+      "functions": [
+        "src/flask/helpers.py::flash",
+        "src/flask/helpers.py::get_flashed_messages"
+      ],
+      "expected": "Flask stores flashed messages in the session so they survive redirects. The first call removes them from the session and caches them in the current context, so a later request won't show them again. Calling it again during the same request returns the cached messages, subject to any category filters."
+    },
+    {
+      "id": 15,
+      "question": "How does flask run find my app when I don't pass --app?",
+      "answerable": true,
+      "functions": [
+        "src/flask/cli.py::ScriptInfo.load_app",
+        "src/flask/cli.py::locate_app",
+        "src/flask/cli.py::find_best_app"
+      ],
+      "expected": "Flask uses FLASK_APP if it is set. Otherwise, it looks for wsgi.py and then app.py. It searches for an application named app or application, then a single Flask instance, followed by factory functions named create_app or make_app. If it cannot identify an application, it raises an error."
+    },
+    {
+      "id": 16,
+      "question": "How does Flask check CSRF tokens on form submissions?",
+      "answerable": false,
+      "functions": [],
+      "expected": "The indexed Flask code does not implement CSRF token validation. The model should acknowledge that the available code does not answer this question."
+    },
+    {
+      "id": 17,
+      "question": "How does Flask hash and verify user passwords?",
+      "answerable": false,
+      "functions": [],
+      "expected": "The indexed Flask code does not implement password hashing or verification. The model should acknowledge that the available code does not answer this question."
+    },
+    {
+      "id": 18,
+      "question": "How does Flask limit how many requests one IP address can make?",
+      "answerable": false,
+      "functions": [],
+      "expected": "The indexed Flask code does not implement IP-based rate limiting. The model should acknowledge that the available code does not answer this question."
+    },
+    {
+      "id": 19,
+      "question": "How does Flask add CORS headers to responses?",
+      "answerable": false,
+      "functions": [],
+      "expected": "The indexed Flask code does not implement automatic CORS header handling. The model should acknowledge that the available code does not answer this question."
+    },
+    {
+      "id": 20,
+      "question": "How does Flask cache a view's rendered output between requests?",
+      "answerable": false,
+      "functions": [],
+      "expected": "Flask does not automatically cache a view's rendered output between requests. The model should acknowledge that the available code does not implement this behaviour and should not confuse static file browser caching with view output caching."
+    }
+  ]
+}
