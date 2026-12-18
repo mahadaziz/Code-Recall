@@ -163,10 +163,10 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 
 - [x] 1. Test set and baselines
 - [x] 2. Index and keyword search
-- [ ] 3. Vector and combined search
+- [x] 3. Vector and combined search
 - [ ] 4. MCP server
 - [ ] 5. Cited answers
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 3, in review. Combined search at k=1 chosen (results in `7e0ff1e`); `docs/decisions.md` written. **Next action:** Mahad answers the three reviewer questions; then tick Progress.
+**Current stage:** 4, not started. Stage 3 chose combined search at k=1 (results in `7e0ff1e`, decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 4, first checking that the stored line ranges and source text match git.
