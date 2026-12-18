@@ -1,0 +1,60 @@
+# llama3.1:8b with a chat template that works for an agent. Create it once with:
+#
+#     ollama create llama3.1-agent:8b -f evals/llama3.1-agent.Modelfile
+#
+# Same weights and settings as llama3.1:8b. Only the template changes, in two places:
+#
+# 1. Ollama's template shows the tool list only when the last message is the
+#    user's. After the first tool result the model no longer sees any tool or
+#    its parameters. Here the tool list is in the system message, on every turn,
+#    and the user's message loses the "Question: " label that came with it.
+# 2. Ollama's template adds "When you receive a tool call response, use the
+#    output to format an answer to the orginal user question." That tells the
+#    model to stop and write prose after one tool result. Here it is left out.
+#
+# Everything else is Ollama's template for llama3.1:8b, word for word.
+
+FROM llama3.1:8b
+
+TEMPLATE """{{- if or .System .Tools }}<|start_header_id|>system<|end_header_id|>
+{{- if .System }}
+
+{{ .System }}
+{{- end }}
+{{- if .Tools }}
+
+Cutting Knowledge Date: December 2023
+
+You are a helpful assistant with tool calling capabilities.
+
+Given the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.
+
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}. Do not use variables.
+
+{{ range .Tools }}
+{{- . }}
+{{ end }}
+{{- end }}<|eot_id|>
+{{- end }}
+{{- range $i, $_ := .Messages }}
+{{- $last := eq (len (slice $.Messages $i)) 1 }}
+{{- if eq .Role "user" }}<|start_header_id|>user<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- else if eq .Role "assistant" }}<|start_header_id|>assistant<|end_header_id|>
+{{- if .ToolCalls }}
+{{ range .ToolCalls }}
+{"name": "{{ .Function.Name }}", "parameters": {{ .Function.Arguments }}}{{ end }}
+{{- else }}
+
+{{ .Content }}
+{{- end }}{{ if not $last }}<|eot_id|>{{ end }}
+{{- else if eq .Role "tool" }}<|start_header_id|>ipython<|end_header_id|>
+
+{{ .Content }}<|eot_id|>{{ if $last }}<|start_header_id|>assistant<|end_header_id|>
+
+{{ end }}
+{{- end }}
+{{- end }}"""

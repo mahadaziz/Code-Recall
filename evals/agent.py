@@ -1,8 +1,13 @@
 """Stage 6: score the agent on a fixed sample of questions.
 
-    uv run python -m evals.agent flask --pick                               pick the questions, once
-    uv run python -m evals.agent flask --run trial --model llama3.1:8b      try the model first
-    uv run python -m evals.agent flask --run sample --model llama3.1:8b     score the agent
+    uv run python -m evals.agent flask --pick                                   pick the questions, once
+    uv run python -m evals.agent flask --run trial --model llama3.1-agent:8b    try the model first
+    uv run python -m evals.agent flask --run sample --model llama3.1-agent:8b   score the agent
+
+llama3.1-agent:8b is llama3.1:8b with a template that keeps the tool list on
+every turn. Create it once with:
+
+    ollama create llama3.1-agent:8b -f evals/llama3.1-agent.Modelfile
 
 --pick shuffles the test set with a fixed seed and takes:
 - the first SAMPLE_SIZE questions, to score every setup on;
@@ -377,7 +382,7 @@ def main() -> None:
     parser.add_argument("repo", choices=TARGETS)
     parser.add_argument("--pick", action="store_true", help="pick the questions, once")
     parser.add_argument("--run", choices=GROUPS, help="run every setup on a group of questions")
-    parser.add_argument("--model", help="Ollama model, such as llama3.1:8b")
+    parser.add_argument("--model", help="Ollama model, such as llama3.1-agent:8b")
     args = parser.parse_args()
     target = TARGETS[args.repo]
     command = "uv run python -m evals.agent " + shlex.join(sys.argv[1:])

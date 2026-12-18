@@ -350,7 +350,9 @@ async def connect_tools(
 
 # Ollama, as the model behind `chat`.
 
-DEFAULT_MODEL = "llama3.1:8b"
+# llama3.1:8b with a template that keeps the tool list on every turn. Ollama's
+# own template hides it after the first tool result; see evals/llama3.1-agent.Modelfile.
+DEFAULT_MODEL = "llama3.1-agent:8b"
 # Tokens the model can hold: the whole conversation and the next reply. Flask's
 # longest function is about 3,000 tokens as get_function returns it.
 CONTEXT_TOKENS = 16_384
