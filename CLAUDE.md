@@ -166,8 +166,8 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 2. Index and keyword search
 - [x] 3. Vector and combined search
 - [x] 4. MCP server
-- [ ] 5. Cited answers
+- [x] 5. Cited answers
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 5, not started. Stage 4 built `code-recall index` and `code-recall serve`, registered in `.mcp.json` on Flask's pinned commit (decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 5 by asking which local model and runtime he has.
+**Current stage:** 6, not started. Stage 5 built `code-recall ask` and `evals/ask.py`, scored with `llama3.1:8b` on Mahad's 20 Flask questions (decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 6 by fixing the 100-question sample by seed, then writing `run_agent`'s signature, docstring and failing tests for him.

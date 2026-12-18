@@ -198,3 +198,59 @@ This stage has no new scores. The server uses stage 3's combined search unchange
 **Rejected:** Relying on the tiny-repo unit test, the only check of line numbers before.
 
 **Would change our mind:** Nothing; the check is cheap.
+
+## Stage 5: Cited answers (2026-12-18)
+
+Scored numbers come from `evals/results/flask-ask-llama3.1-8b.json`, produced by `uv run python -m evals.ask evals/testsets/flask-ask.json --model llama3.1:8b` from commit 3593384, then scored with the same command plus `--score`. Mahad wrote the 20 questions and answer keys and marked every answer. Practice numbers come from `evals/results/flask-ask-practice-llama3.1-8b.json` (commit 3383755) and `-llama3.2-3b.json` (commit 5ff5177): 5 questions Claude wrote and marked, kept out of the scored 20.
+
+Scored results: of 15 answerable questions, 6 correct, 7 partial, 2 wrong. Where search found every needed function (10 questions): 5 correct, 4 partial, 1 wrong. Where it missed some (5): 1 correct, 3 partial, 1 wrong. Of 5 questions the code can't answer, the model refused 3 and answered 2 from code that looks related but isn't. Of 34 citations, the code check dropped none, and Mahad marked 17 as supporting their claim. Mean time per answer was 68.8 s, largest prompt 3,589 tokens. There is no baseline for `ask`, such as the same model with no functions, so these numbers don't show that retrieval helps.
+
+### Answers come from llama3.1:8b, not llama3.2:3b
+
+**Choice:** `ask` uses `llama3.1:8b` in Ollama (`ask.DEFAULT_MODEL`), at temperature 0 and seed 0.
+
+**Why:** On the 5 practice questions, the 8B answered 3 of 4 answerable ones correctly and 8 of its 9 citations supported their claims. The 3B answered 1 correctly and none of its 7 citations supported their claims. Both refused the one question the code couldn't answer. These marks were Claude's, on Claude's questions, so they only chose between the two models; they aren't a score.
+
+**Rejected:** `llama3.2:3b`. It took 27.2 s per answer against the 8B's 63.8 s, but its citations didn't back what it said.
+
+**Would change our mind:** Stage 6 first tries the local model on 10 questions. If the 8B can't call tools reliably, or 400 agent runs would take too long on this laptop, the plan says to show Mahad the failures and a hosted model's projected cost before switching.
+
+### The reply's shape is fixed by a JSON schema
+
+**Choice:** Ollama gets `ask.ANSWER_SCHEMA` as its `format`: whether the functions answer the question, the answer, and a list of path and line citations.
+
+**Why:** Ollama holds the model to that shape as it writes, so the code never parses citations out of free text. Every scored and practice reply parsed.
+
+**Rejected:** Asking for a "Sources:" list in plain text and pulling `path:line` out with a pattern. Models vary the format, and a missed match would look like a missing citation.
+
+**Would change our mind:** A runtime without structured outputs, or a test showing that the fixed shape makes answers worse than free text.
+
+### Ollama must fail rather than cut a prompt
+
+**Choice:** Every request sends `"truncate": false` with a 12,288-token context. Each scored answer records Ollama's prompt token count next to the prompt's length in characters.
+
+**Why:** By default, Ollama silently drops the start of a prompt that doesn't fit its context, and the model then answers from part of the code. That was seen in a scratch test, which wasn't recorded. With `truncate` off, a prompt that doesn't fit is an error, which the run reports. Characters per token stayed between 3.81 and 4.20 on all 20 scored prompts, so none was cut.
+
+**Rejected:** Ollama's default.
+
+**Would change our mind:** Nothing; a cut prompt is a silent wrong answer.
+
+### A citation counts only inside a retrieved function, once
+
+**Choice:** The code keeps a citation only if its line falls inside one of the retrieved functions in the same file. Any other is dropped and reported. A line cited twice counts once, because the reply doesn't tie citations to claims.
+
+**Why:** It is what the stage asked for: it proves the model cited code it was shown. It does **not** prove the line supports the claim. It dropped none of the 34 scored citations, and half of them don't support their claim, so only a person's marks measured support. The repeat rule came after the first scored run: #4 cited one line twice, which made the run's citation total (35) disagree with the marks (34). The rerun from 3593384 gave the same answers, citations and retrieved functions on all 20 questions, so Mahad's marks still apply.
+
+**Rejected:** Checking support automatically. It needs each claim to carry its own citations first (see `docs/later.md`).
+
+**Would change our mind:** Citations tied to claims, and an automatic support check that agrees with Mahad's marks on questions he has already marked.
+
+### Answer keys were checked against the code before the run
+
+**Choice:** Before the scored run, Claude read every needed function and compared it with Mahad's answer keys. Three keys (#12, #13, #14) were revised with his approval, and the question file's note records it. Claude didn't read or mark the scored answers.
+
+**Why:** A wrong key makes a right answer look wrong. In #13, for example, the key said the empty session can still be read, but none of the listed functions show that, so no citation could have supported it.
+
+**Rejected:** Running on the keys as written, or having Claude mark the answers.
+
+**Would change our mind:** A second person marking the same answers without seeing the first marks, which would show how much the marks depend on who marks.
