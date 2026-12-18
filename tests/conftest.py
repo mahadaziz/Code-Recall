@@ -80,7 +80,8 @@ def db():
         pytest.skip("Postgres isn't running; start it with: docker compose up -d")
     schema = f"test_{uuid.uuid4().hex}"
     conn.execute(f"CREATE SCHEMA {schema}")
-    conn.execute(f"SET search_path TO {schema}")
+    # public stays on the path for pgvector's vector type and operators.
+    conn.execute(f"SET search_path TO {schema}, public")
     store.create_tables(conn)
     yield conn
     conn.execute(f"DROP SCHEMA {schema} CASCADE")

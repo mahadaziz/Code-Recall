@@ -35,7 +35,7 @@ Development is on Windows with bash available. Use `pathlib`, pass `encoding="ut
 ## Layout
 
 ```
-src/code_recall/  parse.py  gitsource.py  store.py  search.py  fusion.py  server.py  ask.py  agent.py  cli.py
+src/code_recall/  parse.py  gitsource.py  store.py  embed.py  search.py  fusion.py  server.py  ask.py  agent.py  cli.py
 evals/            build.py  baselines.py  metrics.py  run.py  testsets/  results/
 tests/            unit tests on a tiny repo created in a temp folder
 docs/             decisions.md  later.md
@@ -169,4 +169,4 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 3, not started until Mahad says so. **Next action:** pin a `nomic-ai/CodeRankEmbed` revision, embed 100 Flask function bodies, and tell Mahad the projected time for all 2,751 distinct bodies before embedding everything.
+**Current stage:** 3, in progress. Model pinned, all 2,751 Flask bodies being embedded on the CPU (projected about an hour). **Next action:** Mahad writes `rrf`; then commit and run `uv run python -m evals.run flask` to score vector and combined search.

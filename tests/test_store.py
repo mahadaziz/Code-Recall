@@ -121,3 +121,22 @@ def test_is_indexed_and_indexing_twice_is_an_error(db):
         store.index_commit(db, "c1", functions)
     # The failed attempt stored nothing.
     assert count(db, "functions") == 1
+
+
+def test_vectors_are_kept_per_model_revision(db):
+    functions = [
+        Function("a.py", "f", 1, 2, "def f():\n    pass"),
+        Function("a.py", "g", 4, 5, "def g():\n    return 1"),
+    ]
+    store.index_commit(db, "c1", functions)
+    hash_f, hash_g = (store.body_hash(f.source) for f in functions)
+    assert sorted(h for h, _ in store.bodies_without_vector(db, "rev1")) == sorted([hash_f, hash_g])
+
+    vector = [0.5, -1.25] + [0.0] * 766
+    store.save_vectors(db, "rev1", [hash_f], [vector])
+
+    assert store.bodies_without_vector(db, "rev1") == [(hash_g, "def g():\n    return 1")]
+    # Another revision of the model needs its own vectors.
+    assert len(store.bodies_without_vector(db, "rev2")) == 2
+    text = db.execute("SELECT vector::text FROM vectors WHERE body_hash = %s", (hash_f,))
+    assert [float(x) for x in text.fetchone()[0].strip("[]").split(",")] == vector

@@ -3,8 +3,10 @@
     docker compose up -d              # Postgres, for the index
     uv run python -m evals.run flask
 
-Stores each question's parent commit in the index if it isn't there yet, then
-ranks the functions at that commit with every method. Prints recall@5, mean
+Stores each question's parent commit in the index if it isn't there yet, and
+embeds any function body that has no vector yet (about an hour on a laptop CPU
+for Flask the first time; afterwards the vectors are reused). Then ranks the
+functions at that commit with every method. Prints recall@5, mean
 reciprocal rank and 95th percentile search time in three rows: all questions,
 questions that name a changed function, and questions that don't. Then compares
 pairs of methods with a paired bootstrap. Saves the summary and every question's
@@ -12,7 +14,8 @@ scores to evals/results/<repo>-search.json.
 
 Search time covers one query on a commit that is already indexed. For BM25, the
 word counts are built once per commit before the clock starts, as a server
-would at startup.
+would at startup. Vector search time includes embedding the question on the CPU,
+and combined search time includes both searches.
 """
 
 import argparse
@@ -22,9 +25,12 @@ import statistics
 import sys
 import time
 
-from code_recall import store
+import psycopg
+from sentence_transformers import SentenceTransformer
+
+from code_recall import embed, store
 from code_recall.parse import Function
-from code_recall.search import Bm25, query_words
+from code_recall.search import Bm25, combined_search, query_words, vector_search
 from evals.baselines import grep_rank, random_rank
 from evals.build import (
     RESULTS,
@@ -41,9 +47,9 @@ K = 5
 RANDOM_SEED = 0
 BOOTSTRAP_SEED = 0
 BOOTSTRAP_RESAMPLES = 10_000
-METHODS = ["random", "grep", "bm25"]
+METHODS = ["random", "grep", "bm25", "vector", "combined"]
 # Each pair (a, b) reports how much higher a's recall@5 is than b's.
-COMPARISONS = [("bm25", "grep")]
+COMPARISONS = [("bm25", "grep"), ("vector", "bm25"), ("combined", "bm25"), ("combined", "vector")]
 
 
 def names_a_function(subject: str, answers: list[str]) -> bool:
@@ -83,14 +89,23 @@ def score_question(
     functions: list[Function],
     stored: list[store.StoredFunction],
     rng: random.Random,
+    conn: psycopg.Connection,
+    parent: str,
+    model: SentenceTransformer,
 ) -> dict:
     """Rank the parent commit's functions with every method and score each ranking."""
     bm25 = Bm25(stored)
+
+    def vector():
+        return vector_search(conn, parent, embed.embed_query(model, subject), embed.REVISION)
+
     # Each method ranks every function at the parent commit, best first.
     methods = {
         "random": lambda: random_rank(functions, rng),
         "grep": lambda: grep_rank(functions, query_words(subject)),
         "bm25": lambda: bm25.search(subject),
+        "vector": vector,
+        "combined": lambda: combined_search(bm25.search(subject), vector()),
     }
     assert list(methods) == METHODS
     scores = {}
@@ -116,6 +131,7 @@ def main() -> None:
     repo = ensure_clone(target)
     subject_of = subjects(repo, target)
     conn = store.connect()
+    model = embed.load_model()
     rng = random.Random(RANDOM_SEED)
 
     questions = load_questions(target)
@@ -123,6 +139,7 @@ def main() -> None:
     functions_indexed = 0
     bodies = set()
     new_bodies = 0
+    new_vectors = 0
     checked_sources = set()
     for number, q in enumerate(questions, 1):
         subject = subject_of[q["commit"]]
@@ -136,6 +153,7 @@ def main() -> None:
 
         if not store.is_indexed(conn, parent):
             new_bodies += store.index_commit(conn, parent, functions)
+        new_vectors += embed.embed_missing(conn, model)
         stored = store.load_functions(conn, parent)
         # The index must hold what git holds: the same functions in the same order,
         # with tokens from the current code_tokens().
@@ -146,7 +164,7 @@ def main() -> None:
                 checked_sources.add(f.source)
 
         row = {"commit": q["commit"], "names_a_function": names_a_function(subject, q["answers"])}
-        row.update(score_question(subject, relevant, functions, stored, rng))
+        row.update(score_question(subject, relevant, functions, stored, rng, conn, parent, model))
         rows.append(row)
         if number % 50 == 0:
             print(f"{number} of {len(questions)} questions scored", file=sys.stderr)
@@ -184,13 +202,14 @@ def main() -> None:
     print(f"distinct function bodies: {len(bodies)}")
     print(f"index rows for these commits: {function_rows} functions, {distinct_bodies} bodies")
     print(f"bodies stored by this run: {new_bodies}")
+    print(f"bodies embedded by this run: {new_vectors}")
     print(f"files skipped because they don't parse: {len(repo.unparseable())}")
 
     command = "uv run python -m evals.run " + " ".join(sys.argv[1:])
     write_json(
         RESULTS / f"{target.name}-search.json",
         {
-            **provenance(command, target),
+            **provenance(command, target, embed.REVISION),
             "k": K,
             "random_seed": RANDOM_SEED,
             "bootstrap_seed": BOOTSTRAP_SEED,
@@ -199,6 +218,8 @@ def main() -> None:
             "distinct_function_bodies": len(bodies),
             "index_function_rows": function_rows,
             "index_distinct_bodies": distinct_bodies,
+            "bodies_embedded_by_this_run": new_vectors,
+            "max_tokens_embedded": embed.MAX_TOKENS,
             "files_skipped_unparseable": len(repo.unparseable()),
             "summary": summary,
             "comparisons": comparisons,

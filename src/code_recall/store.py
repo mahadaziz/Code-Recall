@@ -1,16 +1,17 @@
 """Store each commit's functions in Postgres, keeping every distinct function body once.
 
-Two tables:
+Three tables:
 
     bodies     one row per distinct function text, keyed by its SHA-256 hash,
                with the tokens that search matches against
     functions  one row per function per commit: where it is and which body it has
+    vectors    one row per body per embedding model revision: the body's vector
 
 Most functions don't change from one commit to the next, so indexing another
 commit adds rows to `functions` but only stores the bodies that are new.
 
 Start the database with `docker compose up -d`. If you change code_tokens(),
-drop both tables, because the stored tokens are only computed once per body.
+drop all three tables, because the stored tokens are only computed once per body.
 """
 
 import hashlib
@@ -38,6 +39,14 @@ CREATE TABLE IF NOT EXISTS functions (
     end_line    integer NOT NULL,
     body_hash   text NOT NULL REFERENCES bodies (hash),
     PRIMARY KEY (commit_hash, position)
+);
+-- pgvector, installed in public so the type is found from any schema on the path.
+CREATE EXTENSION IF NOT EXISTS vector SCHEMA public;
+CREATE TABLE IF NOT EXISTS vectors (
+    body_hash      text NOT NULL REFERENCES bodies (hash),
+    model_revision text NOT NULL,         -- embed.REVISION when the vector was made
+    vector         vector(768) NOT NULL,  -- 768 numbers: embed.DIMENSIONS
+    PRIMARY KEY (body_hash, model_revision)
 );
 """
 
@@ -139,6 +148,35 @@ def index_commit(conn: psycopg.Connection, commit: str, functions: list[Function
                 function_rows,
             )
     return len(new_bodies)
+
+
+def bodies_without_vector(conn: psycopg.Connection, revision: str) -> list[tuple[str, str]]:
+    """(hash, source) of every stored body that has no vector from this model revision."""
+    return conn.execute(
+        """
+        SELECT b.hash, b.source FROM bodies b
+        WHERE NOT EXISTS (
+            SELECT 1 FROM vectors v WHERE v.body_hash = b.hash AND v.model_revision = %s
+        )
+        ORDER BY b.hash
+        """,
+        (revision,),
+    ).fetchall()
+
+
+def vector_text(vector) -> str:
+    """A list of numbers written the way pgvector reads them: "[0.5,-1.25,...]"."""
+    return "[" + ",".join(str(float(x)) for x in vector) + "]"
+
+
+def save_vectors(conn: psycopg.Connection, revision: str, hashes: list[str], vectors) -> None:
+    """Store one vector per body hash, all in one transaction."""
+    rows = [(h, revision, vector_text(v)) for h, v in zip(hashes, vectors, strict=True)]
+    with conn.transaction(), conn.cursor() as cur:
+        cur.executemany(
+            "INSERT INTO vectors (body_hash, model_revision, vector) VALUES (%s, %s, %s::vector)",
+            rows,
+        )
 
 
 def load_functions(conn: psycopg.Connection, commit: str) -> list[StoredFunction]:

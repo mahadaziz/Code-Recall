@@ -1,10 +1,11 @@
 import math
 
 import pytest
+from pytest import approx
 
 from code_recall import store
 from code_recall.parse import Function
-from code_recall.search import Bm25, query_tokens, query_words
+from code_recall.search import Bm25, Hit, combined_search, query_tokens, query_words, vector_search
 
 
 def functions(**sources: str) -> list[Function]:
@@ -100,3 +101,53 @@ def test_search_over_stored_functions_sees_one_commit(db):
     store.index_commit(db, "c2", SNAKE_CASE)
     hits = Bm25(store.load_functions(db, "c2")).search("open_session")
     assert [h.id for h in hits] == ["m.py::open_session", "m.py::start"]
+
+
+def axis(i: int) -> list[float]:
+    """768 numbers, all 0 except a 1 at position i."""
+    vector = [0.0] * 768
+    vector[i] = 1.0
+    return vector
+
+
+def test_vector_search_ranks_by_cosine_similarity_and_keeps_file_order_for_ties(db):
+    fs = functions(a="def a(): 1", b="def b(): 2", c="def c(): 3", d="def d(): 4")
+    store.index_commit(db, "c1", fs)
+    store.index_commit(db, "c2", functions(e="def e(): 5"))
+    vectors = [axis(0), axis(1), [0.6, 0.8] + [0.0] * 766, axis(1)]
+    store.save_vectors(db, "rev1", [store.body_hash(f.source) for f in fs], vectors)
+
+    hits = vector_search(db, "c1", axis(1), "rev1")
+
+    # b and d point the same way as the query; b comes first in the file.
+    assert [h.qualname for h in hits] == ["b", "d", "c", "a"]
+    assert [h.score for h in hits] == approx([1.0, 1.0, 0.8, 0.0], abs=1e-6)
+
+
+def test_vector_search_refuses_a_commit_with_a_missing_vector(db):
+    fs = functions(a="def a(): 1", b="def b(): 2")
+    store.index_commit(db, "c1", fs)
+    store.save_vectors(db, "rev1", [store.body_hash(fs[0].source)], [axis(0)])
+
+    with pytest.raises(ValueError):
+        vector_search(db, "c1", axis(0), "rev1")
+    # A vector from another model revision doesn't count.
+    store.save_vectors(db, "rev2", [store.body_hash(fs[1].source)], [axis(1)])
+    with pytest.raises(ValueError):
+        vector_search(db, "c1", axis(0), "rev1")
+
+
+def test_combined_search_keeps_definitions_that_share_an_id_apart():
+    getter = Hit("a.py", "A.name", 1, 3, 9.0)
+    setter = Hit("a.py", "A.name", 5, 7, 4.0)
+    other = Hit("a.py", "A.other", 9, 10, 1.0)
+
+    hits = combined_search([getter, setter, other], [setter, other, getter], k=60)
+
+    # getter: 1/61 + 1/63, setter: 1/62 + 1/61, other: 1/63 + 1/62
+    assert [(h.qualname, h.start, h.end) for h in hits] == [
+        ("A.name", 5, 7),
+        ("A.name", 1, 3),
+        ("A.other", 9, 10),
+    ]
+    assert [h.score for h in hits] == approx([1 / 62 + 1 / 61, 1 / 61 + 1 / 63, 1 / 63 + 1 / 62])

@@ -1,14 +1,18 @@
-"""Keyword search over one commit's stored functions, with BM25 computed in Python.
+"""Search one commit's stored functions three ways. Each returns every function at
+the commit, best match first, and ties keep file order.
 
-A query token adds more to a function's score when it is rare among the
-commit's functions, when it appears often in the function, and when the
-function is short. Code is split into tokens by store.code_tokens and the query
-by query_tokens, so a query for "session" finds both open_session and openSession.
+Keyword search is BM25, computed in Python. A query token adds more to a
+function's score when it is rare among the commit's functions, when it appears
+often in the function, and when the function is short. Code is split into tokens
+by store.code_tokens and the query by query_tokens, so a query for "session"
+finds both open_session and openSession. Postgres full-text search (ts_rank) was
+scored too and tied with BM25 on Flask; see docs/decisions.md.
 
-Search returns every function at the commit, best match first. Ties keep file order.
+Vector search compares the question's vector with every function's vector at the
+commit, in Postgres. It finds functions with a similar meaning even when they
+share no words with the question.
 
-Postgres full-text search (ts_rank) was scored too and tied with BM25 on Flask;
-see docs/decisions.md.
+Combined search merges the two rankings with reciprocal rank fusion.
 """
 
 import math
@@ -16,7 +20,10 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 
-from code_recall.store import StoredFunction, split_identifier
+import psycopg
+
+from code_recall.fusion import rrf
+from code_recall.store import StoredFunction, split_identifier, vector_text
 
 COMMON_WORDS = {
     "a", "add", "added", "adds", "all", "allow", "allows", "also", "an", "and", "are", "as",
@@ -108,3 +115,43 @@ class Bm25:
         ]
         # Python's sort is stable, even with reverse=True, so ties keep file order.
         return sorted(hits, key=lambda hit: hit.score, reverse=True)
+
+
+def vector_search(conn: psycopg.Connection, commit: str, query_vector, revision: str) -> list[Hit]:
+    """Every function at the commit, most similar to the query vector first.
+
+    The score is the cosine similarity, from -1 to 1. This is exact search: it
+    compares the query with every function at the commit, with no approximate index.
+    Every body needs a vector from this model revision; a missing one is an error,
+    because that function could never be found.
+    """
+    rows = conn.execute(
+        """
+        SELECT f.path, f.qualname, f.start_line, f.end_line,
+               1 - (v.vector <=> %(query)s::vector) AS similarity
+        FROM functions f
+        LEFT JOIN vectors v ON v.body_hash = f.body_hash AND v.model_revision = %(revision)s
+        WHERE f.commit_hash = %(commit)s
+        ORDER BY v.vector <=> %(query)s::vector, f.position
+        """,
+        {"query": vector_text(query_vector), "revision": revision, "commit": commit},
+    ).fetchall()
+    if any(similarity is None for *_, similarity in rows):
+        raise ValueError(f"some functions at {commit} have no vector from {revision}")
+    return [Hit(*row) for row in rows]
+
+
+def combined_search(keyword_hits: list[Hit], vector_hits: list[Hit], k: int = 60) -> list[Hit]:
+    """Merge a keyword ranking and a vector ranking with reciprocal rank fusion.
+
+    A definition is identified by its path and first line, which no two definitions
+    share (two can share an ID, but not a first line). The score is the fused score.
+    """
+    hit_at = {(h.path, h.start): h for h in keyword_hits + vector_hits}
+    fused = rrf(
+        [[(h.path, h.start) for h in keyword_hits], [(h.path, h.start) for h in vector_hits]], k
+    )
+    return [
+        Hit(hit_at[key].path, hit_at[key].qualname, hit_at[key].start, hit_at[key].end, score)
+        for key, score in fused
+    ]
