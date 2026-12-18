@@ -1,177 +1,177 @@
 {
   "results_file": "evals/results/flask-ask-llama3.1-8b.json",
-  "marked_by": "",
+  "marked_by": "Mahad Aziz",
   "how_to_mark": "verdict: \"correct\", \"partial\" or \"wrong\". For a question the repo can't answer, \"correct\" means the model said so without making up an answer. citations: \"yes\" if the cited line supports the claim it is cited for, \"no\" if not. Citations the code check dropped already count as unsupported. note is optional.",
   "marks": [
     {
       "id": 1,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/app.py:1237": "",
-        "src/flask/app.py:1238": "",
-        "src/flask/app.py:1231": ""
+        "src/flask/app.py:1237": "yes",
+        "src/flask/app.py:1238": "yes",
+        "src/flask/app.py:1231": "no"
       },
-      "note": ""
+      "note": "Misses the _scheme case. SERVER_NAME appears on line 1230."
     },
     {
       "id": 2,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/sansio/scaffold.py:482": "",
-        "src/flask/app.py:1416": "",
-        "src/flask/sansio/blueprints.py:615": ""
+        "src/flask/sansio/scaffold.py:482": "yes",
+        "src/flask/app.py:1416": "yes",
+        "src/flask/sansio/blueprints.py:615": "no"
       },
-      "note": ""
+      "note": "Correct order and short circuit for non-None returns. Blueprint line 615 describes scope, not order."
     },
     {
       "id": 3,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/app.py:955": "",
-        "src/flask/app.py:961": ""
+        "src/flask/app.py:955": "no",
+        "src/flask/app.py:961": "yes"
       },
-      "note": ""
+      "note": "Correct defaults. Line 961 supports re-raising but 955 alone does not explain when propagation applies."
     },
     {
       "id": 4,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/sessions.py:309": ""
+        "src/flask/sessions.py:309": "yes"
       },
-      "note": ""
+      "note": "Names the setting but omits putting the old key in the fallback list and signing with the new key."
     },
     {
       "id": 5,
-      "verdict": "",
+      "verdict": "wrong",
       "citations": {},
-      "note": ""
+      "note": "The retriever missed open_session. The refusal was reasonable given the snippets, but the repo answers this."
     },
     {
       "id": 6,
-      "verdict": "",
+      "verdict": "wrong",
       "citations": {
-        "src/flask/wrappers.py:113": "",
-        "src/flask/wrappers.py:117": ""
+        "src/flask/wrappers.py:113": "no",
+        "src/flask/wrappers.py:117": "no"
       },
-      "note": ""
+      "note": "Both lines concern form field memory limits, not the total request size."
     },
     {
       "id": 7,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/helpers.py:133": "",
-        "src/flask/helpers.py:146": ""
+        "src/flask/helpers.py:133": "yes",
+        "src/flask/helpers.py:146": "no"
       },
-      "note": ""
+      "note": "Correct context preservation. Line 146 creates the generator. Line 147 advances it to capture the context."
     },
     {
       "id": 8,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/views.py:187": ""
+        "src/flask/views.py:187": "yes"
       },
-      "note": ""
+      "note": "Identifies the GET fallback but Flask calls the get handler on the same HEAD request. It does not retry the request."
     },
     {
       "id": 9,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/cli.py:703": ""
+        "src/flask/cli.py:703": "yes"
       },
-      "note": ""
+      "note": "Correctly identifies the shell as the winner."
     },
     {
       "id": 10,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/app.py:1014": "",
-        "src/flask/app.py:1018": "",
-        "src/flask/sansio/scaffold.py:408": ""
+        "src/flask/app.py:1014": "no",
+        "src/flask/app.py:1018": "yes",
+        "src/flask/sansio/scaffold.py:408": "no"
       },
-      "note": ""
+      "note": "Confuses route registration with request dispatch. Omits the Allow header and global setting."
     },
     {
       "id": 11,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/app.py:1455": "",
-        "src/flask/app.py:1458": "",
-        "src/flask/sessions.py:266": ""
+        "src/flask/app.py:1455": "yes",
+        "src/flask/app.py:1458": "yes",
+        "src/flask/sessions.py:266": "no"
       },
-      "note": ""
+      "note": "Misses blueprint-before-app ordering. Line 266 does not establish ordering relative to callbacks."
     },
     {
       "id": 12,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/app.py:1523": "",
-        "src/flask/app.py:1537": "",
-        "src/flask/app.py:1540": ""
+        "src/flask/app.py:1523": "yes",
+        "src/flask/app.py:1537": "no",
+        "src/flask/app.py:1540": "no"
       },
-      "note": ""
+      "note": "Remaining callbacks run, but Flask groups the exceptions instead of reporting only the last one."
     },
     {
       "id": 13,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/sessions.py:90": "",
-        "src/flask/sessions.py:91": ""
+        "src/flask/sessions.py:90": "yes",
+        "src/flask/sessions.py:91": "yes"
       },
-      "note": ""
+      "note": "Correctly identifies the exception raised on write."
     },
     {
       "id": 14,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/helpers.py:365": "",
-        "src/flask/helpers.py:391": "",
-        "src/flask/helpers.py:398": ""
+        "src/flask/helpers.py:365": "yes",
+        "src/flask/helpers.py:391": "yes",
+        "src/flask/helpers.py:398": "no"
       },
-      "note": ""
+      "note": "Correct session storage and same-request reuse. Line 398 only formats the returned list."
     },
     {
       "id": 15,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/cli.py:229": "",
-        "src/flask/cli.py:41": ""
+        "src/flask/cli.py:229": "no",
+        "src/flask/cli.py:41": "no"
       },
-      "note": ""
+      "note": "Identifies two helpers but misses discovery order. The automatic file search uses raise_if_not_found=False."
     },
     {
       "id": 16,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {},
-      "note": ""
+      "note": "Correctly declines to infer CSRF validation."
     },
     {
       "id": 17,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {},
-      "note": ""
+      "note": "Correctly declines to infer password handling."
     },
     {
       "id": 18,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {},
-      "note": ""
+      "note": "Correctly flags missing rate-limit information."
     },
     {
       "id": 19,
-      "verdict": "",
+      "verdict": "wrong",
       "citations": {
-        "src/flask/app.py:1104": ""
+        "src/flask/app.py:1104": "no"
       },
-      "note": ""
+      "note": "Confuses the HTTP Allow header with CORS headers."
     },
     {
       "id": 20,
-      "verdict": "",
+      "verdict": "wrong",
       "citations": {
-        "src/flask/blueprints.py:59": "",
-        "src/flask/app.py:364": ""
+        "src/flask/blueprints.py:59": "no",
+        "src/flask/app.py:364": "no"
       },
-      "note": ""
+      "note": "Confuses file cache lifetime with caching rendered view output."
     }
   ]
 }

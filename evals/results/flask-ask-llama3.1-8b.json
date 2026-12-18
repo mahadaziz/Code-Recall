@@ -612,5 +612,52 @@
       "answer_seconds": 46.9,
       "seconds": 69.1
     }
-  ]
+  ],
+  "marks": {
+    "command": "uv run python -m evals.ask evals/testsets/flask-ask.json --model llama3.1:8b --score",
+    "date": "2026-12-18T15:13:00+00:00",
+    "marks_file": "flask-ask-llama3.1-8b-marks.json",
+    "marked_by": "Mahad Aziz",
+    "summary": {
+      "answerable": {
+        "questions": 15,
+        "correct": 6,
+        "partial": 7,
+        "wrong": 2,
+        "refused": 1,
+        "crashed": 0
+      },
+      "answerable_search_found_all_needed": {
+        "questions": 10,
+        "correct": 5,
+        "partial": 4,
+        "wrong": 1,
+        "refused": 0,
+        "crashed": 0
+      },
+      "answerable_search_missed_some": {
+        "questions": 5,
+        "correct": 1,
+        "partial": 3,
+        "wrong": 1,
+        "refused": 1,
+        "crashed": 0
+      },
+      "unanswerable": {
+        "questions": 5,
+        "correct": 3,
+        "partial": 0,
+        "wrong": 2,
+        "refused": 3,
+        "crashed": 0
+      },
+      "citations": {
+        "total": 34,
+        "dropped_by_code_check": 0,
+        "kept": 34,
+        "marked_supported": 17,
+        "marked_unsupported": 17
+      }
+    }
+  }
 }
