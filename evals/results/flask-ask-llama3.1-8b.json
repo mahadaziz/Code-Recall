@@ -1,7 +1,7 @@
 {
   "command": "uv run python -m evals.ask evals/testsets/flask-ask.json --model llama3.1:8b",
-  "date": "2026-12-18T15:02:46+00:00",
-  "code_recall_commit": "94b413988cecd11abdd5cdb2466e153d67850552",
+  "date": "2026-12-18T15:39:57+00:00",
+  "code_recall_commit": "3593384ef48cf1424d440b2a027139f9fe09fca2",
   "code_recall_uncommitted_changes": false,
   "target_repo": "https://github.com/pallets/flask",
   "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
@@ -14,7 +14,7 @@
   "max_answer_tokens": 1024,
   "temperature": 0,
   "seed": 0,
-  "model_load_seconds": 34.5,
+  "model_load_seconds": 38.8,
   "questions_file": "evals/testsets/flask-ask.json",
   "summary": {
     "questions": 20,
@@ -26,7 +26,7 @@
     "answered_when_answerable": 14,
     "unanswerable_questions": 5,
     "refused_when_unanswerable": 3,
-    "citations_kept": 35,
+    "citations_kept": 34,
     "citations_dropped": 0,
     "answers_with_no_kept_citation": 0,
     "max_prompt_tokens": 3589,
@@ -34,8 +34,8 @@
       3.81,
       4.2
     ],
-    "mean_seconds": 71.0,
-    "max_seconds": 148.8
+    "mean_seconds": 68.8,
+    "max_seconds": 146.3
   },
   "per_question": [
     {
@@ -52,7 +52,7 @@
         "src/flask/app.py::Flask.url_for": 1
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.831,
+      "search_seconds": 1.278,
       "model_answered": true,
       "citations": [
         "src/flask/app.py:1237",
@@ -64,9 +64,9 @@
       "prompt_tokens": 3589,
       "chars_per_token": 4.03,
       "answer_tokens": 112,
-      "prompt_seconds": 66.0,
-      "answer_seconds": 82.4,
-      "seconds": 148.8
+      "prompt_seconds": 66.5,
+      "answer_seconds": 79.6,
+      "seconds": 146.3
     },
     {
       "id": 2,
@@ -82,7 +82,7 @@
         "src/flask/app.py::Flask.preprocess_request": 2
       },
       "all_needed_retrieved": true,
-      "search_seconds": 1.487,
+      "search_seconds": 0.266,
       "model_answered": true,
       "citations": [
         "src/flask/sansio/scaffold.py:482",
@@ -94,9 +94,9 @@
       "prompt_tokens": 1773,
       "chars_per_token": 4.2,
       "answer_tokens": 110,
-      "prompt_seconds": 28.1,
-      "answer_seconds": 54.9,
-      "seconds": 85.6
+      "prompt_seconds": 28.0,
+      "answer_seconds": 62.0,
+      "seconds": 90.8
     },
     {
       "id": 3,
@@ -112,7 +112,7 @@
         "src/flask/app.py::Flask.handle_exception": 1
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.255,
+      "search_seconds": 0.302,
       "model_answered": true,
       "citations": [
         "src/flask/app.py:955",
@@ -123,9 +123,9 @@
       "prompt_tokens": 2213,
       "chars_per_token": 4.15,
       "answer_tokens": 75,
-      "prompt_seconds": 35.2,
-      "answer_seconds": 45.0,
-      "seconds": 80.5
+      "prompt_seconds": 35.0,
+      "answer_seconds": 47.3,
+      "seconds": 84.5
     },
     {
       "id": 4,
@@ -141,10 +141,9 @@
         "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer": 2
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.364,
+      "search_seconds": 0.192,
       "model_answered": true,
       "citations": [
-        "src/flask/sessions.py:309",
         "src/flask/sessions.py:309"
       ],
       "dropped_citations": [],
@@ -152,9 +151,9 @@
       "prompt_tokens": 840,
       "chars_per_token": 3.96,
       "answer_tokens": 72,
-      "prompt_seconds": 11.7,
-      "answer_seconds": 31.9,
-      "seconds": 44.0
+      "prompt_seconds": 11.9,
+      "answer_seconds": 33.8,
+      "seconds": 46.3
     },
     {
       "id": 5,
@@ -170,7 +169,7 @@
         "src/flask/sessions.py::SecureCookieSessionInterface.open_session": null
       },
       "all_needed_retrieved": false,
-      "search_seconds": 0.292,
+      "search_seconds": 0.318,
       "model_answered": false,
       "citations": [],
       "dropped_citations": [],
@@ -178,9 +177,9 @@
       "prompt_tokens": 1162,
       "chars_per_token": 4.12,
       "answer_tokens": 41,
-      "prompt_seconds": 16.8,
-      "answer_seconds": 18.6,
-      "seconds": 35.7
+      "prompt_seconds": 16.7,
+      "answer_seconds": 17.1,
+      "seconds": 34.2
     },
     {
       "id": 6,
@@ -196,7 +195,7 @@
         "src/flask/wrappers.py::Request.max_content_length": 4
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.276,
+      "search_seconds": 0.208,
       "model_answered": true,
       "citations": [
         "src/flask/wrappers.py:113",
@@ -208,8 +207,8 @@
       "chars_per_token": 3.94,
       "answer_tokens": 92,
       "prompt_seconds": 19.3,
-      "answer_seconds": 43.1,
-      "seconds": 62.7
+      "answer_seconds": 45.6,
+      "seconds": 65.1
     },
     {
       "id": 7,
@@ -225,7 +224,7 @@
         "src/flask/helpers.py::stream_with_context": 1
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.21,
+      "search_seconds": 0.637,
       "model_answered": true,
       "citations": [
         "src/flask/helpers.py:133",
@@ -237,8 +236,8 @@
       "chars_per_token": 4.01,
       "answer_tokens": 65,
       "prompt_seconds": 24.7,
-      "answer_seconds": 37.1,
-      "seconds": 62.1
+      "answer_seconds": 30.6,
+      "seconds": 55.6
     },
     {
       "id": 8,
@@ -254,7 +253,7 @@
         "src/flask/views.py::MethodView.dispatch_request": 1
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.218,
+      "search_seconds": 0.219,
       "model_answered": true,
       "citations": [
         "src/flask/views.py:187"
@@ -264,9 +263,9 @@
       "prompt_tokens": 2090,
       "chars_per_token": 3.93,
       "answer_tokens": 41,
-      "prompt_seconds": 33.6,
-      "answer_seconds": 21.6,
-      "seconds": 55.5
+      "prompt_seconds": 32.9,
+      "answer_seconds": 23.2,
+      "seconds": 56.5
     },
     {
       "id": 9,
@@ -282,7 +281,7 @@
         "src/flask/cli.py::load_dotenv": 1
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.21,
+      "search_seconds": 0.408,
       "model_answered": true,
       "citations": [
         "src/flask/cli.py:703"
@@ -292,9 +291,9 @@
       "prompt_tokens": 3200,
       "chars_per_token": 3.9,
       "answer_tokens": 39,
-      "prompt_seconds": 55.4,
-      "answer_seconds": 31.4,
-      "seconds": 87.2
+      "prompt_seconds": 55.2,
+      "answer_seconds": 32.9,
+      "seconds": 89.5
     },
     {
       "id": 10,
@@ -312,7 +311,7 @@
         "src/flask/app.py::Flask.make_default_options_response": 2
       },
       "all_needed_retrieved": false,
-      "search_seconds": 0.212,
+      "search_seconds": 0.64,
       "model_answered": true,
       "citations": [
         "src/flask/app.py:1014",
@@ -324,9 +323,9 @@
       "prompt_tokens": 2030,
       "chars_per_token": 4.07,
       "answer_tokens": 126,
-      "prompt_seconds": 31.8,
-      "answer_seconds": 79.6,
-      "seconds": 114.5
+      "prompt_seconds": 31.6,
+      "answer_seconds": 63.5,
+      "seconds": 97.5
     },
     {
       "id": 11,
@@ -343,7 +342,7 @@
         "src/flask/ctx.py::after_this_request": 1
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.553,
+      "search_seconds": 0.248,
       "model_answered": true,
       "citations": [
         "src/flask/app.py:1455",
@@ -355,9 +354,9 @@
       "prompt_tokens": 1711,
       "chars_per_token": 4.07,
       "answer_tokens": 102,
-      "prompt_seconds": 26.0,
-      "answer_seconds": 55.7,
-      "seconds": 83.8
+      "prompt_seconds": 25.9,
+      "answer_seconds": 53.2,
+      "seconds": 79.5
     },
     {
       "id": 12,
@@ -377,7 +376,7 @@
         "src/flask/helpers.py::_CollectErrors.raise_any": null
       },
       "all_needed_retrieved": false,
-      "search_seconds": 0.283,
+      "search_seconds": 0.969,
       "model_answered": true,
       "citations": [
         "src/flask/app.py:1523",
@@ -389,9 +388,9 @@
       "prompt_tokens": 1970,
       "chars_per_token": 4.1,
       "answer_tokens": 85,
-      "prompt_seconds": 31.3,
-      "answer_seconds": 49.3,
-      "seconds": 80.9
+      "prompt_seconds": 31.5,
+      "answer_seconds": 42.1,
+      "seconds": 75.4
     },
     {
       "id": 13,
@@ -410,7 +409,7 @@
         "src/flask/sessions.py::NullSession._fail": 1
       },
       "all_needed_retrieved": false,
-      "search_seconds": 0.248,
+      "search_seconds": 0.134,
       "model_answered": true,
       "citations": [
         "src/flask/sessions.py:90",
@@ -422,8 +421,8 @@
       "chars_per_token": 4.17,
       "answer_tokens": 55,
       "prompt_seconds": 12.9,
-      "answer_seconds": 27.3,
-      "seconds": 41.4
+      "answer_seconds": 23.0,
+      "seconds": 38.5
     },
     {
       "id": 14,
@@ -440,7 +439,7 @@
         "src/flask/helpers.py::get_flashed_messages": 2
       },
       "all_needed_retrieved": true,
-      "search_seconds": 0.375,
+      "search_seconds": 0.271,
       "model_answered": true,
       "citations": [
         "src/flask/helpers.py:365",
@@ -452,9 +451,9 @@
       "prompt_tokens": 2372,
       "chars_per_token": 4.06,
       "answer_tokens": 113,
-      "prompt_seconds": 39.4,
-      "answer_seconds": 71.2,
-      "seconds": 111.0
+      "prompt_seconds": 39.1,
+      "answer_seconds": 54.9,
+      "seconds": 94.6
     },
     {
       "id": 15,
@@ -472,7 +471,7 @@
         "src/flask/cli.py::find_best_app": 4
       },
       "all_needed_retrieved": false,
-      "search_seconds": 0.21,
+      "search_seconds": 0.171,
       "model_answered": true,
       "citations": [
         "src/flask/cli.py:229",
@@ -483,9 +482,9 @@
       "prompt_tokens": 1297,
       "chars_per_token": 3.81,
       "answer_tokens": 79,
-      "prompt_seconds": 19.5,
-      "answer_seconds": 41.8,
-      "seconds": 63.9
+      "prompt_seconds": 19.4,
+      "answer_seconds": 41.4,
+      "seconds": 61.0
     },
     {
       "id": 16,
@@ -499,7 +498,7 @@
       ],
       "needed": {},
       "all_needed_retrieved": true,
-      "search_seconds": 0.199,
+      "search_seconds": 0.157,
       "model_answered": false,
       "citations": [],
       "dropped_citations": [],
@@ -507,9 +506,9 @@
       "prompt_tokens": 1178,
       "chars_per_token": 3.96,
       "answer_tokens": 34,
-      "prompt_seconds": 12.0,
-      "answer_seconds": 14.2,
-      "seconds": 27.3
+      "prompt_seconds": 12.1,
+      "answer_seconds": 16.9,
+      "seconds": 30.3
     },
     {
       "id": 17,
@@ -523,7 +522,7 @@
       ],
       "needed": {},
       "all_needed_retrieved": true,
-      "search_seconds": 0.178,
+      "search_seconds": 0.214,
       "model_answered": false,
       "citations": [],
       "dropped_citations": [],
@@ -531,9 +530,9 @@
       "prompt_tokens": 1025,
       "chars_per_token": 3.84,
       "answer_tokens": 33,
-      "prompt_seconds": 14.6,
-      "answer_seconds": 16.1,
-      "seconds": 30.9
+      "prompt_seconds": 14.7,
+      "answer_seconds": 15.4,
+      "seconds": 30.4
     },
     {
       "id": 18,
@@ -547,7 +546,7 @@
       ],
       "needed": {},
       "all_needed_retrieved": true,
-      "search_seconds": 0.313,
+      "search_seconds": 0.286,
       "model_answered": false,
       "citations": [],
       "dropped_citations": [],
@@ -555,9 +554,9 @@
       "prompt_tokens": 1466,
       "chars_per_token": 3.93,
       "answer_tokens": 23,
-      "prompt_seconds": 22.3,
-      "answer_seconds": 10.5,
-      "seconds": 33.0
+      "prompt_seconds": 22.2,
+      "answer_seconds": 12.3,
+      "seconds": 34.7
     },
     {
       "id": 19,
@@ -571,7 +570,7 @@
       ],
       "needed": {},
       "all_needed_retrieved": true,
-      "search_seconds": 0.511,
+      "search_seconds": 0.417,
       "model_answered": true,
       "citations": [
         "src/flask/app.py:1104"
@@ -581,9 +580,9 @@
       "prompt_tokens": 2854,
       "chars_per_token": 4.05,
       "answer_tokens": 71,
-      "prompt_seconds": 49.3,
-      "answer_seconds": 53.1,
-      "seconds": 102.7
+      "prompt_seconds": 49.4,
+      "answer_seconds": 54.5,
+      "seconds": 105.7
     },
     {
       "id": 20,
@@ -597,7 +596,7 @@
       ],
       "needed": {},
       "all_needed_retrieved": true,
-      "search_seconds": 0.705,
+      "search_seconds": 0.203,
       "model_answered": true,
       "citations": [
         "src/flask/blueprints.py:59",
@@ -608,14 +607,14 @@
       "prompt_tokens": 1266,
       "chars_per_token": 3.98,
       "answer_tokens": 82,
-      "prompt_seconds": 19.5,
-      "answer_seconds": 46.9,
-      "seconds": 69.1
+      "prompt_seconds": 19.2,
+      "answer_seconds": 39.9,
+      "seconds": 59.4
     }
   ],
   "marks": {
     "command": "uv run python -m evals.ask evals/testsets/flask-ask.json --model llama3.1:8b --score",
-    "date": "2026-12-18T15:13:00+00:00",
+    "date": "2026-12-18T15:40:46+00:00",
     "marks_file": "flask-ask-llama3.1-8b-marks.json",
     "marked_by": "Mahad Aziz",
     "summary": {
