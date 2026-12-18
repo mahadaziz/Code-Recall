@@ -92,6 +92,7 @@ class StoredFunction:
     qualname: str
     start: int
     end: int
+    source: str
     tokens: list[str]
 
     @property
@@ -197,10 +198,10 @@ def save_vectors(
 
 
 def load_functions(conn: psycopg.Connection, commit: str) -> list[StoredFunction]:
-    """The commit's functions with their tokens, in file order."""
+    """The commit's functions with their source and tokens, in file order."""
     rows = conn.execute(
         """
-        SELECT f.path, f.qualname, f.start_line, f.end_line, b.tokens
+        SELECT f.path, f.qualname, f.start_line, f.end_line, b.source, b.tokens
         FROM functions f JOIN bodies b ON b.hash = f.body_hash
         WHERE f.commit_hash = %s
         ORDER BY f.position

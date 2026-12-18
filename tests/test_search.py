@@ -17,7 +17,9 @@ def functions(**sources: str) -> list[Function]:
 
 def stored(fs: list[Function]) -> list[store.StoredFunction]:
     return [
-        store.StoredFunction(f.path, f.qualname, f.start, f.end, store.code_tokens(f.source))
+        store.StoredFunction(
+            f.path, f.qualname, f.start, f.end, f.source, store.code_tokens(f.source)
+        )
         for f in fs
     ]
 
@@ -54,8 +56,8 @@ def test_query_tokens_split_words_like_code():
 
 def test_bm25_score_by_hand():
     bm25 = Bm25([
-        store.StoredFunction("m.py", "a", 1, 1, ["cookie", "x"]),
-        store.StoredFunction("m.py", "b", 2, 2, ["y", "z"]),
+        store.StoredFunction("m.py", "a", 1, 1, "", ["cookie", "x"]),
+        store.StoredFunction("m.py", "b", 2, 2, "", ["y", "z"]),
     ])  # fmt: skip
     # idf = ln(1 + (2 - 1 + 0.5) / (1 + 0.5)) = ln 2. Both functions have the average
     # length, so the word's part is 1 * 2.2 / (1 + 1.2) = 1.

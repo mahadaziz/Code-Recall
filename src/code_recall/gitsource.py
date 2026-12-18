@@ -42,6 +42,10 @@ class GitRepo:
         )
         return result.stdout
 
+    def resolve(self, rev: str) -> str:
+        """The full hash of the commit rev names: a hash, short hash, branch or tag."""
+        return self.git("rev-parse", "--verify", f"{rev}^{{commit}}").strip()
+
     def log(self, rev: str) -> list[Commit]:
         """Every non-merge commit reachable from rev, newest first."""
         # \x01 starts each commit and \x00 separates its fields, because

@@ -82,6 +82,9 @@ def test_indexing_a_second_commit_stores_only_the_bodies_that_changed(db, tiny_r
         ("app/sessions.py::save_session", 7, 9),
         ("app/sessions.py::Cookie.read", 13, 14),
     ]
+    assert stored[1].source == (
+        "def save_session(app, session):\n    session.modified = False\n    app.store(session)"
+    )
     assert stored[1].tokens[:4] == ["def", "save_session", "save", "session"]
 
 

@@ -183,8 +183,11 @@ def main() -> None:
         new_vectors += embed.embed_missing(conn, model)
         stored = store.load_functions(conn, parent)
         # The index must hold what git holds: the same functions in the same order,
-        # with tokens from the current code_tokens().
-        assert [f.id for f in stored] == [f.id for f in functions], parent
+        # with the same line ranges and source text, and tokens from the current
+        # code_tokens(). The server shows the lines and source, so they must be right.
+        assert [(s.id, s.start, s.end, s.source) for s in stored] == [
+            (f.id, f.start, f.end, f.source) for f in functions
+        ], parent
         for f, s in zip(functions, stored):
             if f.source not in checked_sources:
                 assert s.tokens == store.code_tokens(f.source), "stale tokens: drop the tables"
