@@ -18,6 +18,11 @@ submitted answer counts; every other stop leaves the run without an answer.
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
+from mcp import Client
+
+from code_recall.ask import post_to_ollama
+from code_recall.store import StoredFunction
+
 MAX_CALLS = 8
 MAX_PICKS = 5
 SUBMIT = "submit_answer"
@@ -85,6 +90,7 @@ class Reply:
     tool_calls: list[ToolCall]
     prompt_tokens: int = 0  # tokens the model read for this reply
     output_tokens: int = 0  # tokens it wrote
+    timings: dict = field(default_factory=dict)  # seconds, as the model's server reports them
 
 
 @dataclass
@@ -248,3 +254,165 @@ async def run_agent(
             if len(run.calls) >= MAX_CALLS:
                 run.stop = "call limit"
                 return run
+
+
+# The tools around the loop. grep runs here; search_code and get_function run in
+# the MCP server and are reached through an MCP client, as any assistant would.
+
+GREP_MAX_LINES = 25
+
+GREP = {
+    "name": "grep",
+    "description": f"""\
+Find lines of code that contain a piece of text, like grep. Case is ignored and \
+the text is matched literally: no wildcards or regular expressions. It looks \
+only inside the repository's functions and methods.
+
+Use it when you know a word or identifier the code would contain, such as \
+"session_cookie_name" or "def send_file".
+
+pattern: the text to find.
+
+Returns how many lines contain the text, then up to {GREP_MAX_LINES} of them in \
+file order, one per line, as path:line (qualified name of the function): code. \
+To read a whole function, pass its path and qualified name to get_function.""",
+    "parameters": {
+        "type": "object",
+        "properties": {"pattern": {"type": "string", "description": "the text to find"}},
+        "required": ["pattern"],
+    },
+}
+
+# The tools each setup offers, besides submit_answer. All three can read a function.
+SETUPS = {
+    "grep": ["grep", "get_function"],
+    "search": ["search_code", "get_function"],
+    "both": ["grep", "search_code", "get_function"],
+}
+
+
+def grep(functions: list[StoredFunction], arguments: dict) -> ToolResult:
+    """The grep tool: the functions' lines that contain the pattern, ignoring case.
+
+    Errors read like the MCP server's, so the model sees one style.
+    """
+    pattern = arguments.get("pattern")
+    if not isinstance(pattern, str) or not pattern.strip():
+        return ToolResult("Error executing tool grep: pattern must be non-empty text", True)
+    found = []
+    for f in functions:
+        for number, line in enumerate(f.source.split("\n"), f.start):
+            if pattern.lower() in line.lower():
+                found.append(f"{f.path}:{number} ({f.qualname}): {line.strip()}")
+    if not found:
+        return ToolResult(f"No line contains {pattern!r}.")
+    if len(found) > GREP_MAX_LINES:
+        header = f"{len(found)} lines contain {pattern!r}. The first {GREP_MAX_LINES}:"
+    else:
+        header = f"{len(found)} lines contain {pattern!r}:"
+    return ToolResult("\n".join([header, *found[:GREP_MAX_LINES]]))
+
+
+async def connect_tools(
+    client: Client, functions: list[StoredFunction], offered: list[str]
+) -> tuple[list[dict], Callable[[str, dict], Awaitable[ToolResult]]]:
+    """The tools a setup offers the model, and the call_tool that runs them.
+
+    offered:   tool names from SETUPS. SUBMIT_ANSWER is added last.
+    functions: what grep searches. The server behind `client` must serve the
+               same commit's functions.
+
+    search_code and get_function go to the server through the MCP client, and
+    the model reads the text the server sends back. A tool the setup doesn't
+    offer never runs, even if the server has it: the model reads "Unknown tool".
+    """
+    on_server = {}
+    for tool in (await client.list_tools()).tools:
+        on_server[tool.name] = {
+            "name": tool.name,
+            "description": tool.description,
+            "parameters": tool.input_schema,
+        }
+    tools = [GREP if name == "grep" else on_server[name] for name in offered]
+    tools.append(SUBMIT_ANSWER)
+
+    async def call_tool(name: str, arguments: dict) -> ToolResult:
+        if name not in offered:
+            return ToolResult(f"Unknown tool: {name}", True)
+        if name == "grep":
+            return grep(functions, arguments)
+        result = await client.call_tool(name, arguments)
+        # What an MCP client shows a model: the result's text, block by block.
+        return ToolResult("\n".join(block.text for block in result.content), result.is_error)
+
+    return tools, call_tool
+
+
+# Ollama, as the model behind `chat`.
+
+DEFAULT_MODEL = "llama3.1:8b"
+# Tokens the model can hold: the whole conversation and the next reply. Flask's
+# longest function is about 3,000 tokens as get_function returns it.
+CONTEXT_TOKENS = 16_384
+# A limit on each reply, so a model that keeps repeating itself stops.
+MAX_REPLY_TOKENS = 1024
+NANOSECONDS = 1e9
+
+
+def ollama_message(message: dict) -> dict:
+    """A message of run_agent's conversation in the shape Ollama's chat API takes."""
+    if message["role"] == "assistant":
+        calls = [
+            {"function": {"name": c["name"], "arguments": c["arguments"]}}
+            for c in message["tool_calls"]
+        ]
+        return {"role": "assistant", "content": message["content"], "tool_calls": calls}
+    if message["role"] == "tool":
+        return {"role": "tool", "tool_name": message["name"], "content": message["content"]}
+    return message
+
+
+def ollama_tool_chat(model: str = DEFAULT_MODEL) -> Callable[[list[dict], list[dict]], Reply]:
+    """A `chat` for run_agent: one turn of a local model in Ollama, with tools.
+
+    Same settings as `ask`: temperature 0, seed 0, and Ollama must fail rather
+    than cut a conversation that doesn't fit. A reply cut off at MAX_REPLY_TOKENS
+    is an error too.
+    """
+
+    def chat(messages: list[dict], tools: list[dict]) -> Reply:
+        response = post_to_ollama(
+            {
+                "model": model,
+                "messages": [ollama_message(m) for m in messages],
+                "tools": [{"type": "function", "function": tool} for tool in tools],
+                "stream": False,
+                "truncate": False,
+                "options": {
+                    "temperature": 0,
+                    "seed": 0,
+                    "num_ctx": CONTEXT_TOKENS,
+                    "num_predict": MAX_REPLY_TOKENS,
+                },
+            }
+        )
+        if response.get("done_reason") == "length":
+            raise RuntimeError(f"a reply reached {MAX_REPLY_TOKENS} tokens and was cut off")
+        message = response["message"]
+        calls = [
+            ToolCall(c["function"]["name"], c["function"]["arguments"])
+            for c in message.get("tool_calls") or []
+        ]
+        timings = {
+            key: round(response.get(key, 0) / NANOSECONDS, 2)
+            for key in ("total_duration", "load_duration", "prompt_eval_duration", "eval_duration")
+        }
+        return Reply(
+            message.get("content", ""),
+            calls,
+            response.get("prompt_eval_count", 0),
+            response.get("eval_count", 0),
+            timings,
+        )
+
+    return chat

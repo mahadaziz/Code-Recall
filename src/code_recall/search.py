@@ -170,6 +170,31 @@ def combined_search(keyword_hits: list[Hit], vector_hits: list[Hit], k: int = RR
     ]
 
 
+def commit_search(
+    conn: psycopg.Connection, commit: str, functions: list[StoredFunction], model
+) -> Callable[[str], list[Hit]]:
+    """The combined search over one indexed commit's functions.
+
+    BM25 is built once here, so each search only embeds the question and asks
+    Postgres for the vector ranking.
+    """
+    bm25 = Bm25(functions)
+
+    def search(query: str) -> list[Hit]:
+        query_vector = embed.embed_query(model, query)
+        vector_hits = vector_search(conn, commit, query_vector, embed.REVISION)
+        return combined_search(bm25.search(query), vector_hits)
+
+    return search
+
+
+def read_only_connection() -> psycopg.Connection:
+    """A connection on which Postgres refuses any write."""
+    conn = psycopg.connect(store.DATABASE_URL, autocommit=True)
+    conn.execute("SET default_transaction_read_only = on")
+    return conn
+
+
 def open_commit(
     repo_path: Path, rev: str
 ) -> tuple[str, list[StoredFunction], Callable[[str], list[Hit]]]:
@@ -178,26 +203,14 @@ def open_commit(
     Returns the full commit hash, its functions in file order, and the combined
     search over them. Stops the program, naming the command to run, if the
     commit isn't indexed.
-
-    Postgres refuses any write on the connection the search uses. The functions
-    are loaded and BM25 is built once here, so each search only embeds the
-    question and asks Postgres for the vector ranking.
     """
     commit = GitRepo(repo_path).resolve(rev)
-    conn = psycopg.connect(store.DATABASE_URL, autocommit=True)
-    conn.execute("SET default_transaction_read_only = on")
+    conn = read_only_connection()
     if not store.is_indexed(conn, commit):
         sys.exit(f"{commit} isn't indexed. Run: code-recall index {repo_path} --commit {commit}")
     functions = store.load_functions(conn, commit)
-    bm25 = Bm25(functions)
     # The MCP server owns stdout. Model loading prints nothing there today;
     # this keeps it that way.
     with contextlib.redirect_stdout(sys.stderr):
         model = embed.load_model()
-
-    def search(query: str) -> list[Hit]:
-        query_vector = embed.embed_query(model, query)
-        vector_hits = vector_search(conn, commit, query_vector, embed.REVISION)
-        return combined_search(bm25.search(query), vector_hits)
-
-    return commit, functions, search
+    return commit, functions, commit_search(conn, commit, functions, model)

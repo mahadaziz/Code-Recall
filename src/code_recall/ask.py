@@ -142,6 +142,11 @@ def ollama_chat(model: str, system: str, prompt: str) -> dict:
             "num_predict": MAX_ANSWER_TOKENS,
         },
     }
+    return post_to_ollama(body)
+
+
+def post_to_ollama(body: dict) -> dict:
+    """Send a request body to Ollama's chat endpoint and return its response."""
     request = urllib.request.Request(
         f"{OLLAMA}/api/chat",
         data=json.dumps(body).encode("utf-8"),
