@@ -1,0 +1,181 @@
+{
+  "command": "uv run python -m evals.ask evals/testsets/flask-ask-practice.json --model llama3.2:3b",
+  "date": "2026-12-18T09:40:46+00:00",
+  "code_recall_commit": "5ff51775560978a982e74953075ecbc179dfb082",
+  "code_recall_uncommitted_changes": false,
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1",
+  "answer_model": "llama3.2:3b",
+  "answer_model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "ollama_version": "0.40.22",
+  "top_k": 5,
+  "context_tokens": 12288,
+  "max_answer_tokens": 1024,
+  "temperature": 0,
+  "seed": 0,
+  "model_load_seconds": 13.3,
+  "questions_file": "evals/testsets/flask-ask-practice.json",
+  "summary": {
+    "questions": 5,
+    "errors": 0,
+    "answerable_questions": 4,
+    "needed_functions": 4,
+    "needed_functions_retrieved": 4,
+    "answerable_with_all_needed_retrieved": 4,
+    "answered_when_answerable": 4,
+    "unanswerable_questions": 1,
+    "refused_when_unanswerable": 1,
+    "citations_kept": 7,
+    "citations_dropped": 0,
+    "answers_with_no_kept_citation": 0,
+    "max_prompt_tokens": 3248,
+    "chars_per_token_range": [
+      3.66,
+      4.24
+    ],
+    "mean_seconds": 27.2,
+    "max_seconds": 42.5
+  },
+  "per_question": [
+    {
+      "id": 1,
+      "answerable": true,
+      "retrieved": [
+        "src/flask/sessions.py::SessionInterface.should_set_cookie",
+        "src/flask/sessions.py::SecureCookieSessionInterface.save_session",
+        "src/flask/sessions.py::SessionInterface.get_cookie_partitioned",
+        "src/flask/sessions.py::SessionInterface.get_cookie_domain",
+        "src/flask/sessions.py::SessionInterface.get_cookie_httponly"
+      ],
+      "needed": {
+        "src/flask/sessions.py::SessionInterface.should_set_cookie": 1
+      },
+      "all_needed_retrieved": true,
+      "search_seconds": 0.264,
+      "model_answered": true,
+      "citations": [
+        "src/flask/sessions.py:240"
+      ],
+      "dropped_citations": [],
+      "prompt_chars": 5309,
+      "prompt_tokens": 1297,
+      "chars_per_token": 4.09,
+      "answer_tokens": 56,
+      "prompt_seconds": 9.6,
+      "answer_seconds": 10.8,
+      "seconds": 20.4
+    },
+    {
+      "id": 2,
+      "answerable": true,
+      "retrieved": [
+        "src/flask/config.py::Config.from_prefixed_env",
+        "src/flask/app.py::Flask.update_template_context",
+        "src/flask/config.py::Config.__repr__",
+        "src/flask/config.py::Config.from_envvar",
+        "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer"
+      ],
+      "needed": {
+        "src/flask/config.py::Config.from_prefixed_env": 1
+      },
+      "all_needed_retrieved": true,
+      "search_seconds": 0.236,
+      "model_answered": true,
+      "citations": [
+        "src/flask/config.py:128"
+      ],
+      "dropped_citations": [],
+      "prompt_chars": 7297,
+      "prompt_tokens": 1722,
+      "chars_per_token": 4.24,
+      "answer_tokens": 87,
+      "prompt_seconds": 11.2,
+      "answer_seconds": 17.4,
+      "seconds": 28.7
+    },
+    {
+      "id": 3,
+      "answerable": true,
+      "retrieved": [
+        "src/flask/json/__init__.py::dumps",
+        "src/flask/json/provider.py::_default",
+        "src/flask/json/__init__.py::dump",
+        "src/flask/json/__init__.py::jsonify",
+        "src/flask/json/tag.py::TaggedJSONSerializer.__init__"
+      ],
+      "needed": {
+        "src/flask/json/provider.py::_default": 2
+      },
+      "all_needed_retrieved": true,
+      "search_seconds": 0.18,
+      "model_answered": true,
+      "citations": [
+        "src/flask/json/provider.py:121",
+        "src/flask/json/__init__.py:32",
+        "src/flask/json/__init__.py:30",
+        "src/flask/json/__init__.py:33"
+      ],
+      "dropped_citations": [],
+      "prompt_chars": 5798,
+      "prompt_tokens": 1582,
+      "chars_per_token": 3.66,
+      "answer_tokens": 107,
+      "prompt_seconds": 10.2,
+      "answer_seconds": 21.5,
+      "seconds": 31.8
+    },
+    {
+      "id": 4,
+      "answerable": true,
+      "retrieved": [
+        "src/flask/app.py::Flask.make_response",
+        "src/flask/helpers.py::make_response",
+        "src/flask/sansio/app.py::App.add_url_rule",
+        "src/flask/views.py::View.dispatch_request",
+        "src/flask/app.py::Flask.ensure_sync"
+      ],
+      "needed": {
+        "src/flask/app.py::Flask.make_response": 1
+      },
+      "all_needed_retrieved": true,
+      "search_seconds": 0.181,
+      "model_answered": true,
+      "citations": [
+        "src/flask/app.py:1333"
+      ],
+      "dropped_citations": [],
+      "prompt_chars": 13459,
+      "prompt_tokens": 3248,
+      "chars_per_token": 4.14,
+      "answer_tokens": 59,
+      "prompt_seconds": 24.6,
+      "answer_seconds": 17.7,
+      "seconds": 42.5
+    },
+    {
+      "id": 5,
+      "answerable": false,
+      "retrieved": [
+        "src/flask/wrappers.py::Response.max_cookie_size",
+        "src/flask/wrappers.py::Request.max_form_memory_size",
+        "src/flask/helpers.py::get_load_dotenv",
+        "src/flask/testing.py::_get_werkzeug_version",
+        "src/flask/helpers.py::get_debug_flag"
+      ],
+      "needed": {},
+      "all_needed_retrieved": true,
+      "search_seconds": 0.126,
+      "model_answered": false,
+      "citations": [],
+      "dropped_citations": [],
+      "prompt_chars": 3906,
+      "prompt_tokens": 1034,
+      "chars_per_token": 3.78,
+      "answer_tokens": 34,
+      "prompt_seconds": 6.3,
+      "answer_seconds": 6.0,
+      "seconds": 12.5
+    }
+  ]
+}
