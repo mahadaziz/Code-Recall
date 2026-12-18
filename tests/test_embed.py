@@ -72,6 +72,13 @@ def test_each_question_ranks_its_own_function_first(model):
         assert similarities.argmax() == i, (question, similarities.round(3))
 
 
+def test_the_embedded_text_names_the_file_and_function_first():
+    text = embed.code_text("src/flask/blueprints.py", "Blueprint.register", "    def register(")
+    assert text == "# src/flask/blueprints.py Blueprint.register\n    def register("
+    # Braces in code are left alone.
+    assert embed.code_text("a.py", "f", "x = {}") == "# a.py f\nx = {}"
+
+
 def test_long_code_is_cut_at_max_tokens(model):
     long_code = "def f():\n" + "    x = 1\n" * 3000
     tokens = model.tokenize([long_code])["input_ids"]

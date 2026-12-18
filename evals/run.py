@@ -4,7 +4,7 @@
     uv run python -m evals.run flask
 
 Stores each question's parent commit in the index if it isn't there yet, and
-embeds any function body that has no vector yet (about an hour on a laptop CPU
+embeds any function that has no vector yet (about 45 minutes on a laptop CPU
 for Flask the first time; afterwards the vectors are reused). Then ranks the
 functions at that commit with every method. Prints recall@5, mean
 reciprocal rank and 95th percentile search time in three rows: all questions,
@@ -202,7 +202,7 @@ def main() -> None:
     print(f"distinct function bodies: {len(bodies)}")
     print(f"index rows for these commits: {function_rows} functions, {distinct_bodies} bodies")
     print(f"bodies stored by this run: {new_bodies}")
-    print(f"bodies embedded by this run: {new_vectors}")
+    print(f"functions embedded by this run: {new_vectors}")
     print(f"files skipped because they don't parse: {len(repo.unparseable())}")
 
     command = "uv run python -m evals.run " + " ".join(sys.argv[1:])
@@ -218,7 +218,8 @@ def main() -> None:
             "distinct_function_bodies": len(bodies),
             "index_function_rows": function_rows,
             "index_distinct_bodies": distinct_bodies,
-            "bodies_embedded_by_this_run": new_vectors,
+            "functions_embedded_by_this_run": new_vectors,
+            "embedded_text_format": embed.TEXT_FORMAT,
             "max_tokens_embedded": embed.MAX_TOKENS,
             "files_skipped_unparseable": len(repo.unparseable()),
             "summary": summary,

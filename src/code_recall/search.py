@@ -122,15 +122,17 @@ def vector_search(conn: psycopg.Connection, commit: str, query_vector, revision:
 
     The score is the cosine similarity, from -1 to 1. This is exact search: it
     compares the query with every function at the commit, with no approximate index.
-    Every body needs a vector from this model revision; a missing one is an error,
-    because that function could never be found.
+    Every function needs a vector from this model revision; a missing one is an
+    error, because that function could never be found.
     """
     rows = conn.execute(
         """
         SELECT f.path, f.qualname, f.start_line, f.end_line,
                1 - (v.vector <=> %(query)s::vector) AS similarity
         FROM functions f
-        LEFT JOIN vectors v ON v.body_hash = f.body_hash AND v.model_revision = %(revision)s
+        LEFT JOIN vectors v
+            ON v.body_hash = f.body_hash AND v.path = f.path AND v.qualname = f.qualname
+            AND v.model_revision = %(revision)s
         WHERE f.commit_hash = %(commit)s
         ORDER BY v.vector <=> %(query)s::vector, f.position
         """,

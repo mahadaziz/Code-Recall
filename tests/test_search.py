@@ -103,6 +103,10 @@ def test_search_over_stored_functions_sees_one_commit(db):
     assert [h.id for h in hits] == ["m.py::open_session", "m.py::start"]
 
 
+def key(f: Function) -> tuple[str, str, str]:
+    return (store.body_hash(f.source), f.path, f.qualname)
+
+
 def axis(i: int) -> list[float]:
     """768 numbers, all 0 except a 1 at position i."""
     vector = [0.0] * 768
@@ -115,7 +119,7 @@ def test_vector_search_ranks_by_cosine_similarity_and_keeps_file_order_for_ties(
     store.index_commit(db, "c1", fs)
     store.index_commit(db, "c2", functions(e="def e(): 5"))
     vectors = [axis(0), axis(1), [0.6, 0.8] + [0.0] * 766, axis(1)]
-    store.save_vectors(db, "rev1", [store.body_hash(f.source) for f in fs], vectors)
+    store.save_vectors(db, "rev1", [key(f) for f in fs], vectors)
 
     hits = vector_search(db, "c1", axis(1), "rev1")
 
@@ -127,12 +131,12 @@ def test_vector_search_ranks_by_cosine_similarity_and_keeps_file_order_for_ties(
 def test_vector_search_refuses_a_commit_with_a_missing_vector(db):
     fs = functions(a="def a(): 1", b="def b(): 2")
     store.index_commit(db, "c1", fs)
-    store.save_vectors(db, "rev1", [store.body_hash(fs[0].source)], [axis(0)])
+    store.save_vectors(db, "rev1", [key(fs[0])], [axis(0)])
 
     with pytest.raises(ValueError):
         vector_search(db, "c1", axis(0), "rev1")
     # A vector from another model revision doesn't count.
-    store.save_vectors(db, "rev2", [store.body_hash(fs[1].source)], [axis(1)])
+    store.save_vectors(db, "rev2", [key(fs[1])], [axis(1)])
     with pytest.raises(ValueError):
         vector_search(db, "c1", axis(0), "rev1")
 
