@@ -1,0 +1,177 @@
+{
+  "results_file": "evals/results/flask-ask-llama3.1-8b.json",
+  "marked_by": "",
+  "how_to_mark": "verdict: \"correct\", \"partial\" or \"wrong\". For a question the repo can't answer, \"correct\" means the model said so without making up an answer. citations: \"yes\" if the cited line supports the claim it is cited for, \"no\" if not. Citations the code check dropped already count as unsupported. note is optional.",
+  "marks": [
+    {
+      "id": 1,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:1237": "",
+        "src/flask/app.py:1238": "",
+        "src/flask/app.py:1231": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 2,
+      "verdict": "",
+      "citations": {
+        "src/flask/sansio/scaffold.py:482": "",
+        "src/flask/app.py:1416": "",
+        "src/flask/sansio/blueprints.py:615": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 3,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:955": "",
+        "src/flask/app.py:961": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 4,
+      "verdict": "",
+      "citations": {
+        "src/flask/sessions.py:309": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 5,
+      "verdict": "",
+      "citations": {},
+      "note": ""
+    },
+    {
+      "id": 6,
+      "verdict": "",
+      "citations": {
+        "src/flask/wrappers.py:113": "",
+        "src/flask/wrappers.py:117": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 7,
+      "verdict": "",
+      "citations": {
+        "src/flask/helpers.py:133": "",
+        "src/flask/helpers.py:146": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 8,
+      "verdict": "",
+      "citations": {
+        "src/flask/views.py:187": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 9,
+      "verdict": "",
+      "citations": {
+        "src/flask/cli.py:703": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 10,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:1014": "",
+        "src/flask/app.py:1018": "",
+        "src/flask/sansio/scaffold.py:408": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 11,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:1455": "",
+        "src/flask/app.py:1458": "",
+        "src/flask/sessions.py:266": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 12,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:1523": "",
+        "src/flask/app.py:1537": "",
+        "src/flask/app.py:1540": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 13,
+      "verdict": "",
+      "citations": {
+        "src/flask/sessions.py:90": "",
+        "src/flask/sessions.py:91": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 14,
+      "verdict": "",
+      "citations": {
+        "src/flask/helpers.py:365": "",
+        "src/flask/helpers.py:391": "",
+        "src/flask/helpers.py:398": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 15,
+      "verdict": "",
+      "citations": {
+        "src/flask/cli.py:229": "",
+        "src/flask/cli.py:41": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 16,
+      "verdict": "",
+      "citations": {},
+      "note": ""
+    },
+    {
+      "id": 17,
+      "verdict": "",
+      "citations": {},
+      "note": ""
+    },
+    {
+      "id": 18,
+      "verdict": "",
+      "citations": {},
+      "note": ""
+    },
+    {
+      "id": 19,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:1104": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 20,
+      "verdict": "",
+      "citations": {
+        "src/flask/blueprints.py:59": "",
+        "src/flask/app.py:364": ""
+      },
+      "note": ""
+    }
+  ]
+}
