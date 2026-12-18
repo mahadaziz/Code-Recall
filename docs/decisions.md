@@ -97,3 +97,60 @@ Numbers here come from `evals/results/flask-search.json`, produced by `uv run py
 **Rejected:** Failing them, or faking the database.
 
 **Would change our mind:** CI in stage 7. There a skip would hide a broken database service, so CI should make them fail instead.
+
+## Stage 3: Vector and combined search (2026-12-18)
+
+Numbers here come from `evals/results/flask-search.json`, produced by `uv run python -m evals.run flask`. The final run is from commit ee7b8c1 (results committed in 7e0ff1e). Earlier runs: source embedded alone, from 82b4b98 (in 595f090); path and name added, from 61b7c92 (in c9924c9); the k sweep, from 1a31a9f (in c756056).
+
+### Combined search, merged with reciprocal rank fusion at k=1
+
+**Choice:** Search merges the BM25 ranking and the vector ranking with `rrf` at k=1 (`search.RRF_K`).
+
+**Why:** It is the best method found, on all three rows. Recall@5 is 64.9%, 92.2% and 57.7% (all questions, names a function, doesn't) against BM25's 63.2%, 88.9% and 56.4%. It does **not** beat BM25 with an interval above zero, which was the stage's goal: on all questions the difference is +1.7 points, with a 95% interval of [-1.2, +4.6]. Only questions that name a function show a gain above zero, +3.3 [+0.5, +6.9]. The stage allowed two rounds of changes, then says to move on with the best method found. Vector search alone is well behind BM25: -11.5 [-16.5, -6.7].
+
+**Rejected:**
+- Six values of k, all tried in one run on the same 383 Flask questions:
+
+  | k | recall@5, all | Difference from BM25 |
+  |---|---|---|
+  | 1 | 64.9% | +1.7 [-1.2, +4.6] |
+  | 5 | 64.5% | +1.3 [-1.7, +4.2] |
+  | 10 | 63.5% | +0.3 [-2.8, +3.4] |
+  | 20 | 62.7% | -0.5 [-3.7, +2.7] |
+  | 30 | 62.0% | -1.1 [-4.5, +2.3] |
+  | 60 | 61.7% | -1.5 [-5.0, +2.1] |
+
+  k=60 was the plan's starting point. With it, a function ranked first by BM25 but far down by vector fell below functions both ranked in the middle. A smaller k makes a first place count for more. Recall rises steadily as k falls, and 1 is the lowest value tried, so a lower one might score higher still. It wasn't tried, because the stage allowed only two rounds. k=1 was picked as the best of six on the same questions, so its +1.7 is likely a little high; Scrapy is the check.
+- BM25 alone. On Flask it ties with combined search, is much faster (95th percentile 3.2 ms against 112.7 ms) and needs no model. Combined was kept because it leads on every row and gives the stage 6 agent a search by meaning, which grep can't do.
+
+**Would change our mind:** For version 1, nothing: changing the method after seeing Scrapy would be tuning on the final test. If Scrapy shows combined at or below BM25, the README says so, and that vector search didn't earn its cost. A use where a tenth of a second per search, or loading a model, matters would favour BM25 alone.
+
+### Embed the path and qualified name with the code
+
+**Choice:** Each function is embedded as a `# path qualname` line followed by its source (`embed.TEXT_FORMAT`). Vectors are keyed by body hash, path, qualified name and model revision, so a function that moves gets a new vector. Bodies are still keyed by text alone, as the stage 2 entry on bodies anticipated.
+
+**Why:** The first run embedded the source alone. Its failures included vector search finding the right topic in the wrong class, such as `Request.blueprint` above the `Blueprint` methods, because a method's source doesn't say which class it belongs to. With the path and name, vector recall@5 went from 49.7% to 51.7% on all questions and from 38.8% to 41.3% on questions that don't name a function. Combined search at k=60 went from 60.9% to 61.7%. No row went down. The gain is small and may be chance; it was kept because it adds no setting to tune.
+
+**Rejected:** Embedding the source alone, with one vector per distinct body.
+
+**Would change our mind:** A repo where many functions move between files, making re-embedding costly. Or embedding long functions in pieces (see `docs/later.md`), which would mean rethinking what each piece starts with.
+
+### Load CodeRankEmbed without `trust_remote_code`
+
+**Choice:** The model is built from `transformers`' own NomicBert class plus CLS pooling, at a pinned revision, without downloading the model repo's Python files. Text is cut at 2048 tokens, the model's maximum, so the longest functions, such as `send_file` and `Flask.__init__`, lose their ends.
+
+**Why:** `trust_remote_code=True` runs code downloaded with the model. The built-in class loads every weight, with none missing or unused, and a test checks that each of five questions ranks its own function first among the five. Sentence-transformers' own loader rejects a setting in the model repo's config, so the model is put together from its two parts.
+
+**Rejected:** `trust_remote_code=True`, as the model card says.
+
+**Would change our mind:** A model revision or `transformers` version where the built-in class no longer fits the weights. The load would then report missing weights, or the embed tests would fail.
+
+### Exact vector search, no approximate index
+
+**Choice:** Postgres compares the question's vector with every function's vector at the commit, by cosine distance.
+
+**Why:** The plan says to add an approximate index only if measured speed needs it. Vector search's 95th percentile is 112.4 ms on a laptop CPU, including embedding the question. Exact search can't miss a function the way an index can.
+
+**Rejected:** An HNSW or IVFFlat index. Each adds settings and can miss results.
+
+**Would change our mind:** A repo where the database part of the search, timed apart from embedding the question, takes a large share of the time. Check at stage 7 on Scrapy.

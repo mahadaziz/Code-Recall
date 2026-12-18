@@ -169,4 +169,4 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 3, both rounds of changes done (path and name embedded with the code; k sweep, results in `c756056`). **Next action:** stage review. Mahad picks the method to carry forward (combined with k=1 or BM25 alone) and answers the three reviewer questions; then write `docs/decisions.md` and tick Progress.
+**Current stage:** 3, in review. Combined search at k=1 chosen (results in `7e0ff1e`); `docs/decisions.md` written. **Next action:** Mahad answers the three reviewer questions; then tick Progress.
