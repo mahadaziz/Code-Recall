@@ -39,8 +39,9 @@ K1 = 1.2
 B = 0.75
 
 # Reciprocal rank fusion's setting. A smaller RRF_K makes a top place in either
-# ranking count for more next to a low place in the other.
-RRF_K = 60
+# ranking count for more next to a low place in the other. Chosen on Flask in
+# stage 3 from 1, 5, 10, 20, 30 and 60; see docs/decisions.md.
+RRF_K = 1
 
 
 def query_words(query: str) -> list[str]:
