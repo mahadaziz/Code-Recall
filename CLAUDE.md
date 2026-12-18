@@ -145,6 +145,7 @@ if __name__ == "__main__":
 Test in memory with `async with Client(mcp) as client:` (`from mcp import Client`), then `await client.call_tool("search_code", {"query": "..."})`. A list comes back as `result.structured_content["result"]`.
 
 - For the agent, `(await client.list_tools()).tools` gives each tool's `name`, `description` and `input_schema`. A failed call returns `result.is_error` instead of raising, so pass the error back to the model and count it.
+- Raise `ToolError` (`from mcp.server.mcpserver.exceptions import ToolError`) for a failure the model should read about. Any other exception counts as a crash, and the model sees only `Error executing tool <name>`.
 - A stdio server must never print to stdout, because that's the protocol channel. Log to stderr.
 - Register it with `claude mcp add --scope project code-recall -- uv run code-recall serve`.
 
@@ -164,9 +165,9 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 1. Test set and baselines
 - [x] 2. Index and keyword search
 - [x] 3. Vector and combined search
-- [ ] 4. MCP server
+- [x] 4. MCP server
 - [ ] 5. Cited answers
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 4, not started. Stage 3 chose combined search at k=1 (results in `7e0ff1e`, decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 4, first checking that the stored line ranges and source text match git.
+**Current stage:** 5, not started. Stage 4 built `code-recall index` and `code-recall serve`, registered in `.mcp.json` on Flask's pinned commit (decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 5 by asking which local model and runtime he has.

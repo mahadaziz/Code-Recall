@@ -154,3 +154,47 @@ Numbers here come from `evals/results/flask-search.json`, produced by `uv run py
 **Rejected:** An HNSW or IVFFlat index. Each adds settings and can miss results.
 
 **Would change our mind:** A repo where the database part of the search, timed apart from embedding the question, takes a large share of the time. Check at stage 7 on Scrapy.
+
+## Stage 4: MCP server (2026-12-18)
+
+This stage has no new scores. The server uses stage 3's combined search unchanged. Checked by `uv run pytest -q` (in-memory tests of both tools) and by a Claude Code session that found `SessionInterface.should_set_cookie` on Flask's pinned commit with one `search_code` call, then read it with `get_function`.
+
+### Indexing and serving are separate commands; the server only reads
+
+**Choice:** `code-recall index` stores a commit's functions and embeds any without a vector. `code-recall serve` starts only on a commit that is already indexed; otherwise it stops and prints the index command to run. Its database connection is set so that Postgres refuses any write.
+
+**Why:** Embedding a commit full of new functions can take many minutes on a laptop CPU, and an MCP client waits only seconds for a server to start. A server that can't write can't change the index, whatever a caller sends it. Stage 6 starts the server on question parents that `evals.run` has already indexed.
+
+**Rejected:** One `serve` command that indexes and embeds the commit at startup when needed. Easier to use, but startup could take minutes and the server would need write access.
+
+**Would change our mind:** Embedding fast enough (a GPU, or a hosted model) that indexing a new commit takes seconds.
+
+### `get_function` looks up the index, never a file
+
+**Choice:** At startup the server loads the commit's functions, with their source, into memory. `get_function` compares the path and qualified name with that list and returns every match in file order.
+
+**Why:** The source is already stored and checked against git (below). The path is only compared with stored strings, so an absolute path or `../` can't reach a file; a test checks this.
+
+**Rejected:** Reading the file from git at that commit and cutting out the lines. Same text, but the caller's path would be used to read something.
+
+**Would change our mind:** A repo whose functions at one commit don't fit in memory. Then it would be one SQL query per call instead.
+
+### Previews and `get_function` return text exactly as in the file
+
+**Choice:** `search_code`'s preview is the function's first 5 lines and `get_function` returns all of it, both with the file's own indentation, decorators included.
+
+**Why:** One rule for both tools, and the text matches what an editor shows at the given lines, which stage 5's `path:line` citations rely on. The first version removed the shared indentation from previews only; the Claude Code session pointed out that the two tools then showed the same code in two shapes.
+
+**Rejected:** Removing the indentation from previews only (the first version), or from both (`get_function` would no longer match the file).
+
+**Would change our mind:** Tool results long enough for a few spaces per line to matter to the model's context.
+
+### Check stored line ranges and source text against git
+
+**Choice:** `evals.run` now checks that every stored function's line range and source text equal what the parser gets from git, at every question's parent commit, as well as its ID, order and tokens.
+
+**Why:** Search scores never used them, but the tools show both. Agreed in the stage 2 review. `uv run python -m evals.run flask` passed the check, with recall and MRR unchanged from the stage 3 results. A one-off script, not committed, also cut each stored line range out of git's raw file bytes without our parser, and found no differences.
+
+**Rejected:** Relying on the tiny-repo unit test, the only check of line numbers before.
+
+**Would change our mind:** Nothing; the check is cheap.
