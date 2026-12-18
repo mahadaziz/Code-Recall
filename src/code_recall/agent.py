@@ -205,4 +205,46 @@ async def run_agent(
     Returns an AgentRun with every reply, call and message. Its answer is the
     submitted picks, or None if the run ended any other way.
     """
-    raise NotImplementedError("Mahad writes this loop")
+    run = AgentRun(
+        messages=[{"role": "system", "content": SYSTEM}, {"role": "user", "content": question}]
+    )
+    while True:
+        reply = chat(run.messages, tools)
+        run.replies.append(reply)
+        run.messages.append(
+            {
+                "role": "assistant",
+                "content": reply.text,
+                "tool_calls": [
+                    {"name": call.name, "arguments": call.arguments} for call in reply.tool_calls
+                ],
+            }
+        )
+        if not reply.tool_calls:
+            run.stop = "no tool call"
+            return run
+        for call in reply.tool_calls:
+            if any(
+                call.name == prev_call.name and call.arguments == prev_call.arguments
+                for prev_call, _ in run.calls
+            ):
+                run.stop = "repeated call"
+                return run
+            if call.name == SUBMIT:
+                try:
+                    picks = check_submission(call.arguments)
+                except BadSubmission as e:
+                    result = ToolResult(text=e.args[0], is_error=True)
+                else:
+                    result = ToolResult(text=SUBMITTED, is_error=False)
+                    run.answer = picks
+                    run.stop = "submitted"
+            else:
+                result = await call_tool(call.name, call.arguments)
+            run.calls.append((call, result))
+            run.messages.append({"role": "tool", "name": call.name, "content": result.text})
+            if run.stop == "submitted":
+                return run
+            if len(run.calls) >= MAX_CALLS:
+                run.stop = "call limit"
+                return run

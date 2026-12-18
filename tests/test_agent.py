@@ -228,6 +228,18 @@ def test_the_call_limit_can_stop_a_reply_halfway():
     assert tools.calls[-1] == ("search_code", {"query": "one more"})
 
 
+def test_a_failed_call_counts_toward_the_limit():
+    searches = [says(search(f"query {i}")) for i in range(MAX_CALLS - 1)]
+    error = ToolResult("no function 'run' in 'app.py'", is_error=True)
+    tools = FakeTools({"get_function": error})
+
+    result = run(FakeModel(*searches, says(read("app.py", "run"), search("one more"))), tools)
+
+    assert result.stop == "call limit"
+    assert len(tools.calls) == MAX_CALLS
+    assert tools.calls[-1] == ("get_function", {"path": "app.py", "name": "run"})
+
+
 def test_a_repeated_call_ends_the_run_without_running():
     model = FakeModel(says(search("cookie")), says(search("session")), says(search("cookie")))
     tools = FakeTools()
