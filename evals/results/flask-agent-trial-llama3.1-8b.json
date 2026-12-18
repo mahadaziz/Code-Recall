@@ -1,0 +1,985 @@
+{
+  "command": "uv run python -m evals.agent flask --run trial --model llama3.1:8b",
+  "date": "2026-12-18T18:05:00+00:00",
+  "code_recall_commit": "e2add8d1471110ff59959838870e1f4fdb853ec4",
+  "code_recall_uncommitted_changes": false,
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1",
+  "answer_model": "llama3.1:8b",
+  "answer_model_digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "ollama_version": "0.40.22",
+  "group": "trial",
+  "questions_file": "evals/testsets/flask-agent.json",
+  "setups": {
+    "grep": [
+      "grep",
+      "get_function"
+    ],
+    "search": [
+      "search_code",
+      "get_function"
+    ],
+    "both": [
+      "grep",
+      "search_code",
+      "get_function"
+    ]
+  },
+  "max_calls": 8,
+  "context_tokens": 16384,
+  "max_reply_tokens": 1024,
+  "temperature": 0,
+  "seed": 0,
+  "single_search_file": "evals/results/flask-search.json",
+  "single_search_code_recall_commit": "ee7b8c1cd15bd6d95a4fad0738cd87c4ce83e354",
+  "model_load_seconds": 10.8,
+  "summary": {
+    "all": {
+      "grep": {
+        "runs": 10,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "repeated call": 7,
+          "no tool call": 3
+        },
+        "mean_tool_calls": 3.3,
+        "tool_errors": 3,
+        "mean_prompt_tokens": 3090.2,
+        "mean_output_tokens": 97.4,
+        "mean_seconds": 71.05,
+        "p95_seconds": 155.1
+      },
+      "search": {
+        "runs": 10,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "no tool call": 8,
+          "repeated call": 2
+        },
+        "mean_tool_calls": 1.2,
+        "tool_errors": 2,
+        "mean_prompt_tokens": 2402.5,
+        "mean_output_tokens": 192.7,
+        "mean_seconds": 127.35,
+        "p95_seconds": 194.0
+      },
+      "both": {
+        "runs": 10,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "no tool call": 4,
+          "repeated call": 4,
+          "call limit": 2
+        },
+        "mean_tool_calls": 3.6,
+        "tool_errors": 15,
+        "mean_prompt_tokens": 4516,
+        "mean_output_tokens": 336.8,
+        "mean_seconds": 194.72,
+        "p95_seconds": 564.4
+      }
+    },
+    "names a function": {
+      "grep": {
+        "runs": 3,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "repeated call": 2,
+          "no tool call": 1
+        },
+        "mean_tool_calls": 4.333333333333333,
+        "tool_errors": 1,
+        "mean_prompt_tokens": 3452.3333333333335,
+        "mean_output_tokens": 129.66666666666666,
+        "mean_seconds": 95.89999999999999,
+        "p95_seconds": 113.3
+      },
+      "search": {
+        "runs": 3,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "no tool call": 3
+        },
+        "mean_tool_calls": 1,
+        "tool_errors": 0,
+        "mean_prompt_tokens": 2239.6666666666665,
+        "mean_output_tokens": 147.66666666666666,
+        "mean_seconds": 103.8,
+        "p95_seconds": 117.6
+      },
+      "both": {
+        "runs": 3,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "no tool call": 2,
+          "repeated call": 1
+        },
+        "mean_tool_calls": 4,
+        "tool_errors": 1,
+        "mean_prompt_tokens": 4002,
+        "mean_output_tokens": 148.66666666666666,
+        "mean_seconds": 107.16666666666667,
+        "p95_seconds": 140.8
+      }
+    },
+    "doesn't": {
+      "grep": {
+        "runs": 7,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "repeated call": 5,
+          "no tool call": 2
+        },
+        "mean_tool_calls": 2.857142857142857,
+        "tool_errors": 2,
+        "mean_prompt_tokens": 2935,
+        "mean_output_tokens": 83.57142857142857,
+        "mean_seconds": 60.4,
+        "p95_seconds": 155.1
+      },
+      "search": {
+        "runs": 7,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "no tool call": 5,
+          "repeated call": 2
+        },
+        "mean_tool_calls": 1.2857142857142858,
+        "tool_errors": 2,
+        "mean_prompt_tokens": 2472.285714285714,
+        "mean_output_tokens": 212,
+        "mean_seconds": 137.44285714285715,
+        "p95_seconds": 194.0
+      },
+      "both": {
+        "runs": 7,
+        "recall@5": 0.0,
+        "mrr": 0.0,
+        "stops": {
+          "repeated call": 3,
+          "no tool call": 2,
+          "call limit": 2
+        },
+        "mean_tool_calls": 3.4285714285714284,
+        "tool_errors": 14,
+        "mean_prompt_tokens": 4736.285714285715,
+        "mean_output_tokens": 417.42857142857144,
+        "mean_seconds": 232.24285714285713,
+        "p95_seconds": 564.4
+      }
+    }
+  },
+  "single_search": {
+    "all": {
+      "combined": {
+        "questions": 10,
+        "recall@5": 0.7333333333333333,
+        "mrr": 0.4842156862745098
+      },
+      "bm25": {
+        "questions": 10,
+        "recall@5": 0.7,
+        "mrr": 0.5354741019214704
+      }
+    },
+    "names a function": {
+      "combined": {
+        "questions": 3,
+        "recall@5": 1.0,
+        "mrr": 0.5833333333333334
+      },
+      "bm25": {
+        "questions": 3,
+        "recall@5": 1.0,
+        "mrr": 0.7777777777777778
+      }
+    },
+    "doesn't": {
+      "combined": {
+        "questions": 7,
+        "recall@5": 0.6190476190476191,
+        "mrr": 0.44173669467787113
+      },
+      "bm25": {
+        "questions": 7,
+        "recall@5": 0.5714285714285714,
+        "mrr": 0.4316296694116243
+      }
+    }
+  },
+  "comparisons": {
+    "all": {
+      "grep - combined": {
+        "recall@5_difference": -0.7333333333333333,
+        "interval_low": -0.9666666666666666,
+        "interval_high": -0.4666666666666667
+      },
+      "grep - bm25": {
+        "recall@5_difference": -0.7,
+        "interval_low": -1.0,
+        "interval_high": -0.4
+      },
+      "search - combined": {
+        "recall@5_difference": -0.7333333333333333,
+        "interval_low": -0.9666666666666666,
+        "interval_high": -0.4666666666666667
+      },
+      "search - bm25": {
+        "recall@5_difference": -0.7,
+        "interval_low": -1.0,
+        "interval_high": -0.4
+      },
+      "both - combined": {
+        "recall@5_difference": -0.7333333333333333,
+        "interval_low": -0.9666666666666666,
+        "interval_high": -0.4666666666666667
+      },
+      "both - bm25": {
+        "recall@5_difference": -0.7,
+        "interval_low": -1.0,
+        "interval_high": -0.4
+      },
+      "search - grep": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      },
+      "both - grep": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      },
+      "both - search": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      }
+    },
+    "names a function": {
+      "grep - combined": {
+        "recall@5_difference": -1.0,
+        "interval_low": -1.0,
+        "interval_high": -1.0
+      },
+      "grep - bm25": {
+        "recall@5_difference": -1.0,
+        "interval_low": -1.0,
+        "interval_high": -1.0
+      },
+      "search - combined": {
+        "recall@5_difference": -1.0,
+        "interval_low": -1.0,
+        "interval_high": -1.0
+      },
+      "search - bm25": {
+        "recall@5_difference": -1.0,
+        "interval_low": -1.0,
+        "interval_high": -1.0
+      },
+      "both - combined": {
+        "recall@5_difference": -1.0,
+        "interval_low": -1.0,
+        "interval_high": -1.0
+      },
+      "both - bm25": {
+        "recall@5_difference": -1.0,
+        "interval_low": -1.0,
+        "interval_high": -1.0
+      },
+      "search - grep": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      },
+      "both - grep": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      },
+      "both - search": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      }
+    },
+    "doesn't": {
+      "grep - combined": {
+        "recall@5_difference": -0.619047619047619,
+        "interval_low": -0.9047619047619048,
+        "interval_high": -0.3333333333333333
+      },
+      "grep - bm25": {
+        "recall@5_difference": -0.5714285714285714,
+        "interval_low": -0.8571428571428571,
+        "interval_high": -0.14285714285714285
+      },
+      "search - combined": {
+        "recall@5_difference": -0.619047619047619,
+        "interval_low": -0.9047619047619048,
+        "interval_high": -0.3333333333333333
+      },
+      "search - bm25": {
+        "recall@5_difference": -0.5714285714285714,
+        "interval_low": -0.8571428571428571,
+        "interval_high": -0.14285714285714285
+      },
+      "both - combined": {
+        "recall@5_difference": -0.619047619047619,
+        "interval_low": -0.9047619047619048,
+        "interval_high": -0.3333333333333333
+      },
+      "both - bm25": {
+        "recall@5_difference": -0.5714285714285714,
+        "interval_low": -0.8571428571428571,
+        "interval_high": -0.14285714285714285
+      },
+      "search - grep": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      },
+      "both - grep": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      },
+      "both - search": {
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
+      }
+    }
+  },
+  "per_run": [
+    {
+      "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "submit_answer",
+        "grep"
+      ],
+      "tool_errors": 1,
+      "replies": 4,
+      "prompt_tokens": 2911,
+      "output_tokens": 159,
+      "conversation_chars": 2188,
+      "seconds": 113.3,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2224,
+      "output_tokens": 72,
+      "conversation_chars": 4360,
+      "seconds": 78.5,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
+      "setup": "both",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2398,
+      "output_tokens": 75,
+      "conversation_chars": 4409,
+      "seconds": 61.3,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 2007,
+      "output_tokens": 48,
+      "conversation_chars": 3178,
+      "seconds": 49.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2146,
+      "output_tokens": 274,
+      "conversation_chars": 4837,
+      "seconds": 172.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 2317,
+      "output_tokens": 48,
+      "conversation_chars": 3178,
+      "seconds": 58.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 2921,
+      "output_tokens": 67,
+      "conversation_chars": 2648,
+      "seconds": 54.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2242,
+      "output_tokens": 279,
+      "conversation_chars": 5481,
+      "seconds": 194.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361",
+      "setup": "both",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2417,
+      "output_tokens": 303,
+      "conversation_chars": 5681,
+      "seconds": 179.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4a53840df00c3338e42afbf78811382a0d232484",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 2045,
+      "output_tokens": 69,
+      "conversation_chars": 1466,
+      "seconds": 45.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4a53840df00c3338e42afbf78811382a0d232484",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2297,
+      "output_tokens": 61,
+      "conversation_chars": 4826,
+      "seconds": 62.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4a53840df00c3338e42afbf78811382a0d232484",
+      "setup": "both",
+      "stop": "call limit",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 7,
+      "replies": 8,
+      "prompt_tokens": 13010,
+      "output_tokens": 786,
+      "conversation_chars": 5187,
+      "seconds": 492.3,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
+      "setup": "grep",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 2,
+      "replies": 7,
+      "prompt_tokens": 7347,
+      "output_tokens": 255,
+      "conversation_chars": 4507,
+      "seconds": 155.1,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2296,
+      "output_tokens": 289,
+      "conversation_chars": 5890,
+      "seconds": 179.1,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
+      "setup": "both",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1936,
+      "output_tokens": 252,
+      "conversation_chars": 3842,
+      "seconds": 149.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3214,
+      "output_tokens": 68,
+      "conversation_chars": 5135,
+      "seconds": 61.8,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2271,
+      "output_tokens": 175,
+      "conversation_chars": 5080,
+      "seconds": 117.6,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 5,
+      "prompt_tokens": 5066,
+      "output_tokens": 209,
+      "conversation_chars": 5239,
+      "seconds": 140.8,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 1421,
+      "output_tokens": 48,
+      "conversation_chars": 1133,
+      "seconds": 27.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
+      "setup": "search",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 3,
+      "prompt_tokens": 3602,
+      "output_tokens": 100,
+      "conversation_chars": 4430,
+      "seconds": 66.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 3,
+      "prompt_tokens": 3777,
+      "output_tokens": 99,
+      "conversation_chars": 4430,
+      "seconds": 58.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 3109,
+      "output_tokens": 46,
+      "conversation_chars": 5062,
+      "seconds": 50.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
+      "setup": "search",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 3,
+      "prompt_tokens": 2509,
+      "output_tokens": 196,
+      "conversation_chars": 2398,
+      "seconds": 110.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 3,
+      "prompt_tokens": 2684,
+      "output_tokens": 196,
+      "conversation_chars": 2398,
+      "seconds": 122.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
+      "setup": "grep",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 1695,
+      "output_tokens": 52,
+      "conversation_chars": 1989,
+      "seconds": 40.1,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2214,
+      "output_tokens": 285,
+      "conversation_chars": 5153,
+      "seconds": 176.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
+      "setup": "both",
+      "stop": "call limit",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 5,
+      "replies": 8,
+      "prompt_tokens": 7013,
+      "output_tokens": 1238,
+      "conversation_chars": 2397,
+      "seconds": 564.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
+      "setup": "grep",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 8,
+      "prompt_tokens": 4232,
+      "output_tokens": 162,
+      "conversation_chars": 3648,
+      "seconds": 112.6,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
+      "setup": "search",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2224,
+      "output_tokens": 196,
+      "conversation_chars": 5086,
+      "seconds": 115.3,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
+      "setup": "both",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 8,
+      "prompt_tokens": 4542,
+      "output_tokens": 162,
+      "conversation_chars": 3648,
+      "seconds": 119.4,
+      "error": null,
+      "names_a_function": true
+    }
+  ]
+}
