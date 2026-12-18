@@ -149,9 +149,9 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - Register it with `claude mcp add --scope project code-recall -- uv run code-recall serve`.
 
 **Embeddings:** `nomic-ai/CodeRankEmbed`, pinned to a revision.
-- Prefix queries with exactly `Represent this query for searching relevant code: `. Don't prefix code.
+- Prefix queries with exactly `Represent this query for searching relevant code: `. Code never gets that prefix; it is embedded as a `# path qualname` line followed by the source (`embed.TEXT_FORMAT`).
 - Its model card sets `trust_remote_code=True`, which runs downloaded code. Recent `transformers` includes `nomic_bert`, so try without it first, and confirm the model ranks a matching function above an unrelated one.
-- Cache vectors by content hash plus model revision. The Flask test covers 120,313 functions across all commits but only about 2,740 distinct bodies.
+- Cache vectors by content hash, path, qualified name and model revision, because the embedded text includes the path and name. The Flask test covers 120,313 functions across all commits but only 2,751 distinct bodies and 3,183 distinct embedded texts.
 
 **Postgres:** use `pgvector/pgvector:pg19-trixie`, bound to `127.0.0.1`. From version 18 the data volume mounts at `/var/lib/postgresql`, not `/var/lib/postgresql/data`. Built-in `ts_rank` ignores how rare a word is, so it isn't BM25.
 
@@ -169,4 +169,4 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [ ] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 3, in progress. Model pinned, all 2,751 Flask bodies being embedded on the CPU (projected about an hour). **Next action:** Mahad writes `rrf`; then commit and run `uv run python -m evals.run flask` to score vector and combined search.
+**Current stage:** 3, both rounds of changes done (path and name embedded with the code; k sweep, results in `c756056`). **Next action:** stage review. Mahad picks the method to carry forward (combined with k=1 or BM25 alone) and answers the three reviewer questions; then write `docs/decisions.md` and tick Progress.
