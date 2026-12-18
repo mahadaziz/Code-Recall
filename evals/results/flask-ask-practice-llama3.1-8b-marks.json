@@ -1,0 +1,50 @@
+{
+  "results_file": "evals/results/flask-ask-practice-llama3.1-8b.json",
+  "marked_by": "",
+  "how_to_mark": "verdict: \"correct\", \"partial\" or \"wrong\". For a question the repo can't answer, \"correct\" means the model said so without making up an answer. citations: \"yes\" if the cited line supports the claim it is cited for, \"no\" if not. Citations the code check dropped already count as unsupported. note is optional.",
+  "marks": [
+    {
+      "id": 1,
+      "verdict": "",
+      "citations": {
+        "src/flask/sessions.py:245": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 2,
+      "verdict": "",
+      "citations": {
+        "src/flask/config.py:129": "",
+        "src/flask/config.py:172": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 3,
+      "verdict": "",
+      "citations": {
+        "src/flask/json/provider.py:109": "",
+        "src/flask/json/provider.py:112": "",
+        "src/flask/json/provider.py:115": "",
+        "src/flask/json/provider.py:118": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 4,
+      "verdict": "",
+      "citations": {
+        "src/flask/app.py:1336": "",
+        "src/flask/app.py:1339": ""
+      },
+      "note": ""
+    },
+    {
+      "id": 5,
+      "verdict": "",
+      "citations": {},
+      "note": ""
+    }
+  ]
+}
