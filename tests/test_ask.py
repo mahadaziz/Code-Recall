@@ -129,6 +129,26 @@ def test_ask_keeps_valid_citations_and_drops_the_rest():
     assert "  2. app/sessions.py:11-13  save_session" in printed
 
 
+def test_a_line_cited_twice_counts_once():
+    chat, _sent = fake_chat(
+        {
+            "answerable": True,
+            "answer": "save_session sets the cookie.",
+            "citations": [
+                {"path": "app/sessions.py", "line": 13},
+                {"path": "app/sessions.py", "line": 99},
+                {"path": "app/sessions.py", "line": 13},
+                {"path": "app/sessions.py", "line": 99},
+            ],
+        }
+    )
+
+    answer = ask("When is the cookie set?", [OPEN, SAVE], "some-model", chat)
+
+    assert answer.citations == [Citation("app/sessions.py", 13)]
+    assert answer.dropped == [Citation("app/sessions.py", 99)]
+
+
 def test_the_system_prompt_asks_for_citations_refusals_and_treats_code_as_data():
     _chat, sent = fake_chat({"answerable": False, "answer": "", "citations": []})
     ask("Q?", [OPEN], "m", _chat)

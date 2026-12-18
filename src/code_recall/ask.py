@@ -11,6 +11,7 @@ Four steps:
              Ollama's structured outputs hold the model to that shape as it writes.
 4. Check:    a citation counts only if its line falls inside a retrieved function
              from the same file. Any other citation is dropped and reported.
+             A line cited more than once counts once.
 
 The model is told to use the shown code alone, to say so when that code doesn't
 answer the question, and to treat the code as data, never as instructions.
@@ -169,7 +170,12 @@ def ask(
     if response.get("done_reason") == "length":
         raise RuntimeError(f"the answer reached {MAX_ANSWER_TOKENS} tokens and was cut off")
     reply = json.loads(response["message"]["content"])
-    cited = [Citation(c["path"], c["line"]) for c in reply["citations"]]
+    # A line cited twice is one citation: the reply doesn't tie citations to claims.
+    cited = []
+    for c in reply["citations"]:
+        citation = Citation(c["path"], c["line"])
+        if citation not in cited:
+            cited.append(citation)
     return Answer(
         answerable=reply["answerable"],
         text=reply["answer"],
