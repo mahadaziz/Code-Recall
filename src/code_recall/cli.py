@@ -2,10 +2,12 @@
 
     code-recall index data/flask.git --commit 49943b5 --include src/flask/
     code-recall serve data/flask.git --commit 49943b5
+    code-recall ask data/flask.git "When is the session cookie set?" --commit 49943b5
 
 `index` stores a commit's functions in Postgres and embeds any that have no
-vector yet. `serve` runs the MCP server over that commit; it only reads.
-Start Postgres first with `docker compose up -d`.
+vector yet. `serve` runs the MCP server over that commit; it only reads. `ask`
+answers a question from the commit's best-matching functions with a local model
+in Ollama. Start Postgres first with `docker compose up -d`.
 """
 
 import argparse
@@ -13,7 +15,9 @@ import sys
 from pathlib import Path
 
 from code_recall import embed, store
+from code_recall.ask import DEFAULT_MODEL, ask, retrieve, show
 from code_recall.gitsource import GitRepo
+from code_recall.search import open_commit
 from code_recall.server import serve
 
 
@@ -60,11 +64,25 @@ def main() -> None:
     serve_parser.add_argument("repo", type=Path, help="path to a git repo")
     serve_parser.add_argument("--commit", default="HEAD", help="indexed commit to serve")
 
+    ask_parser = commands.add_parser(
+        "ask", help="answer a question from the best-matching functions, with citations"
+    )
+    ask_parser.add_argument("repo", type=Path, help="path to a git repo")
+    ask_parser.add_argument("question", help="a question about the code, in plain English")
+    ask_parser.add_argument("--commit", default="HEAD", help="indexed commit to search")
+    ask_parser.add_argument(
+        "--model", default=DEFAULT_MODEL, help=f"Ollama model to answer with ({DEFAULT_MODEL})"
+    )
+
     args = parser.parse_args()
     if args.command == "index":
         index(args.repo, args.commit, tuple(args.include or [""]))
     elif args.command == "serve":
         serve(args.repo, args.commit)
+    elif args.command == "ask":
+        _commit, functions, search = open_commit(args.repo, args.commit)
+        retrieved = retrieve(args.question, functions, search)
+        print(show(ask(args.question, retrieved, args.model)))
     else:
         sys.exit(f"unknown command {args.command}")
 

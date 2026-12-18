@@ -8,26 +8,22 @@ search chosen in stage 3. get_function returns a function's full source.
 The repo and commit are fixed when the server starts; the caller can't change
 them. The commit must be indexed first with `code-recall index`. At startup the
 server loads the commit's functions into memory, builds BM25 over them and loads
-the embedding model, so each search only embeds the question and asks Postgres
-for the vector ranking.
+the embedding model (search.open_commit), so each search only embeds the
+question and asks Postgres for the vector ranking.
 
 The server speaks MCP over stdin and stdout, so nothing else may print to
 stdout. Messages go to stderr.
 """
 
-import contextlib
 import sys
 from collections.abc import Callable
 from pathlib import Path
 
-import psycopg
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
 
-from code_recall import embed, store
-from code_recall.gitsource import GitRepo
-from code_recall.search import Bm25, Hit, combined_search, vector_search
+from code_recall.search import Hit, open_commit
 from code_recall.store import StoredFunction
 
 MAX_LIMIT = 20
@@ -149,22 +145,6 @@ def create_server(
 
 def serve(repo_path: Path, rev: str) -> None:
     """Serve one indexed commit over stdin and stdout until the client disconnects."""
-    commit = GitRepo(repo_path).resolve(rev)
-    conn = psycopg.connect(store.DATABASE_URL, autocommit=True)
-    # Postgres itself refuses any write on this connection.
-    conn.execute("SET default_transaction_read_only = on")
-    if not store.is_indexed(conn, commit):
-        sys.exit(f"{commit} isn't indexed. Run: code-recall index {repo_path} --commit {commit}")
-    functions = store.load_functions(conn, commit)
-    bm25 = Bm25(functions)
-    # Model loading prints nothing to stdout today; this keeps it that way.
-    with contextlib.redirect_stdout(sys.stderr):
-        model = embed.load_model()
-
-    def search(query: str) -> list[Hit]:
-        query_vector = embed.embed_query(model, query)
-        vector_hits = vector_search(conn, commit, query_vector, embed.REVISION)
-        return combined_search(bm25.search(query), vector_hits)
-
+    commit, functions, search = open_commit(repo_path, rev)
     print(f"serving {len(functions)} functions at {commit}", file=sys.stderr)
     create_server(repo_path.name, commit, functions, search).run()

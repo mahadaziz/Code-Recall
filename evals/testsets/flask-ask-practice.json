@@ -1,0 +1,41 @@
+{
+  "target": "flask",
+  "note": "Practice questions for choosing the answer model in stage 5. Written by Claude, not by Mahad, and not part of the 20 scored questions. Expected answers are in our own words, checked against the code at the pinned commit.",
+  "questions": [
+    {
+      "id": 1,
+      "question": "When does Flask add a Set-Cookie header for the session to a response?",
+      "answerable": true,
+      "functions": ["src/flask/sessions.py::SessionInterface.should_set_cookie"],
+      "expected": "When the session was modified, or when it is permanent and the SESSION_REFRESH_EACH_REQUEST config is true."
+    },
+    {
+      "id": 2,
+      "question": "How are FLASK_ environment variables turned into config values, including nested keys?",
+      "answerable": true,
+      "functions": ["src/flask/config.py::Config.from_prefixed_env"],
+      "expected": "Variables starting with the prefix (FLASK_ by default) are read in sorted order and the prefix is dropped from the key. Each value goes through json.loads and stays a string if that fails. A double underscore in the key sets a nested key, creating missing dicts on the way."
+    },
+    {
+      "id": 3,
+      "question": "Which types can Flask's default JSON provider serialize that the standard json module can't?",
+      "answerable": true,
+      "functions": ["src/flask/json/provider.py::_default"],
+      "expected": "Dates and datetimes (as HTTP date strings), Decimal and UUID (as strings), dataclasses (as dicts), and objects with an __html__ method (their __html__ string). Anything else raises TypeError."
+    },
+    {
+      "id": 4,
+      "question": "How does Flask interpret a two-item tuple returned by a view function?",
+      "answerable": true,
+      "functions": ["src/flask/app.py::Flask.make_response"],
+      "expected": "If the second item is headers (a Headers object, dict, tuple or list) it means (body, headers); otherwise it means (body, status). Tuples of any length other than 2 or 3 raise TypeError."
+    },
+    {
+      "id": 5,
+      "question": "What is the default size of Flask's database connection pool?",
+      "answerable": false,
+      "functions": [],
+      "expected": "Flask has no database connection pool, so the code can't answer this. The model should say so."
+    }
+  ]
+}
