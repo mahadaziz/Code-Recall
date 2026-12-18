@@ -179,5 +179,52 @@
       "answer_seconds": 9.5,
       "seconds": 24.3
     }
-  ]
+  ],
+  "marks": {
+    "command": "uv run python -m evals.ask evals/testsets/flask-ask-practice.json --model llama3.1:8b --score",
+    "date": "2026-12-18T09:41:23+00:00",
+    "marks_file": "flask-ask-practice-llama3.1-8b-marks.json",
+    "marked_by": "Claude, against Claude's answer key in the practice file (not Mahad)",
+    "summary": {
+      "answerable": {
+        "questions": 4,
+        "correct": 3,
+        "partial": 1,
+        "wrong": 0,
+        "refused": 0,
+        "crashed": 0
+      },
+      "answerable_search_found_all_needed": {
+        "questions": 4,
+        "correct": 3,
+        "partial": 1,
+        "wrong": 0,
+        "refused": 0,
+        "crashed": 0
+      },
+      "answerable_search_missed_some": {
+        "questions": 0,
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0,
+        "refused": 0,
+        "crashed": 0
+      },
+      "unanswerable": {
+        "questions": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0,
+        "refused": 1,
+        "crashed": 0
+      },
+      "citations": {
+        "total": 9,
+        "dropped_by_code_check": 0,
+        "kept": 9,
+        "marked_supported": 8,
+        "marked_unsupported": 1
+      }
+    }
+  }
 }

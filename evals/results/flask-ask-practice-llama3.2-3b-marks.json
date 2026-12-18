@@ -1,46 +1,46 @@
 {
   "results_file": "evals/results/flask-ask-practice-llama3.2-3b.json",
-  "marked_by": "",
+  "marked_by": "Claude, against Claude's answer key in the practice file (not Mahad)",
   "how_to_mark": "verdict: \"correct\", \"partial\" or \"wrong\". For a question the repo can't answer, \"correct\" means the model said so without making up an answer. citations: \"yes\" if the cited line supports the claim it is cited for, \"no\" if not. Citations the code check dropped already count as unsupported. note is optional.",
   "marks": [
     {
       "id": 1,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/sessions.py:240": ""
+        "src/flask/sessions.py:240": "no"
       },
-      "note": ""
+      "note": "Line 240 is a docstring note about deleted sessions, not the rule."
     },
     {
       "id": 2,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/config.py:128": ""
+        "src/flask/config.py:128": "no"
       },
-      "note": ""
+      "note": "Describes the loading function but not nested keys, which the question asks about. Line 128 is the signature's closing line."
     },
     {
       "id": 3,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/json/provider.py:121": "",
-        "src/flask/json/__init__.py:32": "",
-        "src/flask/json/__init__.py:30": "",
-        "src/flask/json/__init__.py:33": ""
+        "src/flask/json/provider.py:121": "no",
+        "src/flask/json/__init__.py:32": "no",
+        "src/flask/json/__init__.py:30": "no",
+        "src/flask/json/__init__.py:33": "no"
       },
-      "note": ""
+      "note": "Leaves out dataclasses. Citations are the TypeError fallback, a blank line and two versionchanged headings."
     },
     {
       "id": 4,
-      "verdict": "",
+      "verdict": "wrong",
       "citations": {
-        "src/flask/app.py:1333": ""
+        "src/flask/app.py:1333": "no"
       },
-      "note": ""
+      "note": "Says a two-item tuple always means (body, status); the second item can be headers. Line 1333 is the three-item branch."
     },
     {
       "id": 5,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {},
       "note": ""
     }

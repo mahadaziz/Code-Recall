@@ -1,48 +1,48 @@
 {
   "results_file": "evals/results/flask-ask-practice-llama3.1-8b.json",
-  "marked_by": "",
+  "marked_by": "Claude, against Claude's answer key in the practice file (not Mahad)",
   "how_to_mark": "verdict: \"correct\", \"partial\" or \"wrong\". For a question the repo can't answer, \"correct\" means the model said so without making up an answer. citations: \"yes\" if the cited line supports the claim it is cited for, \"no\" if not. Citations the code check dropped already count as unsupported. note is optional.",
   "marks": [
     {
       "id": 1,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/sessions.py:245": ""
+        "src/flask/sessions.py:245": "yes"
       },
       "note": ""
     },
     {
       "id": 2,
-      "verdict": "",
+      "verdict": "partial",
       "citations": {
-        "src/flask/config.py:129": "",
-        "src/flask/config.py:172": ""
+        "src/flask/config.py:129": "no",
+        "src/flask/config.py:172": "yes"
       },
-      "note": ""
+      "note": "Covers parsing and __ nesting; leaves out that the prefix is dropped and that a value that fails to parse stays a string. Line 129 is the docstring's first line, not the loading-function claim."
     },
     {
       "id": 3,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/json/provider.py:109": "",
-        "src/flask/json/provider.py:112": "",
-        "src/flask/json/provider.py:115": "",
-        "src/flask/json/provider.py:118": ""
+        "src/flask/json/provider.py:109": "yes",
+        "src/flask/json/provider.py:112": "yes",
+        "src/flask/json/provider.py:115": "yes",
+        "src/flask/json/provider.py:118": "yes"
       },
       "note": ""
     },
     {
       "id": 4,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {
-        "src/flask/app.py:1336": "",
-        "src/flask/app.py:1339": ""
+        "src/flask/app.py:1336": "yes",
+        "src/flask/app.py:1339": "yes"
       },
       "note": ""
     },
     {
       "id": 5,
-      "verdict": "",
+      "verdict": "correct",
       "citations": {},
       "note": ""
     }
