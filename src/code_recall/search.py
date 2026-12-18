@@ -38,6 +38,10 @@ COMMON_WORDS = {
 K1 = 1.2
 B = 0.75
 
+# Reciprocal rank fusion's setting. A smaller RRF_K makes a top place in either
+# ranking count for more next to a low place in the other.
+RRF_K = 60
+
 
 def query_words(query: str) -> list[str]:
     """Words to search for: runs of [a-z0-9_] in the lowercased query, at least
@@ -143,7 +147,7 @@ def vector_search(conn: psycopg.Connection, commit: str, query_vector, revision:
     return [Hit(*row) for row in rows]
 
 
-def combined_search(keyword_hits: list[Hit], vector_hits: list[Hit], k: int = 60) -> list[Hit]:
+def combined_search(keyword_hits: list[Hit], vector_hits: list[Hit], k: int = RRF_K) -> list[Hit]:
     """Merge a keyword ranking and a vector ranking with reciprocal rank fusion.
 
     A definition is identified by its path and first line, which no two definitions
