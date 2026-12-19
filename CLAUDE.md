@@ -170,4 +170,4 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 7, not started. Stage 6 built the agent (`run_agent`, `evals/agent.py`) and scored it with `llama3.1-agent:8b` on 100 Flask questions. It doesn't beat a single search (decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 7 by freezing the settings in a commit, before anything touches Scrapy.
+**Current stage:** 7, in progress. Settings are frozen in the commit tagged `frozen-v1` (listed in `docs/decisions.md`, stage 7). Nothing under `src/`, `evals/*.py`, the Modelfile, `pyproject.toml` or `uv.lock` changes until the Scrapy results are recorded. **Next action:** follow the order in that decision: rerun Flask search, build the Scrapy test set, project embedding time, score search, then the agent sample.

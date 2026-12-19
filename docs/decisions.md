@@ -326,3 +326,37 @@ The three fixes below came from reading trial runs, on 10 questions kept out of 
 **Rejected:** Fixing the causes found in the ten failures, for example by answering a repeated call with a warning instead of ending the run, and then running the sample again.
 
 **Would change our mind:** A fresh sample of Flask questions the agent hasn't run on, picked by seed before the change and big enough to show the difference.
+
+## Stage 7: Final score and release (2026-12-19)
+
+### Settings frozen before Scrapy
+
+**Choice:** The settings below were frozen in the commit tagged `frozen-v1`, before anything read Scrapy's history. Until the Scrapy results are recorded, nothing changes under `src/`, in `evals/*.py`, `evals/llama3.1-agent.Modelfile`, `pyproject.toml`, `uv.lock`, or in CLAUDE.md's test rules. Every Scrapy results file comes from the tagged commit, or from a later one that differs from it only in `evals/results/`, `evals/testsets/` and `docs/`. Check with `git diff --stat frozen-v1 -- src evals/*.py evals/*.Modelfile pyproject.toml uv.lock`.
+
+| Part | Frozen setting |
+|---|---|
+| Test rules | CLAUDE.md's "Test rules", unchanged |
+| Keyword search | BM25 with K1 1.2 and B 0.75, query split like code (`search.py`) |
+| Vector search | `nomic-ai/CodeRankEmbed` at `3c4b60807d71f79b43f3c4363786d9493691f8b1`, `# path qualname` then the source, cut at 2,048 tokens, exact search |
+| Combined search | reciprocal rank fusion with `RRF_K` = 1 |
+| Server | `search_code` returns 5 by default (at most 20), with 5-line previews |
+| Agent | `llama3.1-agent:8b`, digest `a68dad204117b2a8dd472458fff4ae3157eee96acc679c34f7833d4c3077c601`, built from `evals/llama3.1-agent.Modelfile`, Ollama 0.40.22, temperature 0, seed 0, at most 8 tool calls and 5 picks, 16,384-token context, 1,024 tokens per reply, grep shows 25 lines. Setups grep, search and both, with the prompt used on Flask |
+| Scoring | recall@5, MRR and 95th percentile time; paired bootstrap with 10,000 resamples and seed 0; random baseline seed 0; agent sample of 100 picked with seed 0 |
+| Software | Python 3.12.6, packages pinned by `uv.lock` |
+
+**Why:** Once Scrapy's score is seen, nothing gets tuned. Writing the values down in a commit made before Scrapy was touched lets anyone check that the final run used them.
+
+**Rejected:** Adding to the skip-word list first, as `docs/later.md` suggested deciding before any final run. Mahad chose to keep the test rules as written. Changing them would rebuild the Flask test set and the agent's sample, so every Flask number, the 8-hour agent run included, would have to be redone. Docs-only questions are listed as a limit instead.
+
+**Kept as is:** The agent's `submit_answer` description and the server's tool descriptions give `Flask.run` as an example of a qualified name. On Scrapy the example comes from another repo. Changing it would make the Flask and Scrapy agents differ, so it stays; `docs/later.md` has the fix.
+
+**The one change before the freeze:** `evals/run.py` now also times vector search's database part without embedding the question, which the stage 3 entry on exact search asked to check on Scrapy. No ranking changes.
+
+**Order after the freeze:**
+1. Rerun Flask search with the frozen code. Recall and MRR should equal `flask-search.json`'s from ee7b8c1.
+2. Build the Scrapy test set. Before scoring, check how many commits are dropped because a touched file doesn't parse (stage 1's entry).
+3. Time 100 Scrapy functions and project the embedding time.
+4. Score every search method on every Scrapy question.
+5. Pick the agent's questions with seed 0 and run the 100-question sample once. No trial and no second run on Scrapy.
+
+**Would change our mind:** Nothing, for version 1. A bug that makes a Scrapy score wrong, rather than low, gets fixed and rerun once, and both results are reported.

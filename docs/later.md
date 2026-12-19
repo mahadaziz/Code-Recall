@@ -23,3 +23,4 @@ Ideas noticed along the way. Not for version 1.
 - **Keep a cut-off reply in the trace.** The repeat run's one crash was a reply that passed 1,024 tokens, and the trace doesn't keep what the model wrote.
 - **Find out why temperature 0 varies.** The same input sometimes gave a different first reply in the repeat run. Ollama's prompt cache or CPU threads are guesses. If it can't be fixed, report each agent score as the average of several runs.
 - **Keep search words out of the agent's instructions.** In some runs the model searched for phrases from its own system prompt, like "code base". Reword the prompt, then measure on a fresh sample.
+- **Repo-neutral examples in tool descriptions.** `submit_answer`, `search_code` and `get_function` give `Flask.run` as an example of a qualified name, which reads oddly on any other repo. Something like `ClassName.method` would do. Left as it was for the Scrapy run so both repos used the same agent.

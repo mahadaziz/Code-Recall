@@ -18,7 +18,8 @@ rankings with each k in FUSION_KS, to record every setting tried.
 Search time covers one query on a commit that is already indexed. For BM25, the
 word counts are built once per commit before the clock starts, as a server
 would at startup. Vector search time includes embedding the question on the CPU,
-and combined search time includes both searches.
+and combined search time includes both searches. Vector search's database part,
+without embedding the question, is also timed on its own.
 """
 
 import argparse
@@ -116,9 +117,16 @@ def score_question(
 ) -> dict:
     """Rank the parent commit's functions with every method and score each ranking."""
     bm25 = Bm25(stored)
+    database_seconds = []
 
     def vector():
-        return vector_search(conn, parent, embed.embed_query(model, subject), embed.REVISION)
+        query_vector = embed.embed_query(model, subject)
+        # The database part alone, without embedding the question. Stage 3 kept exact
+        # search, with no approximate index, unless this part turns out to be slow.
+        start = time.perf_counter()
+        hits = vector_search(conn, parent, query_vector, embed.REVISION)
+        database_seconds.append(time.perf_counter() - start)
+        return hits
 
     # Each method ranks every function at the parent commit, best first.
     methods = {
@@ -137,6 +145,8 @@ def score_question(
         seconds = time.perf_counter() - start
         ranked_by[name] = ranked
         scores[name] = score(ranked, relevant, seconds)
+    # The vector method's own call came first; combined search calls vector() again.
+    scores["vector"]["database_seconds"] = database_seconds[0]
 
     # The k sweep reuses this question's BM25 and vector rankings, so its time is
     # theirs plus the merge.
@@ -205,6 +215,7 @@ def main() -> None:
         "doesn't": [r for r in rows if not r["names_a_function"]],
     }
     summary = {m: {g: summarize(group, m) for g, group in groups.items()} for m in METHODS + SWEEP}
+    vector_database_p95_ms = p95([row["vector"]["database_seconds"] for row in rows]) * 1000
     comparisons = {
         f"{a} - {b}": {g: compare(group, a, b) for g, group in groups.items()}
         for a, b in COMPARISONS
@@ -221,6 +232,7 @@ def main() -> None:
                 f"{method:14} {group:18} {s['questions']:5} {s['recall@5']:9.1%}"
                 f" {s['mrr']:6.3f} {s['p95_ms']:7.2f}"
             )
+    print(f"vector search, database part alone: p95 {vector_database_p95_ms:.2f} ms")
     print(f"\nrecall@5 difference, 95% interval ({BOOTSTRAP_RESAMPLES:,} paired resamples)")
     for pair, by_group in comparisons.items():
         for group, c in by_group.items():
@@ -254,6 +266,7 @@ def main() -> None:
             "embedded_text_format": embed.TEXT_FORMAT,
             "max_tokens_embedded": embed.MAX_TOKENS,
             "files_skipped_unparseable": len(repo.unparseable()),
+            "vector_database_p95_ms": vector_database_p95_ms,
             "summary": summary,
             "comparisons": comparisons,
             "per_question": rows,
