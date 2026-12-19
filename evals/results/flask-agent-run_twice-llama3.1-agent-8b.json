@@ -1,0 +1,2605 @@
+{
+  "command": "uv run python -m evals.agent flask --run run_twice --model llama3.1-agent:8b",
+  "date": "2026-12-19T11:24:06+00:00",
+  "code_recall_commit": "8a57d89455e9c461ef4a45092b3c391b883cfbdd",
+  "code_recall_uncommitted_changes": false,
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1",
+  "answer_model": "llama3.1-agent:8b",
+  "answer_model_digest": "a68dad204117b2a8dd472458fff4ae3157eee96acc679c34f7833d4c3077c601",
+  "ollama_version": "0.40.22",
+  "group": "run_twice",
+  "questions_file": "evals/testsets/flask-agent.json",
+  "setups": {
+    "grep": [
+      "grep",
+      "get_function"
+    ],
+    "search": [
+      "search_code",
+      "get_function"
+    ],
+    "both": [
+      "grep",
+      "search_code",
+      "get_function"
+    ]
+  },
+  "max_calls": 8,
+  "context_tokens": 16384,
+  "max_reply_tokens": 1024,
+  "temperature": 0,
+  "seed": 0,
+  "single_search_file": "evals/results/flask-search.json",
+  "single_search_code_recall_commit": "ee7b8c1cd15bd6d95a4fad0738cd87c4ce83e354",
+  "first_run_file": "evals/results/flask-agent-sample-llama3.1-agent-8b.json",
+  "first_run_code_recall_commit": "ca7e8b544972b76c0d9c9961f64a4652fdf7f7c9",
+  "model_load_seconds": 31.9,
+  "summary": {
+    "all": {
+      "grep": {
+        "runs": 30,
+        "recall@5": 0.15555555555555556,
+        "mrr": 0.13333333333333333,
+        "stops": {
+          "repeated call": 14,
+          "submitted": 14,
+          "crash": 1,
+          "call limit": 1
+        },
+        "mean_tool_calls": 3.5,
+        "tool_errors": 13,
+        "mean_prompt_tokens": 4691.966666666666,
+        "mean_output_tokens": 165.66666666666666,
+        "mean_seconds": 105.33666666666666,
+        "p95_seconds": 395.9
+      },
+      "search": {
+        "runs": 30,
+        "recall@5": 0.5055555555555555,
+        "mrr": 0.5122222222222222,
+        "stops": {
+          "submitted": 29,
+          "repeated call": 1
+        },
+        "mean_tool_calls": 2.433333333333333,
+        "tool_errors": 4,
+        "mean_prompt_tokens": 3815.0666666666666,
+        "mean_output_tokens": 168.23333333333332,
+        "mean_seconds": 100.07,
+        "p95_seconds": 164.7
+      },
+      "both": {
+        "runs": 30,
+        "recall@5": 0.525,
+        "mrr": 0.4666666666666667,
+        "stops": {
+          "submitted": 26,
+          "repeated call": 3,
+          "no tool call": 1
+        },
+        "mean_tool_calls": 2.966666666666667,
+        "tool_errors": 4,
+        "mean_prompt_tokens": 4986.233333333334,
+        "mean_output_tokens": 171.36666666666667,
+        "mean_seconds": 102.85666666666667,
+        "p95_seconds": 172.4
+      }
+    },
+    "names a function": {
+      "grep": {
+        "runs": 9,
+        "recall@5": 0.07407407407407407,
+        "mrr": 0.1111111111111111,
+        "stops": {
+          "submitted": 4,
+          "repeated call": 4,
+          "call limit": 1
+        },
+        "mean_tool_calls": 3.6666666666666665,
+        "tool_errors": 6,
+        "mean_prompt_tokens": 5448.555555555556,
+        "mean_output_tokens": 191.33333333333334,
+        "mean_seconds": 109.5111111111111,
+        "p95_seconds": 505.9
+      },
+      "search": {
+        "runs": 9,
+        "recall@5": 0.7407407407407407,
+        "mrr": 0.8888888888888888,
+        "stops": {
+          "submitted": 9
+        },
+        "mean_tool_calls": 2.5555555555555554,
+        "tool_errors": 1,
+        "mean_prompt_tokens": 4018.5555555555557,
+        "mean_output_tokens": 156.33333333333334,
+        "mean_seconds": 92.44444444444444,
+        "p95_seconds": 126.6
+      },
+      "both": {
+        "runs": 9,
+        "recall@5": 0.5833333333333334,
+        "mrr": 0.6111111111111112,
+        "stops": {
+          "submitted": 7,
+          "repeated call": 2
+        },
+        "mean_tool_calls": 3.2222222222222223,
+        "tool_errors": 3,
+        "mean_prompt_tokens": 5371.777777777777,
+        "mean_output_tokens": 146,
+        "mean_seconds": 86.1,
+        "p95_seconds": 172.4
+      }
+    },
+    "doesn't": {
+      "grep": {
+        "runs": 21,
+        "recall@5": 0.19047619047619047,
+        "mrr": 0.14285714285714285,
+        "stops": {
+          "repeated call": 10,
+          "submitted": 10,
+          "crash": 1
+        },
+        "mean_tool_calls": 3.4285714285714284,
+        "tool_errors": 7,
+        "mean_prompt_tokens": 4367.714285714285,
+        "mean_output_tokens": 154.66666666666666,
+        "mean_seconds": 103.54761904761905,
+        "p95_seconds": 224.4
+      },
+      "search": {
+        "runs": 21,
+        "recall@5": 0.40476190476190477,
+        "mrr": 0.35079365079365077,
+        "stops": {
+          "submitted": 20,
+          "repeated call": 1
+        },
+        "mean_tool_calls": 2.380952380952381,
+        "tool_errors": 3,
+        "mean_prompt_tokens": 3727.8571428571427,
+        "mean_output_tokens": 173.33333333333334,
+        "mean_seconds": 103.33809523809524,
+        "p95_seconds": 164.7
+      },
+      "both": {
+        "runs": 21,
+        "recall@5": 0.5,
+        "mrr": 0.40476190476190477,
+        "stops": {
+          "submitted": 19,
+          "no tool call": 1,
+          "repeated call": 1
+        },
+        "mean_tool_calls": 2.857142857142857,
+        "tool_errors": 1,
+        "mean_prompt_tokens": 4821,
+        "mean_output_tokens": 182.23809523809524,
+        "mean_seconds": 110.03809523809524,
+        "p95_seconds": 164.4
+      }
+    }
+  },
+  "single_search": {
+    "all": {
+      "combined": {
+        "questions": 30,
+        "recall@5": 0.75,
+        "mrr": 0.6585556127317024
+      },
+      "bm25": {
+        "questions": 30,
+        "recall@5": 0.7,
+        "mrr": 0.623281771173189
+      }
+    },
+    "names a function": {
+      "combined": {
+        "questions": 9,
+        "recall@5": 0.9444444444444444,
+        "mrr": 1.0
+      },
+      "bm25": {
+        "questions": 9,
+        "recall@5": 0.8888888888888888,
+        "mrr": 0.7585470085470085
+      }
+    },
+    "doesn't": {
+      "combined": {
+        "questions": 21,
+        "recall@5": 0.6666666666666666,
+        "mrr": 0.512222303902432
+      },
+      "bm25": {
+        "questions": 21,
+        "recall@5": 0.6190476190476191,
+        "mrr": 0.5653109551558377
+      }
+    }
+  },
+  "comparisons": {
+    "all": {
+      "grep - combined": {
+        "recall@5_difference": -0.5944444444444444,
+        "interval_low": -0.7611111111111111,
+        "interval_high": -0.4277777777777778
+      },
+      "grep - bm25": {
+        "recall@5_difference": -0.5444444444444444,
+        "interval_low": -0.711111111111111,
+        "interval_high": -0.3722222222222222
+      },
+      "search - combined": {
+        "recall@5_difference": -0.24444444444444444,
+        "interval_low": -0.3944444444444445,
+        "interval_high": -0.11111111111111112
+      },
+      "search - bm25": {
+        "recall@5_difference": -0.19444444444444445,
+        "interval_low": -0.34444444444444444,
+        "interval_high": -0.061111111111111116
+      },
+      "both - combined": {
+        "recall@5_difference": -0.225,
+        "interval_low": -0.375,
+        "interval_high": -0.09166666666666666
+      },
+      "both - bm25": {
+        "recall@5_difference": -0.175,
+        "interval_low": -0.35,
+        "interval_high": -0.016666666666666666
+      },
+      "search - grep": {
+        "recall@5_difference": 0.35,
+        "interval_low": 0.16666666666666666,
+        "interval_high": 0.5333333333333333
+      },
+      "both - grep": {
+        "recall@5_difference": 0.36944444444444446,
+        "interval_low": 0.1611111111111111,
+        "interval_high": 0.575
+      },
+      "both - search": {
+        "recall@5_difference": 0.019444444444444445,
+        "interval_low": -0.1388888888888889,
+        "interval_high": 0.17777777777777776
+      }
+    },
+    "names a function": {
+      "grep - combined": {
+        "recall@5_difference": -0.8703703703703703,
+        "interval_low": -1.0,
+        "interval_high": -0.7037037037037037
+      },
+      "grep - bm25": {
+        "recall@5_difference": -0.8148148148148148,
+        "interval_low": -1.0,
+        "interval_high": -0.5555555555555556
+      },
+      "search - combined": {
+        "recall@5_difference": -0.20370370370370372,
+        "interval_low": -0.4444444444444444,
+        "interval_high": 0.0
+      },
+      "search - bm25": {
+        "recall@5_difference": -0.14814814814814817,
+        "interval_low": -0.42592592592592593,
+        "interval_high": 0.07407407407407407
+      },
+      "both - combined": {
+        "recall@5_difference": -0.3611111111111111,
+        "interval_low": -0.6666666666666666,
+        "interval_high": -0.1111111111111111
+      },
+      "both - bm25": {
+        "recall@5_difference": -0.3055555555555556,
+        "interval_low": -0.6666666666666666,
+        "interval_high": 0.0
+      },
+      "search - grep": {
+        "recall@5_difference": 0.6666666666666666,
+        "interval_low": 0.3888888888888889,
+        "interval_high": 0.9444444444444444
+      },
+      "both - grep": {
+        "recall@5_difference": 0.5092592592592592,
+        "interval_low": 0.10185185185185186,
+        "interval_high": 0.8888888888888888
+      },
+      "both - search": {
+        "recall@5_difference": -0.15740740740740738,
+        "interval_low": -0.4444444444444444,
+        "interval_high": 0.08333333333333333
+      }
+    },
+    "doesn't": {
+      "grep - combined": {
+        "recall@5_difference": -0.47619047619047616,
+        "interval_low": -0.6666666666666666,
+        "interval_high": -0.2857142857142857
+      },
+      "grep - bm25": {
+        "recall@5_difference": -0.42857142857142855,
+        "interval_low": -0.6190476190476191,
+        "interval_high": -0.23809523809523808
+      },
+      "search - combined": {
+        "recall@5_difference": -0.2619047619047619,
+        "interval_low": -0.4523809523809524,
+        "interval_high": -0.09523809523809523
+      },
+      "search - bm25": {
+        "recall@5_difference": -0.21428571428571427,
+        "interval_low": -0.40476190476190477,
+        "interval_high": -0.047619047619047616
+      },
+      "both - combined": {
+        "recall@5_difference": -0.16666666666666666,
+        "interval_low": -0.3333333333333333,
+        "interval_high": -0.023809523809523808
+      },
+      "both - bm25": {
+        "recall@5_difference": -0.11904761904761904,
+        "interval_low": -0.30952380952380953,
+        "interval_high": 0.047619047619047616
+      },
+      "search - grep": {
+        "recall@5_difference": 0.21428571428571427,
+        "interval_low": 0.0,
+        "interval_high": 0.42857142857142855
+      },
+      "both - grep": {
+        "recall@5_difference": 0.30952380952380953,
+        "interval_low": 0.09523809523809523,
+        "interval_high": 0.5238095238095238
+      },
+      "both - search": {
+        "recall@5_difference": 0.09523809523809523,
+        "interval_low": -0.09523809523809523,
+        "interval_high": 0.2857142857142857
+      }
+    }
+  },
+  "repeat": {
+    "grep": {
+      "runs": 30,
+      "same_answer": 23,
+      "same_stop": 26,
+      "same_tool_calls": 23,
+      "first_recall@5": 0.1388888888888889,
+      "second_recall@5": 0.15555555555555556,
+      "second_minus_first": 0.016666666666666666,
+      "interval_low": -0.08333333333333333,
+      "interval_high": 0.11666666666666667
+    },
+    "search": {
+      "runs": 30,
+      "same_answer": 19,
+      "same_stop": 29,
+      "same_tool_calls": 24,
+      "first_recall@5": 0.5055555555555555,
+      "second_recall@5": 0.5055555555555555,
+      "second_minus_first": 0.0,
+      "interval_low": -0.1,
+      "interval_high": 0.1
+    },
+    "both": {
+      "runs": 30,
+      "same_answer": 18,
+      "same_stop": 29,
+      "same_tool_calls": 21,
+      "first_recall@5": 0.5983333333333334,
+      "second_recall@5": 0.525,
+      "second_minus_first": -0.07333333333333333,
+      "interval_low": -0.17333333333333334,
+      "interval_high": 0.0
+    }
+  },
+  "per_run": [
+    {
+      "commit": "e18cc4d71d1c0ded4a2a7afb417c5ea03ebb0861",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1567,
+      "output_tokens": 35,
+      "conversation_chars": 784,
+      "seconds": 31.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e18cc4d71d1c0ded4a2a7afb417c5ea03ebb0861",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::safe_join",
+        "flask/cli.py::CertParamType.__init__",
+        "flask/debughelpers.py::attach_enctype_error_multidict",
+        "flask/ctx.py::AppContext.__init__",
+        "flask/json/__init__.py::jsonify"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2359,
+      "output_tokens": 192,
+      "conversation_chars": 2465,
+      "seconds": 103.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e18cc4d71d1c0ded4a2a7afb417c5ea03ebb0861",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::safe_join",
+        "flask/cli.py::CertParamType.__init__",
+        "flask/debughelpers.py::attach_enctype_error_multidict",
+        "flask/ctx.py::AppContext.__init__",
+        "flask/json/__init__.py::jsonify"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "get_function",
+        "get_function",
+        "get_function",
+        "get_function",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 7,
+      "prompt_tokens": 14923,
+      "output_tokens": 334,
+      "conversation_chars": 7859,
+      "seconds": 218.1,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "df470aecb96efbcb17ca76e73196c25c38ce6d17",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/ctx.py::_AppCtxGlobals.__repr__",
+        "src/flask/ctx.py::RequestContext.__repr__"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "get_function",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3727,
+      "output_tokens": 159,
+      "conversation_chars": 1573,
+      "seconds": 73.3,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "df470aecb96efbcb17ca76e73196c25c38ce6d17",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.logger",
+        "src/flask/logging.py::create_logger"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2351,
+      "output_tokens": 94,
+      "conversation_chars": 2440,
+      "seconds": 50.7,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "df470aecb96efbcb17ca76e73196c25c38ce6d17",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.logger",
+        "src/flask/logging.py::create_logger"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "get_function",
+        "get_function",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 6,
+      "prompt_tokens": 10515,
+      "output_tokens": 198,
+      "conversation_chars": 4471,
+      "seconds": 116.7,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "2de525c720bea58c088decedd89bab5914e39a7e",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "get_function",
+        "get_function",
+        "grep"
+      ],
+      "tool_errors": 1,
+      "replies": 5,
+      "prompt_tokens": 5454,
+      "output_tokens": 113,
+      "conversation_chars": 2594,
+      "seconds": 54.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2de525c720bea58c088decedd89bab5914e39a7e",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.modules",
+        "flask/helpers.py::_matching_loader_thinks_module_is_package",
+        "flask/wrappers.py::Request.module",
+        "flask/app.py::Flask.init_jinja_globals",
+        "flask/exthook.py::ExtensionImporter.__ne__"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2914,
+      "output_tokens": 195,
+      "conversation_chars": 4499,
+      "seconds": 106.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2de525c720bea58c088decedd89bab5914e39a7e",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.modules",
+        "flask/helpers.py::_matching_loader_thinks_module_is_package",
+        "flask/exthook.py::ExtensionImporter.__ne__",
+        "flask/app.py::Flask._get_error_handlers",
+        "flask/wrappers.py::Request.module"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 5804,
+      "output_tokens": 194,
+      "conversation_chars": 3166,
+      "seconds": 103.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e9386a72738bfc77cbfbce6c648f8b638dd7b836",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/appcontext.py::request_globals_class_get",
+        "flask/appcontext.py::request_globals_class_set"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 2424,
+      "output_tokens": 121,
+      "conversation_chars": 872,
+      "seconds": 53.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e9386a72738bfc77cbfbce6c648f8b638dd7b836",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask._set_request_globals_class",
+        "flask/app.py::Flask._get_request_globals_class"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2831,
+      "output_tokens": 107,
+      "conversation_chars": 4092,
+      "seconds": 68.1,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e9386a72738bfc77cbfbce6c648f8b638dd7b836",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask._set_request_globals_class",
+        "flask/app.py::Flask._get_request_globals_class"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2726,
+      "output_tokens": 109,
+      "conversation_chars": 2649,
+      "seconds": 60.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2889da67cb15ac6d5d882781d54014286d9ae010",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.ensure_sync",
+        "src/flask/helpers.py::async_to_sync",
+        "src/flask/blueprints.py::BlueprintSetupState.add_url_rule",
+        "src/flask/sessions.py::SessionInterface.get_expiration_time"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3827,
+      "output_tokens": 184,
+      "conversation_chars": 2063,
+      "seconds": 83.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2889da67cb15ac6d5d882781d54014286d9ae010",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.ensure_sync",
+        "src/flask/helpers.py::async_to_sync"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2351,
+      "output_tokens": 108,
+      "conversation_chars": 2465,
+      "seconds": 55.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "2889da67cb15ac6d5d882781d54014286d9ae010",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.ensure_sync",
+        "src/flask/helpers.py::async_to_sync"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2705,
+      "output_tokens": 104,
+      "conversation_chars": 2465,
+      "seconds": 55.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "055cdc2625c0cdf8cea87524f5c6bcf07f7e5005",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "get_function",
+        "get_function",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 2,
+      "replies": 7,
+      "prompt_tokens": 11163,
+      "output_tokens": 428,
+      "conversation_chars": 5146,
+      "seconds": 224.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "055cdc2625c0cdf8cea87524f5c6bcf07f7e5005",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/cli.py::find_best_app",
+        "src/flask/app.py::Flask.name"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2922,
+      "output_tokens": 105,
+      "conversation_chars": 4412,
+      "seconds": 66.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "055cdc2625c0cdf8cea87524f5c6bcf07f7e5005",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/cli.py::find_best_app",
+        "src/flask/app.py::Flask.name",
+        "src/flask/cli.py::locate_app",
+        "src/flask/cli.py::main",
+        "src/flask/debughelpers.py::explain_ignored_app_run"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.25,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2707,
+      "output_tokens": 200,
+      "conversation_chars": 2477,
+      "seconds": 95.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e45370b9940823daae4c3959158ded4a9e3f7f60",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.run",
+        "flask/app.py::Flask.test_client",
+        "flask/app.py::Flask.test_request_context",
+        "flask/cli.py::FlaskGroup.main",
+        "flask/cli.py::AppGroup.command"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2188,
+      "output_tokens": 192,
+      "conversation_chars": 2947,
+      "seconds": 89.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e45370b9940823daae4c3959158ded4a9e3f7f60",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.name",
+        "flask/json/__init__.py::_dump_arg_defaults",
+        "flask/config.py::Config.from_mapping",
+        "flask/cli.py::AppGroup.group",
+        "flask/cli.py::_validate_key"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2915,
+      "output_tokens": 185,
+      "conversation_chars": 4357,
+      "seconds": 103.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e45370b9940823daae4c3959158ded4a9e3f7f60",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/json/__init__.py::_dump_arg_defaults",
+        "flask/cli.py::_validate_key",
+        "flask/testing.py::FlaskCliRunner.__init__",
+        "flask/app.py::Flask.test_client",
+        "flask/json/__init__.py::jsonify"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 5594,
+      "output_tokens": 220,
+      "conversation_chars": 6224,
+      "seconds": 148.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "0e1e9a04aaf29ab78f721cfc79ac2a691f6e3929",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/json.py::loads",
+        "flask/json.py::dumps",
+        "flask/_compat.py::json_to_string",
+        "flask/app.py::tojson_filter",
+        "flask/config.py::from_json"
+      ],
+      "recall@5": 0.5,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "get_function",
+        "get_function",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 7,
+      "prompt_tokens": 11405,
+      "output_tokens": 370,
+      "conversation_chars": 5725,
+      "seconds": 204.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "0e1e9a04aaf29ab78f721cfc79ac2a691f6e3929",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/json.py::loads",
+        "flask/json.py::load",
+        "flask/json.py::_load_arg_defaults"
+      ],
+      "recall@5": 0.5,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "get_function",
+        "get_function",
+        "get_function",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 3,
+      "replies": 8,
+      "prompt_tokens": 17862,
+      "output_tokens": 451,
+      "conversation_chars": 5672,
+      "seconds": 282.3,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "0e1e9a04aaf29ab78f721cfc79ac2a691f6e3929",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/json.py::loads",
+        "flask/json.py::load"
+      ],
+      "recall@5": 0.5,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "get_function",
+        "get_function",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 6,
+      "prompt_tokens": 11939,
+      "output_tokens": 208,
+      "conversation_chars": 5253,
+      "seconds": 135.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "22987b68173e9bf56cc450cb7aeb93f5480a2660",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/sessions.py::SessionInterface.get_cookie_name",
+        "src/flask/sessions.py::SessionInterface.get_cookie_samesite",
+        "src/flask/sessions.py::SessionInterface.get_cookie_secure",
+        "src/flask/sessions.py::SecureCookieSessionInterface.save_session",
+        "src/flask/helpers.py::send_from_directory"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.25,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 4290,
+      "output_tokens": 220,
+      "conversation_chars": 3015,
+      "seconds": 104.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "22987b68173e9bf56cc450cb7aeb93f5480a2660",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/sessions.py::SessionInterface.get_cookie_samesite",
+        "src/flask/sessions.py::SessionInterface.get_cookie_secure"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2972,
+      "output_tokens": 107,
+      "conversation_chars": 4777,
+      "seconds": 71.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "22987b68173e9bf56cc450cb7aeb93f5480a2660",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/sessions.py::SessionInterface.get_cookie_samesite",
+        "src/flask/sessions.py::SessionInterface.get_cookie_secure",
+        "src/flask/sessions.py::SessionInterface.get_cookie_name",
+        "src/flask/sessions.py::SecureCookieSessionInterface.save_session",
+        "src/flask/sessions.py::SessionInterface.get_cookie_httponly"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.25,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 3360,
+      "output_tokens": 200,
+      "conversation_chars": 4946,
+      "seconds": 117.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "b570bf699c162e3223043582179db1c67b0a4c74",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1559,
+      "output_tokens": 33,
+      "conversation_chars": 760,
+      "seconds": 18.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "b570bf699c162e3223043582179db1c67b0a4c74",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/wrappers.py::Request.max_content_length",
+        "flask/json/tag.py::TagBytes.check",
+        "flask/helpers.py::safe_join",
+        "flask/json/__init__.py::_wrap_reader_for_text",
+        "flask/helpers.py::send_file"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.2,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2782,
+      "output_tokens": 204,
+      "conversation_chars": 3877,
+      "seconds": 105.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "b570bf699c162e3223043582179db1c67b0a4c74",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/wrappers.py::Request.max_content_length",
+        "flask/json/__init__.py::_wrap_reader_for_text",
+        "flask/helpers.py::send_file",
+        "flask/helpers.py::safe_join",
+        "flask/json/tag.py::TagBytes.check"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4299,
+      "output_tokens": 220,
+      "conversation_chars": 3988,
+      "seconds": 128.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "aa13521d42bfdb66bb0d89005cbe54a84eaa4fda",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/cli.py::show_server_banner",
+        "src/flask/cli.py::eager_loading"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "get_function",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 5,
+      "prompt_tokens": 4840,
+      "output_tokens": 195,
+      "conversation_chars": 1987,
+      "seconds": 93.3,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "aa13521d42bfdb66bb0d89005cbe54a84eaa4fda",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/testing.py::FlaskClient.__enter__",
+        "src/flask/cli.py::show_server_banner",
+        "src/flask/cli.py::DispatchingApp._load_unlocked",
+        "src/flask/cli.py::DispatchingApp.__init__",
+        "src/flask/cli.py::run_command"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2399,
+      "output_tokens": 223,
+      "conversation_chars": 2611,
+      "seconds": 103.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "aa13521d42bfdb66bb0d89005cbe54a84eaa4fda",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/testing.py::FlaskClient.__enter__",
+        "src/flask/cli.py::show_server_banner",
+        "src/flask/cli.py::DispatchingApp._load_unlocked",
+        "src/flask/cli.py::DispatchingApp.__init__",
+        "src/flask/cli.py::run_command"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2753,
+      "output_tokens": 238,
+      "conversation_chars": 2611,
+      "seconds": 109.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "75f537fb87ea3d60465a82c5c221104bcceef1f2",
+      "setup": "grep",
+      "stop": "crash",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": null,
+      "replies": 1,
+      "prompt_tokens": 766,
+      "output_tokens": 19,
+      "conversation_chars": 1868,
+      "seconds": 395.9,
+      "error": "RuntimeError: a reply reached 1024 tokens and was cut off",
+      "names_a_function": false
+    },
+    {
+      "commit": "75f537fb87ea3d60465a82c5c221104bcceef1f2",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.add_url_rule",
+        "flask/app.py::Flask.make_default_options_response"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2994,
+      "output_tokens": 147,
+      "conversation_chars": 4775,
+      "seconds": 85.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "75f537fb87ea3d60465a82c5c221104bcceef1f2",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.add_url_rule",
+        "flask/app.py::Flask.route",
+        "flask/views.py::View.as_view",
+        "flask/blueprints.py::Blueprint.route",
+        "flask/blueprints.py::Blueprint.add_url_rule"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 4421,
+      "output_tokens": 219,
+      "conversation_chars": 8540,
+      "seconds": 164.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "10b0d6b33f7a4414fd3f4474c0deceed2e40117e",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1618,
+      "output_tokens": 35,
+      "conversation_chars": 961,
+      "seconds": 18.2,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "10b0d6b33f7a4414fd3f4474c0deceed2e40117e",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/helpers.py::get_root_path",
+        "src/flask/helpers.py::get_env",
+        "src/flask/sessions.py::SessionInterface.get_cookie_path",
+        "src/flask/app.py::Flask.make_config",
+        "src/flask/config.py::Config.__init__"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2919,
+      "output_tokens": 220,
+      "conversation_chars": 4332,
+      "seconds": 118.8,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "10b0d6b33f7a4414fd3f4474c0deceed2e40117e",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/helpers.py::get_root_path"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 4286,
+      "output_tokens": 74,
+      "conversation_chars": 7695,
+      "seconds": 78.9,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "e00e2c22aadf9e5b9dc353c31f1b70dad488b47a",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.logger",
+        "flask/logging.py::create_logger"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "get_function",
+        "get_function",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 2,
+      "replies": 7,
+      "prompt_tokens": 8656,
+      "output_tokens": 273,
+      "conversation_chars": 3882,
+      "seconds": 142.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e00e2c22aadf9e5b9dc353c31f1b70dad488b47a",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.logger",
+        "flask/app.py::Flask.log_exception",
+        "flask/logging.py::create_logger",
+        "flask/logging.py::_should_log_for",
+        "flask/app.py::Flask.propagate_exceptions"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
+      "tool_calls": [
+        "search_code",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4397,
+      "output_tokens": 198,
+      "conversation_chars": 4566,
+      "seconds": 122.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "e00e2c22aadf9e5b9dc353c31f1b70dad488b47a",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.logger",
+        "flask/app.py::Flask.propagate_exceptions"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4318,
+      "output_tokens": 118,
+      "conversation_chars": 4169,
+      "seconds": 95.3,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "06f96df67e291caeaeb09ad296aa368c80cc1a58",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::flask.app.py(Flask.__init__)",
+        "flask/app.py::flask.app.py(Flask.propagate_exceptions)",
+        "flask/app.py::flask.app.py(Flask.preserve_context_on_exception)",
+        "flask/app.py::flask.app.py(Flask.logger)",
+        "flask/app.py::flask.app.py(Flask.make_config)"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 6,
+      "prompt_tokens": 5852,
+      "output_tokens": 267,
+      "conversation_chars": 3482,
+      "seconds": 184.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "06f96df67e291caeaeb09ad296aa368c80cc1a58",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.from_pyfile",
+        "flask/config.py::Config.__init__",
+        "flask/config.py::Config.from_envvar",
+        "flask/cli.py::load_dotenv",
+        "flask/config.py::Config.from_json"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2931,
+      "output_tokens": 200,
+      "conversation_chars": 4535,
+      "seconds": 119.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "06f96df67e291caeaeb09ad296aa368c80cc1a58",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.from_pyfile",
+        "flask/config.py::Config.__init__",
+        "flask/config.py::Config.from_envvar"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4455,
+      "output_tokens": 161,
+      "conversation_chars": 4595,
+      "seconds": 95.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "fb54159861708558b5f5658ebdc14709d984361c",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3266,
+      "output_tokens": 67,
+      "conversation_chars": 849,
+      "seconds": 37.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "fb54159861708558b5f5658ebdc14709d984361c",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer",
+        "src/flask/sessions.py::SecureCookieSession.__getitem__",
+        "src/flask/sessions.py::SecureCookieSession.get",
+        "src/flask/sessions.py::SecureCookieSession.setdefault",
+        "src/flask/sessions.py::SecureCookieSession.__init__"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2889,
+      "output_tokens": 204,
+      "conversation_chars": 4122,
+      "seconds": 109.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "fb54159861708558b5f5658ebdc14709d984361c",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/sessions.py::SecureCookieSessionInterface.get_signing_serializer",
+        "src/flask/sessions.py::SecureCookieSession.__getitem__",
+        "src/flask/sessions.py::SecureCookieSession.get",
+        "src/flask/sessions.py::SecureCookieSession.setdefault",
+        "src/flask/sessions.py::SecureCookieSession.__init__"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 3243,
+      "output_tokens": 204,
+      "conversation_chars": 4122,
+      "seconds": 111.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "8458cc5cd10bac1dabea3dae86424bce46926a49",
+      "setup": "grep",
+      "stop": "call limit",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "get_function",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 5,
+      "replies": 8,
+      "prompt_tokens": 20216,
+      "output_tokens": 776,
+      "conversation_chars": 10719,
+      "seconds": 505.9,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "8458cc5cd10bac1dabea3dae86424bce46926a49",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::send_file",
+        "flask/helpers.py::get_send_file_max_age"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2439,
+      "output_tokens": 123,
+      "conversation_chars": 2874,
+      "seconds": 71.2,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "8458cc5cd10bac1dabea3dae86424bce46926a49",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::send_file"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 6084,
+      "output_tokens": 113,
+      "conversation_chars": 9844,
+      "seconds": 101.6,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "4f03a769d44f6740490dd4ddf70e094c12a6090c",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1555,
+      "output_tokens": 33,
+      "conversation_chars": 754,
+      "seconds": 24.1,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4f03a769d44f6740490dd4ddf70e094c12a6090c",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.test_cli_runner",
+        "src/flask/testing.py::FlaskCliRunner.invoke",
+        "src/flask/debughelpers.py::DebugFilesKeyError.__str__",
+        "src/flask/helpers.py::get_flashed_messages",
+        "src/flask/cli.py::main"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2331,
+      "output_tokens": 186,
+      "conversation_chars": 2333,
+      "seconds": 91.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "4f03a769d44f6740490dd4ddf70e094c12a6090c",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.test_cli_runner",
+        "src/flask/testing.py::FlaskCliRunner.invoke"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4332,
+      "output_tokens": 114,
+      "conversation_chars": 2364,
+      "seconds": 67.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/blueprints.py::Blueprint.__init__",
+        "flask/blueprints.py::BlueprintSetupState.__init__",
+        "flask/blueprints.py::Flask.register_blueprint"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "get_function",
+        "grep",
+        "get_function",
+        "grep",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 7,
+      "prompt_tokens": 7848,
+      "output_tokens": 248,
+      "conversation_chars": 3967,
+      "seconds": 126.1,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/blueprints.py::Blueprint.register",
+        "flask/blueprints.py::Flask.register_blueprint"
+      ],
+      "recall@5": 0.5,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "search_code",
+        "search_code",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 5,
+      "prompt_tokens": 6057,
+      "output_tokens": 171,
+      "conversation_chars": 2506,
+      "seconds": 82.7,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "0f7b3a4f26dfbbe453a504abd4a8bcbf49194d46",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/blueprints.py::Flask.register_blueprint",
+        "flask/blueprints.py::Blueprint.register",
+        "flask/app.py::Flask.register_blueprint"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 2,
+      "replies": 7,
+      "prompt_tokens": 9185,
+      "output_tokens": 373,
+      "conversation_chars": 1503,
+      "seconds": 172.4,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "67b0b7e30d2304f628e966896748032022ac0257",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.name",
+        "src/flask/app.py::Flask.logger",
+        "src/flask/app.py::Flask.jinja_env",
+        "src/flask/helpers.py::_prepare_send_file_kwargs",
+        "src/flask/helpers.py::send_file"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 5,
+      "prompt_tokens": 4677,
+      "output_tokens": 224,
+      "conversation_chars": 2867,
+      "seconds": 110.4,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "67b0b7e30d2304f628e966896748032022ac0257",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/wrappers.py::Request.blueprints",
+        "src/flask/helpers.py::send_file",
+        "src/flask/wrappers.py::Request.blueprint",
+        "src/flask/blueprints.py::Blueprint.__init__",
+        "src/flask/app.py::Flask.register_blueprint"
+      ],
+      "recall@5": 0.5,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2916,
+      "output_tokens": 193,
+      "conversation_chars": 4323,
+      "seconds": 109.6,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "67b0b7e30d2304f628e966896748032022ac0257",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/wrappers.py::Request.blueprints",
+        "src/flask/blueprints.py::Blueprint.__init__"
+      ],
+      "recall@5": 0.25,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "get_function",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 6757,
+      "output_tokens": 163,
+      "conversation_chars": 4289,
+      "seconds": 94.5,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.open_resource",
+        "src/flask/blueprints.py::Blueprint.open_resource"
+      ],
+      "recall@5": 0.6666666666666666,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "get_function",
+        "get_function",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 4630,
+      "output_tokens": 154,
+      "conversation_chars": 3612,
+      "seconds": 78.3,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.open_resource",
+        "src/flask/blueprints.py::Blueprint.open_resource"
+      ],
+      "recall@5": 0.6666666666666666,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2985,
+      "output_tokens": 113,
+      "conversation_chars": 4555,
+      "seconds": 72.3,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "28d5a4d71824ff5823ae310e3fd014b48b33d583",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2338,
+      "output_tokens": 33,
+      "conversation_chars": 1352,
+      "seconds": 19.1,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "92acd05d9bd33419ab885e4472b28a1d5cc15d2e",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1961,
+      "output_tokens": 33,
+      "conversation_chars": 2172,
+      "seconds": 22.0,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "92acd05d9bd33419ab885e4472b28a1d5cc15d2e",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/helpers.py::url_for",
+        "src/flask/blueprints.py::Blueprint.app_url_value_preprocessor",
+        "src/flask/app.py::Flask.register_blueprint"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2908,
+      "output_tokens": 161,
+      "conversation_chars": 4469,
+      "seconds": 91.1,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "92acd05d9bd33419ab885e4472b28a1d5cc15d2e",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/helpers.py::url_for",
+        "src/flask/blueprints.py::Blueprint.app_url_value_preprocessor",
+        "src/flask/app.py::Flask.register_blueprint",
+        "src/flask/scaffold.py::Scaffold.add_url_rule",
+        "src/flask/blueprints.py::BlueprintSetupState.add_url_rule"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2716,
+      "output_tokens": 208,
+      "conversation_chars": 2562,
+      "seconds": 97.1,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "get_function",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 5058,
+      "output_tokens": 88,
+      "conversation_chars": 4739,
+      "seconds": 56.4,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149",
+      "setup": "search",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 3961,
+      "output_tokens": 59,
+      "conversation_chars": 7835,
+      "seconds": 73.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "c4ec6954e57b1ab3cb5a0d178e6030f8bab6c149",
+      "setup": "both",
+      "stop": "no tool call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "get_function"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 6505,
+      "output_tokens": 220,
+      "conversation_chars": 6914,
+      "seconds": 135.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "80a9e0edf6208b3c1c9bc28bfb1a5f04b1f59e1d",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "get_function",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3781,
+      "output_tokens": 100,
+      "conversation_chars": 1710,
+      "seconds": 46.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "80a9e0edf6208b3c1c9bc28bfb1a5f04b1f59e1d",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/debughelpers.py::explain_ignored_app_run",
+        "flask/cli.py::show_server_banner"
+      ],
+      "recall@5": 0.5,
+      "rr": 0.5,
+      "tool_calls": [
+        "search_code",
+        "search_code",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 4519,
+      "output_tokens": 149,
+      "conversation_chars": 1963,
+      "seconds": 69.3,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "80a9e0edf6208b3c1c9bc28bfb1a5f04b1f59e1d",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/cli.py::show_server_banner",
+        "flask/cli.py::run_command",
+        "flask/debughelpers.py::explain_ignored_app_run",
+        "flask/cli.py::shell_command",
+        "flask/cli.py::routes_command"
+      ],
+      "recall@5": 0.5,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2771,
+      "output_tokens": 189,
+      "conversation_chars": 2682,
+      "seconds": 94.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "03ea11fe76a593c146c347f49d8285efb36bb886",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "get_function"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 2801,
+      "output_tokens": 60,
+      "conversation_chars": 2097,
+      "seconds": 32.2,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "03ea11fe76a593c146c347f49d8285efb36bb886",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::safe_join"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "get_function",
+        "submit_answer",
+        "submit_answer"
+      ],
+      "tool_errors": 1,
+      "replies": 4,
+      "prompt_tokens": 10826,
+      "output_tokens": 142,
+      "conversation_chars": 9194,
+      "seconds": 126.6,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "03ea11fe76a593c146c347f49d8285efb36bb886",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2206,
+      "output_tokens": 35,
+      "conversation_chars": 857,
+      "seconds": 18.7,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "a4df0fbb397e13bd7c6475dbde5f44727474c3c7",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1559,
+      "output_tokens": 33,
+      "conversation_chars": 767,
+      "seconds": 19.2,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "a4df0fbb397e13bd7c6475dbde5f44727474c3c7",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/ctx.py::_AppCtxGlobals.setdefault",
+        "flask/helpers.py::locked_cached_property.__get__",
+        "flask/ctx.py::RequestContext._set_g",
+        "flask/app.py::Flask.make_null_session",
+        "flask/json.py::_dump_arg_defaults"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2766,
+      "output_tokens": 190,
+      "conversation_chars": 3832,
+      "seconds": 109.0,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "a4df0fbb397e13bd7c6475dbde5f44727474c3c7",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "flask/ctx.py::_AppCtxGlobals.setdefault",
+        "flask/helpers.py::locked_cached_property.__get__"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4259,
+      "output_tokens": 117,
+      "conversation_chars": 3864,
+      "seconds": 75.9,
+      "error": null,
+      "names_a_function": true
+    },
+    {
+      "commit": "84e11a1e827c0f55f9b9ee15952eddcf8a6492e0",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/cli.py::FlaskGroup._load_plugin_commands",
+        "src/flask/cli.py::_env_file_callback",
+        "src/flask/scaffold.py::_matching_loader_thinks_module_is_package",
+        "src/flask/scaffold.py::_find_package_path",
+        "src/flask/cli.py::_env_file_callback"
+      ],
+      "recall@5": 0.5,
+      "rr": 0.25,
+      "tool_calls": [
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1808,
+      "output_tokens": 187,
+      "conversation_chars": 1718,
+      "seconds": 78.8,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "84e11a1e827c0f55f9b9ee15952eddcf8a6492e0",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/cli.py::FlaskGroup._load_plugin_commands",
+        "src/flask/cli.py::prepare_import",
+        "src/flask/scaffold.py::_find_package_path",
+        "src/flask/scaffold.py::_matching_loader_thinks_module_is_package",
+        "src/flask/cli.py::_set_app"
+      ],
+      "recall@5": 0.5,
+      "rr": 0.3333333333333333,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2349,
+      "output_tokens": 195,
+      "conversation_chars": 2457,
+      "seconds": 90.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "84e11a1e827c0f55f9b9ee15952eddcf8a6492e0",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/cli.py::FlaskGroup._load_plugin_commands",
+        "src/flask/cli.py::prepare_import",
+        "src/flask/scaffold.py::_find_package_path",
+        "src/flask/scaffold.py::_matching_loader_thinks_module_is_package",
+        "src/flask/cli.py::_set_app"
+      ],
+      "recall@5": 0.5,
+      "rr": 0.3333333333333333,
+      "tool_calls": [
+        "search_code",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4612,
+      "output_tokens": 209,
+      "conversation_chars": 3425,
+      "seconds": 108.2,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "b4e092600dc2cfd5326a373b4b9fd757a5d8a61a",
+      "setup": "grep",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.add_url_rule",
+        "flask/app.py::Flask.route",
+        "flask/app.py::Flask.endpoint",
+        "flask/app.py::Flask.errorhandler",
+        "flask/app.py::Flask.template_filter"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 5,
+      "prompt_tokens": 7238,
+      "output_tokens": 210,
+      "conversation_chars": 6531,
+      "seconds": 162.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "b4e092600dc2cfd5326a373b4b9fd757a5d8a61a",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.register_blueprint",
+        "flask/blueprints.py::Blueprint.register",
+        "flask/app.py::Flask.route",
+        "flask/blueprints.py::Blueprint.route",
+        "flask/app.py::Flask.add_url_rule"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 3885,
+      "output_tokens": 180,
+      "conversation_chars": 7865,
+      "seconds": 164.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "b4e092600dc2cfd5326a373b4b9fd757a5d8a61a",
+      "setup": "both",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2199,
+      "output_tokens": 33,
+      "conversation_chars": 875,
+      "seconds": 31.6,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "8efea0ccbbf0985e0c3c001e5bd90b4912a18f54",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3312,
+      "output_tokens": 80,
+      "conversation_chars": 868,
+      "seconds": 61.3,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "8efea0ccbbf0985e0c3c001e5bd90b4912a18f54",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::BlueprintSetupState.__init__",
+        "src/flask/testing.py::FlaskClient.__enter__"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2780,
+      "output_tokens": 137,
+      "conversation_chars": 3874,
+      "seconds": 103.0,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "8efea0ccbbf0985e0c3c001e5bd90b4912a18f54",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::BlueprintSetupState.__init__",
+        "src/flask/testing.py::FlaskClient.__enter__",
+        "src/flask/ctx.py::AppContext.__exit__",
+        "src/flask/cli.py::_called_with_wrong_args",
+        "src/flask/app.py::Flask.create_url_adapter"
+      ],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 3134,
+      "output_tokens": 208,
+      "conversation_chars": 3874,
+      "seconds": 152.9,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "48f2afbf900560af061d50c73e4d3f9422ce4dbe",
+      "setup": "grep",
+      "stop": "repeated call",
+      "answer": [],
+      "recall@5": 0.0,
+      "rr": 0.0,
+      "tool_calls": [
+        "grep"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1713,
+      "output_tokens": 33,
+      "conversation_chars": 1390,
+      "seconds": 27.5,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "48f2afbf900560af061d50c73e4d3f9422ce4dbe",
+      "setup": "search",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::Blueprint.register",
+        "src/flask/app.py::Flask.register_blueprint"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2942,
+      "output_tokens": 108,
+      "conversation_chars": 4619,
+      "seconds": 71.7,
+      "error": null,
+      "names_a_function": false
+    },
+    {
+      "commit": "48f2afbf900560af061d50c73e4d3f9422ce4dbe",
+      "setup": "both",
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::Blueprint.register",
+        "src/flask/app.py::Flask.register_blueprint"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4441,
+      "output_tokens": 125,
+      "conversation_chars": 4657,
+      "seconds": 82.1,
+      "error": null,
+      "names_a_function": false
+    }
+  ]
+}
