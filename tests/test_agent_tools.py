@@ -60,15 +60,15 @@ SERVER = create_server("app.git", "abc123", FUNCTIONS, Bm25(FUNCTIONS).search)
 # grep
 
 
-def test_grep_finds_lines_ignoring_case_with_path_line_and_function():
+def test_grep_finds_lines_ignoring_case_with_path_function_and_line():
     result = grep(FUNCTIONS, {"pattern": "COOKIE"})
 
     assert not result.is_error
     assert result.text.split("\n") == [
         "3 lines contain 'COOKIE':",
-        "app/sessions.py:2 (open_session): cookie = request.cookies.get(app.session_cookie_name)",
-        "app/sessions.py:3 (open_session): return app.load_session(cookie)",
-        "app/sessions.py:8 (Session.save): response.set_cookie(self.cookie_name, self.dump())",
+        "app/sessions.py (open_session) line 2: cookie = request.cookies.get(app.session_cookie_name)",
+        "app/sessions.py (open_session) line 3: return app.load_session(cookie)",
+        "app/sessions.py (Session.save) line 8: response.set_cookie(self.cookie_name, self.dump())",
     ]
 
 
@@ -84,7 +84,7 @@ def test_grep_shows_at_most_the_first_lines_and_says_how_many_matched():
 
     assert lines[0] == f"30 lines contain 'return'. The first {GREP_MAX_LINES}:"
     assert len(lines) == 1 + GREP_MAX_LINES
-    assert lines[1] == "app/many.py:2 (f0): return 'x'"
+    assert lines[1] == "app/many.py (f0) line 2: return 'x'"
 
 
 def test_grep_reports_a_missing_pattern_as_an_error():

@@ -284,8 +284,8 @@ Use it when you know a word or identifier the code would contain, such as \
 pattern: the text to find.
 
 Returns how many lines contain the text, then up to {GREP_MAX_LINES} of them in \
-file order, one per line, as path:line (qualified name of the function): code. \
-To read a whole function, pass its path and qualified name to get_function.""",
+file order, one per line, as: path (qualified name of the function) line number: \
+code. To read a whole function, pass its path and qualified name to get_function.""",
     "parameters": {
         "type": "object",
         "properties": {"pattern": {"type": "string", "description": "the text to find"}},
@@ -304,6 +304,8 @@ SETUPS = {
 def grep(functions: list[StoredFunction], arguments: dict) -> ToolResult:
     """The grep tool: the functions' lines that contain the pattern, ignoring case.
 
+    Each line starts with the path on its own, with no ":line" after it, so a
+    model that copies it into get_function or submit_answer copies a real path.
     Errors read like the MCP server's, so the model sees one style.
     """
     pattern = arguments.get("pattern")
@@ -313,7 +315,7 @@ def grep(functions: list[StoredFunction], arguments: dict) -> ToolResult:
     for f in functions:
         for number, line in enumerate(f.source.split("\n"), f.start):
             if pattern.lower() in line.lower():
-                found.append(f"{f.path}:{number} ({f.qualname}): {line.strip()}")
+                found.append(f"{f.path} ({f.qualname}) line {number}: {line.strip()}")
     if not found:
         return ToolResult(f"No line contains {pattern!r}.")
     if len(found) > GREP_MAX_LINES:
