@@ -1,7 +1,7 @@
 {
   "command": "uv run python -m evals.agent flask --run trial --model llama3.1-agent:8b",
-  "date": "2026-12-18T20:04:31+00:00",
-  "code_recall_commit": "52a413a69551cc50e17229da9e8ce91c7e9a9201",
+  "date": "2026-12-19T00:01:42+00:00",
+  "code_recall_commit": "7a4c38453458821c0e10f1346bd0e3241533addc",
   "code_recall_uncommitted_changes": false,
   "target_repo": "https://github.com/pallets/flask",
   "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
@@ -33,98 +33,97 @@
   "seed": 0,
   "single_search_file": "evals/results/flask-search.json",
   "single_search_code_recall_commit": "ee7b8c1cd15bd6d95a4fad0738cd87c4ce83e354",
-  "model_load_seconds": 13.2,
+  "model_load_seconds": 35.9,
   "summary": {
     "all": {
       "grep": {
         "runs": 10,
-        "recall@5": 0.0,
-        "mrr": 0.0,
+        "recall@5": 0.3,
+        "mrr": 0.23333333333333334,
         "stops": {
-          "repeated call": 9,
-          "call limit": 1
+          "submitted": 5,
+          "call limit": 1,
+          "repeated call": 4
         },
-        "mean_tool_calls": 3.8,
-        "tool_errors": 12,
-        "mean_prompt_tokens": 6391.7,
-        "mean_output_tokens": 227.9,
-        "mean_seconds": 146.09,
-        "p95_seconds": 366.1
+        "mean_tool_calls": 3.6,
+        "tool_errors": 7,
+        "mean_prompt_tokens": 5884,
+        "mean_output_tokens": 233.3,
+        "mean_seconds": 126.41,
+        "p95_seconds": 563.6
       },
       "search": {
         "runs": 10,
-        "recall@5": 0.0,
-        "mrr": 0.0,
+        "recall@5": 0.5,
+        "mrr": 0.375,
         "stops": {
-          "repeated call": 9,
-          "no tool call": 1
+          "submitted": 9,
+          "repeated call": 1
         },
-        "mean_tool_calls": 3.1,
-        "tool_errors": 17,
-        "mean_prompt_tokens": 8216.4,
-        "mean_output_tokens": 382.2,
-        "mean_seconds": 240.02,
-        "p95_seconds": 548.3
+        "mean_tool_calls": 2.4,
+        "tool_errors": 4,
+        "mean_prompt_tokens": 3442.8,
+        "mean_output_tokens": 223,
+        "mean_seconds": 112.06,
+        "p95_seconds": 400.0
       },
       "both": {
         "runs": 10,
-        "recall@5": 0.16666666666666666,
-        "mrr": 0.2,
+        "recall@5": 0.6333333333333333,
+        "mrr": 0.47,
         "stops": {
-          "repeated call": 7,
-          "submitted": 3
+          "submitted": 10
         },
-        "mean_tool_calls": 3.9,
-        "tool_errors": 12,
-        "mean_prompt_tokens": 9449.5,
-        "mean_output_tokens": 350.5,
-        "mean_seconds": 244.2,
-        "p95_seconds": 398.4
+        "mean_tool_calls": 2.5,
+        "tool_errors": 0,
+        "mean_prompt_tokens": 4177.5,
+        "mean_output_tokens": 183.1,
+        "mean_seconds": 108.81,
+        "p95_seconds": 162.6
       }
     },
     "names a function": {
       "grep": {
         "runs": 3,
-        "recall@5": 0.0,
-        "mrr": 0.0,
+        "recall@5": 1.0,
+        "mrr": 0.7777777777777778,
         "stops": {
-          "repeated call": 3
+          "submitted": 3
         },
-        "mean_tool_calls": 4,
+        "mean_tool_calls": 4.666666666666667,
         "tool_errors": 5,
-        "mean_prompt_tokens": 7921,
-        "mean_output_tokens": 300.6666666666667,
-        "mean_seconds": 199.06666666666666,
-        "p95_seconds": 352.3
+        "mean_prompt_tokens": 9734.666666666666,
+        "mean_output_tokens": 417.6666666666667,
+        "mean_seconds": 241.70000000000002,
+        "p95_seconds": 563.6
       },
       "search": {
         "runs": 3,
-        "recall@5": 0.0,
-        "mrr": 0.0,
+        "recall@5": 1.0,
+        "mrr": 0.75,
         "stops": {
-          "repeated call": 3
+          "submitted": 3
         },
         "mean_tool_calls": 2,
-        "tool_errors": 3,
-        "mean_prompt_tokens": 4378.666666666667,
-        "mean_output_tokens": 273.3333333333333,
-        "mean_seconds": 159.4,
-        "p95_seconds": 187.8
+        "tool_errors": 0,
+        "mean_prompt_tokens": 2361.6666666666665,
+        "mean_output_tokens": 202,
+        "mean_seconds": 95.06666666666666,
+        "p95_seconds": 107.9
       },
       "both": {
         "runs": 3,
-        "recall@5": 0.3333333333333333,
-        "mrr": 0.3333333333333333,
+        "recall@5": 1.0,
+        "mrr": 0.8333333333333334,
         "stops": {
-          "repeated call": 2,
-          "submitted": 1
+          "submitted": 3
         },
-        "mean_tool_calls": 4.333333333333333,
-        "tool_errors": 4,
-        "mean_prompt_tokens": 11879.333333333334,
-        "mean_output_tokens": 438,
-        "mean_seconds": 325.73333333333335,
-        "p95_seconds": 398.4
+        "mean_tool_calls": 3,
+        "tool_errors": 0,
+        "mean_prompt_tokens": 5079.666666666667,
+        "mean_output_tokens": 221,
+        "mean_seconds": 143.5,
+        "p95_seconds": 162.6
       }
     },
     "doesn't": {
@@ -133,45 +132,45 @@
         "recall@5": 0.0,
         "mrr": 0.0,
         "stops": {
-          "repeated call": 6,
-          "call limit": 1
+          "call limit": 1,
+          "repeated call": 4,
+          "submitted": 2
         },
-        "mean_tool_calls": 3.7142857142857144,
-        "tool_errors": 7,
-        "mean_prompt_tokens": 5736.285714285715,
-        "mean_output_tokens": 196.71428571428572,
-        "mean_seconds": 123.38571428571429,
-        "p95_seconds": 366.1
+        "mean_tool_calls": 3.142857142857143,
+        "tool_errors": 2,
+        "mean_prompt_tokens": 4233.714285714285,
+        "mean_output_tokens": 154.28571428571428,
+        "mean_seconds": 77.0,
+        "p95_seconds": 223.2
       },
       "search": {
         "runs": 7,
-        "recall@5": 0.0,
-        "mrr": 0.0,
+        "recall@5": 0.2857142857142857,
+        "mrr": 0.21428571428571427,
         "stops": {
-          "repeated call": 6,
-          "no tool call": 1
+          "repeated call": 1,
+          "submitted": 6
         },
-        "mean_tool_calls": 3.5714285714285716,
-        "tool_errors": 14,
-        "mean_prompt_tokens": 9861.142857142857,
-        "mean_output_tokens": 428.85714285714283,
-        "mean_seconds": 274.57142857142856,
-        "p95_seconds": 548.3
+        "mean_tool_calls": 2.5714285714285716,
+        "tool_errors": 4,
+        "mean_prompt_tokens": 3906.1428571428573,
+        "mean_output_tokens": 232,
+        "mean_seconds": 119.34285714285714,
+        "p95_seconds": 400.0
       },
       "both": {
         "runs": 7,
-        "recall@5": 0.09523809523809523,
-        "mrr": 0.14285714285714285,
+        "recall@5": 0.47619047619047616,
+        "mrr": 0.3142857142857143,
         "stops": {
-          "repeated call": 5,
-          "submitted": 2
+          "submitted": 7
         },
-        "mean_tool_calls": 3.7142857142857144,
-        "tool_errors": 8,
-        "mean_prompt_tokens": 8408.142857142857,
-        "mean_output_tokens": 313,
-        "mean_seconds": 209.25714285714287,
-        "p95_seconds": 316.5
+        "mean_tool_calls": 2.2857142857142856,
+        "tool_errors": 0,
+        "mean_prompt_tokens": 3790.8571428571427,
+        "mean_output_tokens": 166.85714285714286,
+        "mean_seconds": 93.94285714285715,
+        "p95_seconds": 114.2
       }
     }
   },
@@ -216,80 +215,80 @@
   "comparisons": {
     "all": {
       "grep - combined": {
-        "recall@5_difference": -0.7333333333333333,
-        "interval_low": -0.9666666666666666,
-        "interval_high": -0.4666666666666667
+        "recall@5_difference": -0.4333333333333333,
+        "interval_low": -0.7,
+        "interval_high": -0.16666666666666666
       },
       "grep - bm25": {
-        "recall@5_difference": -0.7,
-        "interval_low": -1.0,
-        "interval_high": -0.4
+        "recall@5_difference": -0.4,
+        "interval_low": -0.7,
+        "interval_high": -0.1
       },
       "search - combined": {
-        "recall@5_difference": -0.7333333333333333,
-        "interval_low": -0.9666666666666666,
-        "interval_high": -0.4666666666666667
-      },
-      "search - bm25": {
-        "recall@5_difference": -0.7,
-        "interval_low": -1.0,
-        "interval_high": -0.4
-      },
-      "both - combined": {
-        "recall@5_difference": -0.5666666666666667,
-        "interval_low": -0.8666666666666666,
-        "interval_high": -0.26666666666666666
-      },
-      "both - bm25": {
-        "recall@5_difference": -0.5333333333333333,
-        "interval_low": -0.8333333333333334,
-        "interval_high": -0.23333333333333334
-      },
-      "search - grep": {
-        "recall@5_difference": 0.0,
-        "interval_low": 0.0,
+        "recall@5_difference": -0.23333333333333334,
+        "interval_low": -0.5,
         "interval_high": 0.0
       },
-      "both - grep": {
-        "recall@5_difference": 0.16666666666666666,
+      "search - bm25": {
+        "recall@5_difference": -0.2,
+        "interval_low": -0.4333333333333334,
+        "interval_high": 0.0
+      },
+      "both - combined": {
+        "recall@5_difference": -0.1,
+        "interval_low": -0.3,
+        "interval_high": 0.0
+      },
+      "both - bm25": {
+        "recall@5_difference": -0.06666666666666668,
+        "interval_low": -0.33333333333333337,
+        "interval_high": 0.2333333333333333
+      },
+      "search - grep": {
+        "recall@5_difference": 0.2,
         "interval_low": 0.0,
-        "interval_high": 0.4
+        "interval_high": 0.4333333333333333
+      },
+      "both - grep": {
+        "recall@5_difference": 0.3333333333333333,
+        "interval_low": 0.1,
+        "interval_high": 0.6
       },
       "both - search": {
-        "recall@5_difference": 0.16666666666666666,
+        "recall@5_difference": 0.13333333333333333,
         "interval_low": 0.0,
-        "interval_high": 0.4
+        "interval_high": 0.33333333333333337
       }
     },
     "names a function": {
       "grep - combined": {
-        "recall@5_difference": -1.0,
-        "interval_low": -1.0,
-        "interval_high": -1.0
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
       },
       "grep - bm25": {
-        "recall@5_difference": -1.0,
-        "interval_low": -1.0,
-        "interval_high": -1.0
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
       },
       "search - combined": {
-        "recall@5_difference": -1.0,
-        "interval_low": -1.0,
-        "interval_high": -1.0
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
       },
       "search - bm25": {
-        "recall@5_difference": -1.0,
-        "interval_low": -1.0,
-        "interval_high": -1.0
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
+        "interval_high": 0.0
       },
       "both - combined": {
-        "recall@5_difference": -0.6666666666666666,
-        "interval_low": -1.0,
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
         "interval_high": 0.0
       },
       "both - bm25": {
-        "recall@5_difference": -0.6666666666666666,
-        "interval_low": -1.0,
+        "recall@5_difference": 0.0,
+        "interval_low": 0.0,
         "interval_high": 0.0
       },
       "search - grep": {
@@ -298,14 +297,14 @@
         "interval_high": 0.0
       },
       "both - grep": {
-        "recall@5_difference": 0.3333333333333333,
+        "recall@5_difference": 0.0,
         "interval_low": 0.0,
-        "interval_high": 1.0
+        "interval_high": 0.0
       },
       "both - search": {
-        "recall@5_difference": 0.3333333333333333,
+        "recall@5_difference": 0.0,
         "interval_low": 0.0,
-        "interval_high": 1.0
+        "interval_high": 0.0
       }
     },
     "doesn't": {
@@ -320,39 +319,39 @@
         "interval_high": -0.14285714285714285
       },
       "search - combined": {
-        "recall@5_difference": -0.619047619047619,
-        "interval_low": -0.9047619047619048,
-        "interval_high": -0.3333333333333333
+        "recall@5_difference": -0.33333333333333337,
+        "interval_low": -0.7142857142857143,
+        "interval_high": -0.047619047619047616
       },
       "search - bm25": {
-        "recall@5_difference": -0.5714285714285714,
-        "interval_low": -0.8571428571428571,
-        "interval_high": -0.14285714285714285
+        "recall@5_difference": -0.2857142857142857,
+        "interval_low": -0.5714285714285714,
+        "interval_high": -0.04761904761904762
       },
       "both - combined": {
-        "recall@5_difference": -0.5238095238095238,
-        "interval_low": -0.8571428571428571,
-        "interval_high": -0.19047619047619047
-      },
-      "both - bm25": {
-        "recall@5_difference": -0.4761904761904762,
-        "interval_low": -0.8571428571428571,
-        "interval_high": -0.14285714285714285
-      },
-      "search - grep": {
-        "recall@5_difference": 0.0,
-        "interval_low": 0.0,
+        "recall@5_difference": -0.14285714285714285,
+        "interval_low": -0.42857142857142855,
         "interval_high": 0.0
       },
+      "both - bm25": {
+        "recall@5_difference": -0.09523809523809525,
+        "interval_low": -0.4761904761904762,
+        "interval_high": 0.3333333333333333
+      },
+      "search - grep": {
+        "recall@5_difference": 0.2857142857142857,
+        "interval_low": 0.047619047619047616,
+        "interval_high": 0.5714285714285714
+      },
       "both - grep": {
-        "recall@5_difference": 0.09523809523809523,
-        "interval_low": 0.0,
-        "interval_high": 0.2857142857142857
+        "recall@5_difference": 0.47619047619047616,
+        "interval_low": 0.14285714285714285,
+        "interval_high": 0.8095238095238094
       },
       "both - search": {
-        "recall@5_difference": 0.09523809523809523,
+        "recall@5_difference": 0.19047619047619047,
         "interval_low": 0.0,
-        "interval_high": 0.2857142857142857
+        "interval_high": 0.4761904761904762
       }
     }
   },
@@ -360,70 +359,85 @@
     {
       "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
       "setup": "grep",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::Flask.add_url_rule",
+        "src/flask/blueprints.py::BlueprintSetupState.add_url_rule",
+        "src/flask/blueprints.py::Blueprint.add_url_rule",
+        "src/flask/scaffold.py::Scaffold.route",
+        "src/flask/scaffold.py::Scaffold.add_url_rule"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.3333333333333333,
       "tool_calls": [
         "grep",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 3274,
-      "output_tokens": 216,
-      "conversation_chars": 2153,
-      "seconds": 115.3,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1912,
+      "output_tokens": 199,
+      "conversation_chars": 2084,
+      "seconds": 99.4,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::Blueprint.add_url_rule",
+        "src/flask/blueprints.py::BlueprintSetupState.add_url_rule",
+        "src/flask/scaffold.py::Scaffold.add_url_rule",
+        "src/flask/scaffold.py::Scaffold.route",
+        "src/flask/scaffold.py::Scaffold.endpoint"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
       "tool_calls": [
         "search_code",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 3981,
-      "output_tokens": 220,
-      "conversation_chars": 2465,
-      "seconds": 145.4,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2340,
+      "output_tokens": 194,
+      "conversation_chars": 2396,
+      "seconds": 107.9,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "bf982718cf30615f2dd17fa71fe17d565ebb1d3e",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::BlueprintSetupState.add_url_rule",
+        "src/flask/blueprints.py::Blueprint.add_url_rule",
+        "src/flask/scaffold.py::Scaffold.add_url_rule",
+        "src/flask/app.py::Flask.add_url_rule"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5,
       "tool_calls": [
         "grep",
         "search_code",
-        "submit_answer",
-        "search_code",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 6,
-      "prompt_tokens": 13979,
-      "output_tokens": 482,
-      "conversation_chars": 7857,
-      "seconds": 398.4,
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4381,
+      "output_tokens": 223,
+      "conversation_chars": 4251,
+      "seconds": 146.7,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6",
       "setup": "grep",
-      "stop": "repeated call",
+      "stop": "call limit",
       "answer": [],
       "recall@5": 0.0,
       "rr": 0.0,
@@ -431,14 +445,18 @@
         "grep",
         "get_function",
         "grep",
-        "get_function"
+        "get_function",
+        "get_function",
+        "get_function",
+        "submit_answer",
+        "submit_answer"
       ],
-      "tool_errors": 0,
-      "replies": 5,
-      "prompt_tokens": 5076,
-      "output_tokens": 106,
-      "conversation_chars": 2160,
-      "seconds": 73.7,
+      "tool_errors": 2,
+      "replies": 8,
+      "prompt_tokens": 11637,
+      "output_tokens": 431,
+      "conversation_chars": 6261,
+      "seconds": 223.2,
       "error": null,
       "names_a_function": false
     },
@@ -458,30 +476,33 @@
       "prompt_tokens": 4003,
       "output_tokens": 83,
       "conversation_chars": 2988,
-      "seconds": 66.2,
+      "seconds": 46.6,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "1a2dc6f205003cd2307b33927b8628a3d97b7ce6",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/cli.py::get_version",
+        "flask/_compat.py::_Mgr.__exit__",
+        "flask/app.py::Flask.add_template_test",
+        "flask/cli.py::main",
+        "flask/cli.py::_called_with_wrong_args"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.2,
       "tool_calls": [
         "search_code",
-        "submit_answer",
-        "get_function",
-        "grep",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 6,
-      "prompt_tokens": 10452,
-      "output_tokens": 301,
-      "conversation_chars": 2906,
-      "seconds": 197.5,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2661,
+      "output_tokens": 190,
+      "conversation_chars": 2244,
+      "seconds": 81.6,
       "error": null,
       "names_a_function": false
     },
@@ -500,50 +521,56 @@
       "prompt_tokens": 1935,
       "output_tokens": 33,
       "conversation_chars": 2284,
-      "seconds": 25.0,
+      "seconds": 20.7,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::BlueprintSetupState.__init__",
+        "src/flask/wrappers.py::Request.blueprint"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "search_code",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 5105,
-      "output_tokens": 380,
-      "conversation_chars": 4424,
-      "seconds": 243.9,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2313,
+      "output_tokens": 107,
+      "conversation_chars": 2291,
+      "seconds": 50.8,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "6fbdeb80c76b8a698ab366d21ccd786731b17361",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "src/flask/blueprints.py::BlueprintSetupState.__init__",
+        "src/flask/wrappers.py::Request.blueprint",
+        "src/flask/blueprints.py::BlueprintSetupState.add_url_rule",
+        "src/flask/blueprints.py::Blueprint.__init__",
+        "src/flask/blueprints.py::Blueprint.add_url_rule"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "search_code",
-        "get_function",
-        "get_function",
-        "submit_answer",
-        "get_function"
+        "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 6,
-      "prompt_tokens": 12568,
-      "output_tokens": 225,
-      "conversation_chars": 6487,
-      "seconds": 166.9,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2663,
+      "output_tokens": 205,
+      "conversation_chars": 2291,
+      "seconds": 83.9,
       "error": null,
       "names_a_function": false
     },
@@ -555,59 +582,63 @@
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
-        "grep",
         "grep"
       ],
       "tool_errors": 0,
-      "replies": 3,
-      "prompt_tokens": 3222,
-      "output_tokens": 48,
-      "conversation_chars": 3634,
-      "seconds": 46.1,
+      "replies": 2,
+      "prompt_tokens": 1655,
+      "output_tokens": 33,
+      "conversation_chars": 1188,
+      "seconds": 16.4,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "4a53840df00c3338e42afbf78811382a0d232484",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.__init__",
+        "flask/sessions.py::SessionInterface.get_cookie_path"
+      ],
+      "recall@5": 0.3333333333333333,
+      "rr": 0.5,
       "tool_calls": [
         "search_code",
-        "submit_answer",
-        "submit_answer",
-        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 4,
-      "replies": 6,
-      "prompt_tokens": 12459,
-      "output_tokens": 657,
-      "conversation_chars": 4929,
-      "seconds": 437.2,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2939,
+      "output_tokens": 100,
+      "conversation_chars": 4602,
+      "seconds": 74.3,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "4a53840df00c3338e42afbf78811382a0d232484",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.__init__",
+        "flask/sessions.py::SessionInterface.get_cookie_path",
+        "flask/app.py::Flask.app_context",
+        "flask/testing.py::make_test_environ_builder",
+        "flask/blueprints.py::Blueprint.app_url_defaults"
+      ],
+      "recall@5": 0.6666666666666666,
+      "rr": 0.5,
       "tool_calls": [
         "search_code",
-        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 4,
-      "prompt_tokens": 8306,
-      "output_tokens": 511,
-      "conversation_chars": 4757,
-      "seconds": 316.5,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2726,
+      "output_tokens": 186,
+      "conversation_chars": 2658,
+      "seconds": 88.9,
       "error": null,
       "names_a_function": false
     },
@@ -619,105 +650,121 @@
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
-        "grep",
-        "grep",
-        "submit_answer"
+        "grep"
       ],
-      "tool_errors": 1,
-      "replies": 4,
-      "prompt_tokens": 3851,
-      "output_tokens": 235,
-      "conversation_chars": 1499,
-      "seconds": 123.6,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 1571,
+      "output_tokens": 37,
+      "conversation_chars": 801,
+      "seconds": 18.2,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
       "setup": "search",
-      "stop": "no tool call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask._register_error_handler",
+        "flask/app.py::Flask.handle_http_exception",
+        "flask/app.py::Flask.errorhandler",
+        "flask/app.py::Flask.trap_http_exception",
+        "flask/app.py::Flask.handle_user_exception"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "search_code",
-        "submit_answer",
-        "search_code",
-        "submit_answer",
-        "search_code",
-        "submit_answer",
-        "get_function"
+        "submit_answer"
       ],
-      "tool_errors": 3,
-      "replies": 8,
-      "prompt_tokens": 27374,
-      "output_tokens": 681,
-      "conversation_chars": 13595,
-      "seconds": 548.3,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2950,
+      "output_tokens": 209,
+      "conversation_chars": 4594,
+      "seconds": 108.2,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "4f815015b803a146ddc24a2dfadd9ed9b22d7de7",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.errorhandler",
+        "flask/blueprints.py::Blueprint.errorhandler"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "search_code",
-        "submit_answer",
-        "grep",
-        "grep"
+        "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 5,
-      "prompt_tokens": 8561,
-      "output_tokens": 258,
-      "conversation_chars": 2896,
-      "seconds": 152.7,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 4399,
+      "output_tokens": 110,
+      "conversation_chars": 8466,
+      "seconds": 101.6,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f",
       "setup": "grep",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::send_file",
+        "flask/helpers.py::get_send_file_max_age",
+        "flask/helpers.py::send_from_directory",
+        "flask/helpers.py::get_send_file_max_age",
+        "flask/helpers.py::send_static_file"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
       "tool_calls": [
         "grep",
         "get_function",
         "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 5,
-      "prompt_tokens": 12134,
-      "output_tokens": 494,
-      "conversation_chars": 11338,
-      "seconds": 352.3,
+      "tool_errors": 5,
+      "replies": 8,
+      "prompt_tokens": 23557,
+      "output_tokens": 918,
+      "conversation_chars": 11438,
+      "seconds": 563.6,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "54cbb4e64297d68ff6c9ef3fe03c283448e3533f",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/helpers.py::send_from_directory",
+        "flask/helpers.py::send_static_file",
+        "flask/helpers.py::get_send_file_max_age",
+        "flask/helpers.py::send_file",
+        "flask/config.py::Config.from_pyfile"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.25,
       "tool_calls": [
         "search_code",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 5134,
-      "output_tokens": 362,
-      "conversation_chars": 4484,
-      "seconds": 187.8,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2393,
+      "output_tokens": 200,
+      "conversation_chars": 2751,
+      "seconds": 87.3,
       "error": null,
       "names_a_function": true
     },
@@ -727,72 +774,75 @@
       "stop": "submitted",
       "answer": [
         "flask/helpers.py::send_file",
-        "flask/helpers.py::get_send_file_max_age",
         "flask/helpers.py::send_from_directory",
+        "flask/helpers.py::get_send_file_max_age",
         "flask/helpers.py::safe_join",
-        "flask/helpers.py::open_resource"
+        "flask/app.py::select_jinja_autoescape"
       ],
       "recall@5": 1.0,
       "rr": 1.0,
       "tool_calls": [
         "grep",
         "search_code",
-        "get_function",
         "submit_answer"
       ],
       "tool_errors": 0,
-      "replies": 4,
-      "prompt_tokens": 12223,
-      "output_tokens": 221,
-      "conversation_chars": 18585,
-      "seconds": 248.6,
+      "replies": 3,
+      "prompt_tokens": 6470,
+      "output_tokens": 205,
+      "conversation_chars": 10141,
+      "seconds": 162.6,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
       "setup": "grep",
-      "stop": "repeated call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "flask/cli.py:449::FlaskGroup.__init__",
+        "flask/cli.py:596::run_command",
+        "flask/cli.py:598::run_command",
+        "flask/appcontext.py:104::Flask.run",
+        "flask/appcontext.py:114::Flask.run"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "grep",
         "grep",
-        "submit_answer",
-        "submit_answer",
-        "submit_answer",
+        "grep",
         "submit_answer"
       ],
-      "tool_errors": 4,
-      "replies": 7,
-      "prompt_tokens": 8217,
-      "output_tokens": 430,
-      "conversation_chars": 1908,
-      "seconds": 179.4,
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3378,
+      "output_tokens": 223,
+      "conversation_chars": 1149,
+      "seconds": 94.1,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/app.py::Flask.run",
+        "flask/cli.py::run_command"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5,
       "tool_calls": [
         "search_code",
-        "submit_answer",
-        "submit_answer",
-        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 4,
-      "replies": 6,
-      "prompt_tokens": 12106,
-      "output_tokens": 648,
-      "conversation_chars": 4616,
-      "seconds": 319.3,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2880,
+      "output_tokens": 111,
+      "conversation_chars": 4289,
+      "seconds": 71.6,
       "error": null,
       "names_a_function": false
     },
@@ -800,9 +850,12 @@
       "commit": "2ef2000a39541d8424f3163ef5feeabacc81e681",
       "setup": "both",
       "stop": "submitted",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "answer": [
+        "flask/app.py::Flask.run",
+        "flask/cli.py::run_command"
+      ],
+      "recall@5": 1.0,
+      "rr": 0.5,
       "tool_calls": [
         "search_code",
         "get_function",
@@ -810,10 +863,10 @@
       ],
       "tool_errors": 0,
       "replies": 3,
-      "prompt_tokens": 6425,
-      "output_tokens": 139,
-      "conversation_chars": 8618,
-      "seconds": 129.2,
+      "prompt_tokens": 5425,
+      "output_tokens": 132,
+      "conversation_chars": 6885,
+      "seconds": 97.7,
       "error": null,
       "names_a_function": false
     },
@@ -833,56 +886,77 @@
       "prompt_tokens": 4172,
       "output_tokens": 46,
       "conversation_chars": 5062,
-      "seconds": 49.8,
+      "seconds": 47.9,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::_make_timedelta",
+        "src/flask/config.py::Config.from_envvar",
+        "src/flask/helpers.py::get_env",
+        "src/flask/cli.py::SeparatedPathType.convert",
+        "src/flask/helpers.py::get_template_attribute"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "search_code",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
+        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 3984,
-      "output_tokens": 327,
-      "conversation_chars": 2599,
-      "seconds": 172.3,
+      "tool_errors": 4,
+      "replies": 6,
+      "prompt_tokens": 9916,
+      "output_tokens": 812,
+      "conversation_chars": 2734,
+      "seconds": 400.0,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "d5f88dafaf03a21aa4b6f0a273228fe9263a4a78",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "src/flask/app.py::_make_timedelta",
+        "src/flask/config.py::Config.from_envvar",
+        "src/flask/helpers.py::get_env",
+        "src/flask/cli.py::SeparatedPathType.convert",
+        "src/flask/helpers.py::get_template_attribute"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
         "search_code",
-        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 4,
-      "prompt_tokens": 6583,
-      "output_tokens": 561,
-      "conversation_chars": 2685,
-      "seconds": 314.2,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2700,
+      "output_tokens": 205,
+      "conversation_chars": 2530,
+      "seconds": 89.7,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
       "setup": "grep",
-      "stop": "call limit",
-      "answer": [],
+      "stop": "submitted",
+      "answer": [
+        "src/flask/scaffold.py::_path_is_relative_to",
+        "src/flask/scaffold.py::find_package",
+        "src/flask/scaffold.py::_find_package_path",
+        "src/flask/scaffold.py::_path_is_relative_to",
+        "src/flask/scaffold.py::find_package"
+      ],
       "recall@5": 0.0,
       "rr": 0.0,
       "tool_calls": [
@@ -890,37 +964,40 @@
         "grep",
         "get_function",
         "get_function",
-        "submit_answer",
-        "grep",
-        "get_function",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 8,
-      "prompt_tokens": 13681,
-      "output_tokens": 479,
-      "conversation_chars": 13087,
-      "seconds": 366.1,
+      "tool_errors": 0,
+      "replies": 5,
+      "prompt_tokens": 5288,
+      "output_tokens": 277,
+      "conversation_chars": 3324,
+      "seconds": 118.5,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "09112cfc477a270f4b2990e1daf39db1dbe30e98",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "src/flask/scaffold.py::Scaffold.jinja_loader",
+        "src/flask/scaffold.py::Scaffold.__init__",
+        "src/flask/blueprints.py::Blueprint.__init__",
+        "src/flask/cli.py::CertParamType.__init__",
+        "src/flask/scaffold.py::Scaffold.static_folder"
+      ],
+      "recall@5": 0.6666666666666666,
+      "rr": 0.5,
       "tool_calls": [
         "search_code",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 3997,
-      "output_tokens": 226,
-      "conversation_chars": 2461,
-      "seconds": 134.8,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2342,
+      "output_tokens": 202,
+      "conversation_chars": 2392,
+      "seconds": 83.9,
       "error": null,
       "names_a_function": false
     },
@@ -930,9 +1007,6 @@
       "stop": "submitted",
       "answer": [
         "src/flask/scaffold.py::Scaffold.__init__",
-        "src/flask/blueprints.py::Blueprint.__init__",
-        "src/flask/scaffold.py::Scaffold.static_folder",
-        "src/flask/scaffold.py::Scaffold.jinja_loader",
         "src/flask/blueprints.py::Blueprint.__init__"
       ],
       "recall@5": 0.6666666666666666,
@@ -945,75 +1019,87 @@
       "tool_errors": 0,
       "replies": 3,
       "prompt_tokens": 5962,
-      "output_tokens": 196,
+      "output_tokens": 140,
       "conversation_chars": 9283,
-      "seconds": 187.8,
+      "seconds": 114.2,
       "error": null,
       "names_a_function": false
     },
     {
       "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
       "setup": "grep",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.from_object",
+        "flask/config.py::from_object"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
       "tool_calls": [
         "grep",
         "grep",
         "get_function",
-        "submit_answer",
-        "grep",
-        "get_function"
+        "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 7,
-      "prompt_tokens": 8355,
-      "output_tokens": 192,
-      "conversation_chars": 3602,
-      "seconds": 129.6,
+      "tool_errors": 0,
+      "replies": 4,
+      "prompt_tokens": 3735,
+      "output_tokens": 136,
+      "conversation_chars": 2658,
+      "seconds": 62.1,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
       "setup": "search",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.from_object",
+        "flask/config.py::Config.from_pyfile",
+        "flask/config.py::ConfigAttribute.__get__",
+        "flask/config.py::ConfigAttribute.__set__",
+        "flask/sessions.py::SessionInterface.get_cookie_path"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
       "tool_calls": [
         "search_code",
         "submit_answer"
       ],
-      "tool_errors": 1,
-      "replies": 3,
-      "prompt_tokens": 4021,
-      "output_tokens": 238,
-      "conversation_chars": 2575,
-      "seconds": 145.0,
+      "tool_errors": 0,
+      "replies": 2,
+      "prompt_tokens": 2352,
+      "output_tokens": 212,
+      "conversation_chars": 2506,
+      "seconds": 90.0,
       "error": null,
       "names_a_function": true
     },
     {
       "commit": "830c77cb44d513a7c8044734a460d2b381df2f5a",
       "setup": "both",
-      "stop": "repeated call",
-      "answer": [],
-      "recall@5": 0.0,
-      "rr": 0.0,
+      "stop": "submitted",
+      "answer": [
+        "flask/config.py::Config.from_object",
+        "flask/config.py::Config.from_pyfile",
+        "flask/config.py::ConfigAttribute.__get__",
+        "flask/config.py::ConfigAttribute.__set__",
+        "flask/sessions.py::SessionInterface.get_cookie_path"
+      ],
+      "recall@5": 1.0,
+      "rr": 1.0,
       "tool_calls": [
         "grep",
         "search_code",
-        "submit_answer",
         "submit_answer"
       ],
-      "tool_errors": 2,
-      "replies": 5,
-      "prompt_tokens": 9436,
-      "output_tokens": 611,
-      "conversation_chars": 4568,
-      "seconds": 330.2,
+      "tool_errors": 0,
+      "replies": 3,
+      "prompt_tokens": 4388,
+      "output_tokens": 235,
+      "conversation_chars": 4413,
+      "seconds": 121.2,
       "error": null,
       "names_a_function": true
     }
