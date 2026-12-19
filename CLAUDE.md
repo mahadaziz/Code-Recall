@@ -167,7 +167,7 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 3. Vector and combined search
 - [x] 4. MCP server
 - [x] 5. Cited answers
-- [ ] 6. Agent
+- [x] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 6, not started. Stage 5 built `code-recall ask` and `evals/ask.py`, scored with `llama3.1:8b` on Mahad's 20 Flask questions (decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 6 by fixing the 100-question sample by seed, then writing `run_agent`'s signature, docstring and failing tests for him.
+**Current stage:** 7, not started. Stage 6 built the agent (`run_agent`, `evals/agent.py`) and scored it with `llama3.1-agent:8b` on 100 Flask questions. It doesn't beat a single search (decisions in `docs/decisions.md`). **Next action:** when Mahad says so, start stage 7 by freezing the settings in a commit, before anything touches Scrapy.

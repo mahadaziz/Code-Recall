@@ -1,0 +1,171 @@
+{
+  "what": "10 runs with recall@5 of 0 from the sample, read in their traces and sorted by cause",
+  "date": "2026-12-19",
+  "runs_file": "evals/results/flask-agent-sample-llama3.1-agent-8b.json",
+  "runs_command": "uv run python -m evals.agent flask --run sample --model llama3.1-agent:8b",
+  "runs_code_recall_commit": "ca7e8b544972b76c0d9c9961f64a4652fdf7f7c9",
+  "target_repo": "https://github.com/pallets/flask",
+  "target_commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "model_revision": "3c4b60807d71f79b43f3c4363786d9493691f8b1",
+  "answer_model": "llama3.1-agent:8b",
+  "answer_model_digest": "a68dad204117b2a8dd472458fff4ae3157eee96acc679c34f7833d4c3077c601",
+  "ollama_version": "0.40.22",
+  "picked_by": "random.Random(0).sample(rows, 10), where rows are the runs file's per_run rows with recall@5 == 0, in file order",
+  "read_by": "Claude, from data/traces/flask-agent-sample-llama3.1-agent-8b/ (not committed)",
+  "failed_runs": {
+    "grep": 77,
+    "search": 41,
+    "both": 41
+  },
+  "causes": {
+    "repeated an identical call, which ends the run": 3,
+    "submitted the first plausible match without looking further": 2,
+    "a tool showed a right answer, but it submitted others": 2,
+    "searched with words from its own instructions": 1,
+    "vague question; one combined search also misses": 1,
+    "a submission with invalid JSON was rejected, then it hit the call limit": 1
+  },
+  "one_combined_search_found_a_right_answer": 8,
+  "runs": [
+    {
+      "n": 1,
+      "commit": "ab4142215d836b0298fc47fa1e4b75408b9c37a0",
+      "setup": "grep",
+      "stop": "repeated call",
+      "tool_calls": [
+        "grep",
+        "grep"
+      ],
+      "cause": "repeated an identical call, which ends the run",
+      "note": null,
+      "one_combined_search_recall@5": 1.0
+    },
+    {
+      "n": 2,
+      "commit": "ca547f0ec375a8a3e8c623cfa6b747d68e75a239",
+      "setup": "search",
+      "stop": "submitted",
+      "tool_calls": [
+        "search_code",
+        "submit_answer"
+      ],
+      "cause": "searched with words from its own instructions",
+      "note": null,
+      "one_combined_search_recall@5": 0.0
+    },
+    {
+      "n": 3,
+      "commit": "e45370b9940823daae4c3959158ded4a9e3f7f60",
+      "setup": "grep",
+      "stop": "submitted",
+      "tool_calls": [
+        "grep",
+        "submit_answer"
+      ],
+      "cause": "vague question; one combined search also misses",
+      "note": null,
+      "one_combined_search_recall@5": 0.0
+    },
+    {
+      "n": 4,
+      "commit": "8bb71852849907d1b67ba7514cf1812348e11b44",
+      "setup": "grep",
+      "stop": "submitted",
+      "tool_calls": [
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "cause": "submitted the first plausible match without looking further",
+      "note": "grepped for \"view\" (101 lines, 25 shown) and submitted the first functions shown, in order",
+      "one_combined_search_recall@5": 1.0
+    },
+    {
+      "n": 5,
+      "commit": "aab064fee164aa9f0ee35ba3065b031655888ce5",
+      "setup": "grep",
+      "stop": "submitted",
+      "tool_calls": [
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "cause": "submitted the first plausible match without looking further",
+      "note": "submitted Flask.test_client; the change was in FlaskClient.open",
+      "one_combined_search_recall@5": 1.0
+    },
+    {
+      "n": 6,
+      "commit": "bcde664f9a3f6ef3b3d33c6c4e7c3cb3acc2af30",
+      "setup": "both",
+      "stop": "submitted",
+      "tool_calls": [
+        "grep",
+        "search_code",
+        "submit_answer"
+      ],
+      "cause": "a tool showed a right answer, but it submitted others",
+      "note": "search_code ranked CertParamType.convert 7th; it submitted PassDict.check",
+      "one_combined_search_recall@5": 0.5
+    },
+    {
+      "n": 7,
+      "commit": "2cba0d77eef983b605bf2f5c85a9d02fe212eda0",
+      "setup": "grep",
+      "stop": "repeated call",
+      "tool_calls": [
+        "grep"
+      ],
+      "cause": "repeated an identical call, which ends the run",
+      "note": null,
+      "one_combined_search_recall@5": 0.3333333333333333
+    },
+    {
+      "n": 8,
+      "commit": "6e1e3e03ca188a4d9b3aef493e572157c8ae2313",
+      "setup": "both",
+      "stop": "repeated call",
+      "tool_calls": [
+        "grep"
+      ],
+      "cause": "repeated an identical call, which ends the run",
+      "note": null,
+      "one_combined_search_recall@5": 1.0
+    },
+    {
+      "n": 9,
+      "commit": "a1d9ebe4abebdb824aa9a397b001de5f9130e7a3",
+      "setup": "grep",
+      "stop": "submitted",
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer"
+      ],
+      "cause": "a tool showed a right answer, but it submitted others",
+      "note": null,
+      "one_combined_search_recall@5": 1.0
+    },
+    {
+      "n": 10,
+      "commit": "8482ce6b8ca9f1110b86bff4c3f998655fdecf8a",
+      "setup": "grep",
+      "stop": "call limit",
+      "tool_calls": [
+        "grep",
+        "grep",
+        "grep",
+        "submit_answer",
+        "get_function",
+        "get_function",
+        "get_function",
+        "get_function"
+      ],
+      "cause": "a submission with invalid JSON was rejected, then it hit the call limit",
+      "note": null,
+      "one_combined_search_recall@5": 0.5
+    }
+  ]
+}

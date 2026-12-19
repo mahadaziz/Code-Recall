@@ -254,3 +254,75 @@ Scored results: of 15 answerable questions, 6 correct, 7 partial, 2 wrong. Where
 **Rejected:** Running on the keys as written, or having Claude mark the answers.
 
 **Would change our mind:** A second person marking the same answers without seeing the first marks, which would show how much the marks depend on who marks.
+
+## Stage 6: Agent (2026-12-19)
+
+Every agent number comes from a file in `evals/results/`, made by `uv run python -m evals.agent flask --run <group> --model <model>`:
+
+- `flask-agent-trial-llama3.1-8b.json`: trial, commit e2add8d, Ollama's own template.
+- `flask-agent-trial-llama3.1-agent-8b.json`: trial, commit 7a4c384. The run before lists sent as text is this file at commit cccc8f1.
+- `flask-agent-sample-llama3.1-agent-8b.json`: the 100-question sample, commit ca7e8b5.
+- `flask-agent-run_twice-llama3.1-agent-8b.json`: the sample's first 30 questions again, commit 8a57d89.
+- `flask-agent-failures-llama3.1-agent-8b.json`: 10 failed sample runs, picked by seed and sorted by cause.
+
+`uv run python -m evals.agent flask --pick` chose all questions by seed 0 at commit 714a01d, before any run: 10 for trials, 100 for the sample, and the sample's first 30 for the repeat. No trial question is in the sample.
+
+Results on the 100-question sample (21 name a changed function), all with the same model, prompt and settings:
+
+| | recall@5 | names a function | doesn't | MRR | mean seconds | mean tool calls | no answer |
+|---|---|---|---|---|---|---|---|
+| Agent with grep | 20.3% | 28.6% | 18.1% | 0.154 | 86.3 | 3.5 | 40 |
+| Agent with search_code | 52.4% | 81.0% | 44.9% | 0.480 | 87.0 | 2.1 | 7 |
+| Agent with both | 51.1% | 77.4% | 44.1% | 0.460 | 111.7 | 2.9 | 10 |
+| One combined search | 67.5% | 91.3% | 61.2% | 0.600 | | | |
+| One BM25 search | 62.1% | 87.3% | 55.4% | 0.546 | | | |
+
+**The agent doesn't beat a single search.** Against one BM25 search, the search_code agent is −9.6 points [−18.0, −1.5] and the agent with both tools is −11.0 [−19.6, −2.4]. Against one combined search they are −15.1 [−22.7, −7.9] and −16.4 [−24.4, −8.5]. Both minus search_code alone is −1.3 [−10.8, +7.8], so adding grep shows no difference. Given search_code instead of grep, the agent gains +32.1 points [+20.6, +43.3]. The sample file has no grep-style single-search row. BM25 is the fairer comparison here. Combined search's fusion setting (k=1) was chosen in stage 3 on Flask questions, these 100 included, so on Flask it has a home advantage, while BM25's settings were fixed in advance.
+
+**What it cost.** One combined search's 95th percentile time is 112.7 ms over all 383 Flask questions (`flask-search.json`). An agent run averaged 86 to 112 s on this laptop's CPU, and the 300 sample runs took 7.9 hours. Mean prompt tokens per run, summed over its replies, were 4,470, 3,082 and 5,221, with 167, 161 and 191 output tokens. Runs ended without an answer 40, 7 and 10 times: mostly by repeating an identical call (35, 7 and 8). The sample had no crashes.
+
+**Repeat run.** The first 30 questions, run again with nothing changed at temperature 0 and seed 0, gave the same answer in 23, 19 and 18 of 30 runs for grep, search_code and both. recall@5 moved by +1.7 [−8.3, +11.7], 0.0 [−10.0, +10.0] and −7.3 [−17.3, 0.0] points. Comparing the two files' per-run rows, a question's recall@5 changed on 3, 4 and 3 of the 30. For grep and search_code the changes went both ways and partly cancelled, while all 3 for both went down. One grep run crashed: a reply passed the 1,024-token limit. The bootstrap intervals in this section only cover which questions were drawn, not this run-to-run wobble, so the real uncertainty is wider. A gap smaller than about 10 points between agent setups shouldn't be believed on this sample.
+
+**Ten failures.** Of the 159 sample runs with recall@5 of 0 (grep 77, search_code 41, both 41), ten were picked by seed 0 and read in their traces by Claude. Causes: repeated an identical call 3, submitted the first plausible match without looking further 2, a tool showed a right answer but it submitted others 2, searched with words from its own instructions 1, a vague question that one search also misses 1, and a rejected submission with invalid JSON followed by the call limit 1. Repeating a call was the most common cause among the ten. Across the whole sample it ended 35 grep runs, 7 search_code runs and 8 runs with both, all with no answer. One combined search found at least one right answer, not always all of them, for 8 of the 10.
+
+The three fixes below came from reading trial runs, on 10 questions kept out of the sample. They fit this model's habits, such as sending a list as text, so another model may trip over different plumbing.
+
+### The agent uses llama3.1:8b with our own chat template
+
+**Choice:** The agent runs `llama3.1-agent:8b`, made with `ollama create llama3.1-agent:8b -f evals/llama3.1-agent.Modelfile`. It is the same weights as `llama3.1:8b` with a template that puts the tool list in the system message on every turn. The template also drops Ollama's "Question: " label and the line that tells the model to format an answer after a tool result.
+
+**Why:** Ollama's template for Llama 3.1 shows the tools only when the last message is the user's. After a tool result, it tells the model to answer the user. From the second turn, then, the model could no longer see the tools. A scratch probe, not recorded, compared Ollama's prompt token counts with and without tools and confirmed the list disappeared after a tool result. With Ollama's template, 0 of 30 trial runs submitted an answer. With ours, 3 of 30 did, then 24 of 30 after the change below.
+
+**Rejected:** Switching to a hosted model after the first trial. The failures came from the template, so it wasn't shown that the model couldn't call tools, and a hosted model costs money. Also rejected: repeating the tool list in our own system prompt. The template would still have told the model to answer after each tool result.
+
+**Would change our mind:** Ollama fixing its template, or a hosted-model run showing the 8B is what holds the agent back (see `docs/later.md`).
+
+### A submitted list may arrive as JSON text
+
+**Choice:** `check_submission` reads `functions` as JSON when it arrives as a string, then checks it like any other list.
+
+**Why:** In the second trial, most of the model's `submit_answer` calls sent the list as JSON inside a string. When told this was wrong, the model sent the identical call again, which ends the run. Only 3 of 30 runs submitted. The strings held valid lists, and with this change the same 10 questions gave 24 of 30.
+
+**Rejected:** Rejecting strings and relying on the error message. The model didn't change its call.
+
+**Would change our mind:** Nothing; a model that sends real lists never reaches this code.
+
+### grep shows the path apart from the line number
+
+**Choice:** grep prints each line as `path (qualified name) line N: code`, not `path:N: code`.
+
+**Why:** In the second and third trials, the model copied text like `flask/cli.py:596` into a submission's path, which can never match a function. The qualified name also tells the model which function a line belongs to. The change came after the trials and before the sample, so the sample measures the new format.
+
+**Rejected:** Removing `:N` from submitted paths in `check_submission`. That repairs the answer after the fact, and makes the checker guess.
+
+**Would change our mind:** The model still mixing paths and line numbers in this format.
+
+### Nothing was changed after the sample
+
+**Choice:** The prompt, tools and model stayed as they were for the sample, and the agent's result is reported as it is.
+
+**Why:** A change made after reading the sample's failures would be tuned on the sample. The repeat run also shows one setup moving by up to 7.3 points on 30 questions with nothing changed, so a small improvement couldn't be told from noise on 100 questions.
+
+**Rejected:** Fixing the causes found in the ten failures, for example by answering a repeated call with a warning instead of ending the run, and then running the sample again.
+
+**Would change our mind:** A fresh sample of Flask questions the agent hasn't run on, picked by seed before the change and big enough to show the difference.
