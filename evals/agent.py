@@ -33,6 +33,10 @@ A run writes:
 - data/traces/<repo>-agent-<group>-<model>/<commit>-<setup>.json: each run's
   whole conversation, for reading failures. Not committed.
 
+--run run_twice runs the first RUN_TWICE questions of the sample a second time
+and compares them with the first run, from <repo>-agent-sample-<model>.json: how
+often each setup gave the same answer, and recall@5 both times.
+
 An interrupted --run can be started again: a run whose trace was made by the same
 code-recall commit, with no uncommitted changes, and the same model is reused.
 """
@@ -236,6 +240,35 @@ def recall_by_question(rows: list[dict], singles: list[dict], name: str) -> list
     return [s[name]["recall@5"] for s in singles]
 
 
+def compare_runs(first: list[dict], second: list[dict]) -> dict:
+    """The same questions run twice, per setup: how many runs gave the same answer,
+    stop and tool calls, and recall@5 both times. Rows are matched by commit and setup;
+    every second-run row needs a first-run row."""
+    first_of = {(r["commit"], r["setup"]): r for r in first}
+    out = {}
+    for setup in SETUPS:
+        pairs = [(first_of[(r["commit"], setup)], r) for r in second if r["setup"] == setup]
+        if not pairs:
+            continue
+        first_recall = [a["recall@5"] for a, _ in pairs]
+        second_recall = [b["recall@5"] for _, b in pairs]
+        difference, low, high = paired_bootstrap(
+            second_recall, first_recall, BOOTSTRAP_RESAMPLES, BOOTSTRAP_SEED
+        )
+        out[setup] = {
+            "runs": len(pairs),
+            "same_answer": sum(a["answer"] == b["answer"] for a, b in pairs),
+            "same_stop": sum(a["stop"] == b["stop"] for a, b in pairs),
+            "same_tool_calls": sum(a["tool_calls"] == b["tool_calls"] for a, b in pairs),
+            "first_recall@5": mean(first_recall),
+            "second_recall@5": mean(second_recall),
+            "second_minus_first": difference,
+            "interval_low": low,
+            "interval_high": high,
+        }
+    return out
+
+
 async def run_group(target: Target, group: str, model: str, command: str) -> None:
     picked = json.loads((TESTSETS / f"{target.name}-agent.json").read_text(encoding="utf-8"))
     by_commit = {q["commit"]: q for q in load_questions(target)}
@@ -261,6 +294,16 @@ async def run_group(target: Target, group: str, model: str, command: str) -> Non
         "single_search_file": search_file.relative_to(ROOT).as_posix(),
         "single_search_code_recall_commit": search_results["code_recall_commit"],
     }
+    first = None
+    if group == "run_twice":
+        first_file = RESULTS / f"{target.name}-agent-sample-{model.replace(':', '-')}.json"
+        if not first_file.exists():
+            sys.exit(f"{first_file} is missing. Run --run sample --model {model} first.")
+        first = json.loads(first_file.read_text(encoding="utf-8"))
+        if first["answer_model_digest"] != meta["answer_model_digest"]:
+            sys.exit(f"{first_file} was made with a different build of {model}.")
+        meta["first_run_file"] = first_file.relative_to(ROOT).as_posix()
+        meta["first_run_code_recall_commit"] = first["code_recall_commit"]
 
     conn = read_only_connection()
     embedder = embed.load_model()
@@ -342,16 +385,15 @@ async def run_group(target: Target, group: str, model: str, command: str) -> Non
                 "interval_high": high,
             }
 
-    write_json(
-        RESULTS / f"{name}.json",
-        {
-            **meta,
-            "summary": summary,
-            "single_search": single,
-            "comparisons": comparisons,
-            "per_run": rows,
-        },
-    )
+    results = {
+        **meta,
+        "summary": summary,
+        "single_search": single,
+        "comparisons": comparisons,
+    }
+    if first:
+        results["repeat"] = compare_runs(first["per_run"], rows)
+    write_json(RESULTS / f"{name}.json", results | {"per_run": rows})
     print(
         f"\n{'':8} {'questions':18} {'n':>4} {'recall@5':>9} {'MRR':>6} {'calls':>6} {'mean s':>7}"
     )
@@ -372,6 +414,16 @@ async def run_group(target: Target, group: str, model: str, command: str) -> Non
         for pair, c in by_pair.items():
             print(
                 f"{pair:18} {label:18} {c['recall@5_difference'] * 100:+6.1f} points"
+                f"  [{c['interval_low'] * 100:+.1f}, {c['interval_high'] * 100:+.1f}]"
+            )
+    if first:
+        print("\nSecond run against the first, on the same questions")
+        for setup, c in results["repeat"].items():
+            print(
+                f"{setup:8} same answer {c['same_answer']}/{c['runs']}"
+                f"  same stop {c['same_stop']}/{c['runs']}"
+                f"  recall@5 {c['first_recall@5']:.1%} then {c['second_recall@5']:.1%}"
+                f"  difference {c['second_minus_first'] * 100:+.1f} points"
                 f"  [{c['interval_low'] * 100:+.1f}, {c['interval_high'] * 100:+.1f}]"
             )
 
