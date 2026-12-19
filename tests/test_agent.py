@@ -2,6 +2,7 @@
 neither Ollama nor the MCP server."""
 
 import copy
+import json
 
 import anyio
 import pytest
@@ -333,11 +334,28 @@ def test_check_submission_accepts_an_empty_answer():
     assert check_submission({"functions": []}) == []
 
 
+def test_check_submission_reads_a_list_sent_as_json_text():
+    as_text = {"functions": json.dumps(submit(SAVE, OPEN).arguments["functions"])}
+    assert check_submission(as_text) == check_submission(submit(SAVE, OPEN).arguments)
+    assert check_submission({"functions": "[]"}) == []
+
+
+def test_a_list_sent_as_text_is_submitted():
+    as_text = ToolCall(SUBMIT, {"functions": json.dumps(submit(SAVE).arguments["functions"])})
+
+    result = run(FakeModel(says(as_text)))
+
+    assert result.stop == "submitted"
+    assert result.answer == [Pick(*SAVE, "it saves")]
+
+
 @pytest.mark.parametrize(
     "arguments, message",
     [
         ({}, '"functions" must be a list'),
-        ({"functions": '[{"path": "a.py"}]'}, '"functions" must be a list'),
+        ({"functions": "save_session"}, '"functions" must be a list'),
+        ({"functions": '{"path": "a.py"}'}, '"functions" must be a list'),
+        ({"functions": '[{"path": "a.py"}]'}, "function 1 needs a non-empty name"),
         ({"functions": [{"path": "a.py", "name": "f", "reason": "r"}] * 6}, "at most 5"),
         ({"functions": ["a.py::f"]}, "function 1 must be an object"),
         ({"functions": [{"path": "a.py", "name": "f"}]}, "function 1 needs a non-empty reason"),

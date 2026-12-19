@@ -15,6 +15,7 @@ it repeats an identical call, or when it replies without calling a tool. Only a
 submitted answer counts; every other stop leaves the run without an answer.
 """
 
+import json
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
@@ -140,8 +141,17 @@ def check_submission(arguments: dict) -> list[Pick]:
 
     Raises BadSubmission if it doesn't. The message is written for the model, which
     can then try again.
+
+    The list may also come as JSON written in a string, which is how llama3.1:8b
+    sent 50 of its 53 submissions in the second trial. It is read as JSON first,
+    then checked like any other list.
     """
     functions = arguments.get("functions")
+    if isinstance(functions, str):
+        try:
+            functions = json.loads(functions)
+        except json.JSONDecodeError:
+            pass  # Not JSON: rejected below, like any other text.
     if not isinstance(functions, list):
         raise BadSubmission(
             'Not submitted: "functions" must be a list of objects, each with path, name and reason.'
