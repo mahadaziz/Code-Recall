@@ -1,0 +1,19 @@
+{
+  "command": "uv run python -m evals.build scrapy",
+  "date": "2026-12-19T22:11:41+00:00",
+  "code_recall_commit": "357d55e93e3d7abbfcc90bf25ca352ae3a20c555",
+  "code_recall_uncommitted_changes": true,
+  "target_repo": "https://github.com/scrapy/scrapy",
+  "target_commit": "585bfeca02fe6a089d431439958ff8b7c7ac610c",
+  "model_revision": null,
+  "commits_left_after_each_rule": {
+    "non-merge commits with a parent": 9668,
+    "dated 2015-01-01 or later": 5754,
+    "author isn't a bot": 5747,
+    "touches 1 to 3 source files": 2483,
+    "subject has at least 4 words": 2016,
+    "subject has no skipped words": 1682,
+    "touched files parse as Python 3, before and after": 1678,
+    "changed or removed 1 to 5 existing functions": 1398
+  }
+}
