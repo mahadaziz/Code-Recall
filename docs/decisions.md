@@ -456,3 +456,27 @@ Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, pr
 **Rejected:** A clean virtual machine or a second computer, which would also test the downloads. Not done in this stage.
 
 **Would change our mind:** Someone following the README on another machine and getting stuck at a step.
+
+## Stage 8: Did the embedding model learn Scrapy's history? (2026-12-20)
+
+### The cutoff and the minimum, fixed before counting
+
+**Choice:** A Scrapy question is "after" if its commit's committer date is later than 2024-11-03 19:47:27 UTC, when CodeRankEmbed's weights were first uploaded to Hugging Face. The split goes ahead only if at least 100 questions are after. This entry was committed before the questions were counted and before any split score was computed. Mahad agreed both numbers.
+
+**Where the dates come from:**
+- **2024-11-03 19:47:27 UTC.** Commit `236e7f021aa50ab68f37233f9dcfd54456056b79` of `nomic-ai/CodeRankEmbed`, "Upload folder using huggingface_hub", in `https://huggingface.co/api/models/nomic-ai/CodeRankEmbed/commits/main`. `https://huggingface.co/api/models/nomic-ai/CodeRankEmbed/tree/<revision>` gives `model.safetensors` the same SHA-256, `827529bcd58aef0d9082e66eeff7e7d53a02f62bd005f841a26b3d3e2fb17ebe` (546,938,168 bytes), at that commit and at the pinned revision, and the file the code loads from the local cache has the same hash. Weights that existed then can't have learned anything later.
+- **2025-06-24 01:59:48 UTC.** The pinned revision `3c4b60807d71f79b43f3c4363786d9493691f8b1` itself, "add citation". Commits after the upload changed the README, the license and `config.json`, not the weights. It is a hard bound too, but almost 8 months later.
+- **No documented training cutoff.** The model card and the paper (arXiv 2412.01007, section 4.1.1) say the model was fine-tuned on CoRNStack, built from `bigcode/the-stack-v2-dedup`, starting from `Snowflake/snowflake-arctic-embed-m-long`. The Stack v2 uses the 2023-09-06 version of the Software Heritage graph dataset (StarCoder2 paper, arXiv 2402.19173, "Extracting repositories"). It holds files, not commit messages. The base model was uploaded on 2024-04-12 (`https://huggingface.co/api/models/Snowflake/snowflake-arctic-embed-m-long`); its web training data has no stated date.
+
+**Why the weights date:** It is as certain as the revision date and lets more questions count as after. A documented date would let in more still, but it relies on the documentation naming every source, and the base model's data has no date. The committer date changes whenever a commit is rewritten, so a commit dated after the cutoff didn't exist before it. A commit written before the cutoff but merged after counts as before, so any doubt keeps a question out of the after group.
+
+**Why 100:** Flask's per-question differences in recall@5, vector minus BM25, have a standard deviation of 0.485 (from `flask-search.json`). Scrapy's published interval, +7.3 [+4.6, +9.9] over 1,398 questions, implies about 0.5. With 100 questions the 95% interval is about ±10 points. The two cases to tell apart are Scrapy overall, +7.3, and Flask, −11.5, about 19 points apart, which ±10 can just separate. At 100, a true +7.3 would likely still come out with an interval that includes zero. A fall toward Flask's −11.5 is what the split can show.
+
+**Also fixed now:**
+- One split only. The 2023-09-06 date is reported, not used to split again.
+- On each part: vector − BM25 and combined − BM25 recall@5, with `paired_bootstrap` from `evals/metrics.py`, 10,000 resamples, seed 0, over `per_question` in `evals/results/scrapy-search.json` as it is.
+- How to read it: an after interval for vector − BM25 above zero means memory of commit messages can't explain vector search's win. One below zero fits memory, but doesn't prove it, because later commits differ in other ways: Scrapy has more functions at later commits, which the stage 7 entry guessed may hurt BM25. One that includes zero settles nothing.
+
+**Rejected:** Splitting at the revision date, which has fewer after questions for the same certainty. Splitting at 2023-09-06, which isn't a hard bound. Choosing the minimum after counting.
+
+**Would change our mind:** Nothing, once the count is known. Before that, finding that the weights at the pinned revision differ from the 2024-11-03 upload.
