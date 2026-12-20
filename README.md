@@ -81,7 +81,7 @@ A question is a real commit message, and the right answers are the functions tha
 
 - **Grep-style is a single search.** The agent test covers searching several times, but only with this project's own small agent and one 8B model, so it doesn't show that code-recall beats any coding assistant.
 - **Commit messages stand in for real questions, and some are vague.** In a hand-marked sample of 50 Flask questions, 11 (22%) couldn't fairly be answered from the subject alone. They stay in the test. A few commits that only change docstrings also get past the skip-word list.
-- **The embedding model may have seen both repos in training.** Both are popular public projects.
+- **The embedding model may have seen both repos in training.** Both are popular public projects. Seeing the code isn't a leak by itself, since that code is what gets searched; remembering which functions a commit message changed would be. On the 356 Scrapy questions committed after CodeRankEmbed's weights were first uploaded (2024-11-03), vector search still beats BM25 on recall@5 by +6.4 points [+1.5, +11.3], against +7.6 [+4.5, +10.7] on the 1,042 before, so memory can't explain its win. On the 59 later questions that name a function its lead is only +1.5 [−6.8, +10.2], so a little help from memory on older questions isn't ruled out. Flask wasn't checked. See [evals/results/scrapy-date-split.json](evals/results/scrapy-date-split.json) and stage 8 in [docs/decisions.md](docs/decisions.md).
 - **Settings were chosen on Flask.** Combined search's fusion setting was the best of six tried on Flask's questions, so Flask's numbers flatter it a little. Scrapy is the check.
 - **Python only:** functions and methods, parsed with Python's own `ast`. Times come from one laptop CPU.
 
@@ -112,6 +112,7 @@ With Postgres running:
 ```bash
 uv run python -m evals.run flask     # one-search results for Flask; clones Flask into data/, about an hour the first time
 uv run python -m evals.run scrapy    # the same for Scrapy, about 3 hours
+uv run python -m evals.leak          # splits Scrapy's results file at the embedding model's cutoff, in seconds
 ```
 
 Each command rewrites its file in `evals/results/`, so `git diff evals/results/` shows any difference. Search scores should match exactly; times will differ.
