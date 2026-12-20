@@ -116,6 +116,13 @@ A question is a real commit message. The right answer is the set of functions th
 **7. Final score and release.** Freeze the settings in a commit, then run Scrapy once: search methods on every question (about 1,390), agent setups on a fixed sample of 100. Write the README: what it is, a results table for both repos, how the test works, limits, setup in under 5 commands. Add GitHub Actions for lint and unit tests, with no model download.
 *Done when:* a fresh clone works by following the README alone.
 
+### Version 2
+
+Each version-2 stage takes one idea from `docs/later.md`. Unless a stage says otherwise, it changes no search code or settings and leaves version 1's results files alone, so the numbers from `frozen-v1` stay as they are. Scrapy's results may be re-read for analysis, never used to tune.
+
+**8. Did the embedding model learn Scrapy's history?** Seeing Scrapy's code in training isn't a leak, since that code is what gets searched. A leak would be the model linking commit messages to the functions they changed. Find a cutoff: the date the pinned CodeRankEmbed revision (`3c4b60807d71f79b43f3c4363786d9493691f8b1`) was published on Hugging Face is a hard upper bound on its training data. Also look for a documented cutoff, and cite where each date comes from. Before any score is split, fix the cutoff and a minimum number of "after" questions, and commit both. Then count Scrapy questions whose committer date, read with `git cat-file` from `data/scrapy.git`, is after the cutoff. If there are fewer than the minimum, report that and stop. Otherwise split `per_question` in `evals/results/scrapy-search.json` into before and after, and on each part compare vector against BM25 recall@5 with the paired bootstrap in `evals/metrics.py` (10,000 resamples, seed 0). Show combined against BM25 too. Analysis only: it tunes nothing.
+*Done when:* the cutoff, its sources and the minimum were committed before any split score was computed; a new file in `evals/results/` records the counts and, if there were enough, each part's recall@5 for vector, BM25 and combined with the paired differences and their intervals, with provenance as `provenance()` in `evals/build.py` records it; and `docs/decisions.md` reports the result as it is, whichever way it falls.
+
 ## Limits the README must state
 
 - The grep-style baseline is one search. The agent test covers repeated searching, but only with our own small agent and one model, so it doesn't show we beat any coding assistant.
@@ -169,5 +176,6 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 5. Cited answers
 - [x] 6. Agent
 - [x] 7. Final score and release
+- [ ] 8. Did the embedding model learn Scrapy's history? (version 2)
 
-**Current stage:** none. All seven stages are done. Settings were frozen in the commit tagged `frozen-v1`, and Scrapy's results are final. Ideas not built are in `docs/later.md`.
+**Current stage:** 8. Version 1 is done: settings were frozen in the commit tagged `frozen-v1`, and Scrapy's results are final. Ideas not built are in `docs/later.md`.
