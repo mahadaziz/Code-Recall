@@ -36,6 +36,7 @@ class TinyRepo:
         files: dict[str, str | None],
         author: str = "Dev",
         date: str = "2020-01-01T12:00:00+00:00",
+        committer_email: str = "dev@example.com",
     ) -> str:
         """Write files (None deletes one), commit them and return the new hash.
 
@@ -56,7 +57,7 @@ class TinyRepo:
             "GIT_AUTHOR_EMAIL": "dev@example.com",
             "GIT_AUTHOR_DATE": "2001-01-01T00:00:00+00:00",
             "GIT_COMMITTER_NAME": author,
-            "GIT_COMMITTER_EMAIL": "dev@example.com",
+            "GIT_COMMITTER_EMAIL": committer_email,
             "GIT_COMMITTER_DATE": date,
         }
         self.git("commit", "-q", "--allow-empty", "-m", message, env=env)
