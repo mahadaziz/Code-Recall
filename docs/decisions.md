@@ -468,7 +468,7 @@ Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, pr
 - **2025-06-24 01:59:48 UTC.** The pinned revision `3c4b60807d71f79b43f3c4363786d9493691f8b1` itself, "add citation". Commits after the upload changed the README, the license and `config.json`, not the weights. It is a hard bound too, but almost 8 months later.
 - **No documented training cutoff.** The model card and the paper (arXiv 2412.01007, section 4.1.1) say the model was fine-tuned on CoRNStack, built from `bigcode/the-stack-v2-dedup`, starting from `Snowflake/snowflake-arctic-embed-m-long`. The Stack v2 uses the 2023-09-06 version of the Software Heritage graph dataset (StarCoder2 paper, arXiv 2402.19173, "Extracting repositories"). It holds files, not commit messages. The base model was uploaded on 2024-04-12 (`https://huggingface.co/api/models/Snowflake/snowflake-arctic-embed-m-long`); its web training data has no stated date.
 
-**Why the weights date:** It is as certain as the revision date and lets more questions count as after. A documented date would let in more still, but it relies on the documentation naming every source, and the base model's data has no date. The committer date changes whenever a commit is rewritten, so a commit dated after the cutoff didn't exist before it. A commit written before the cutoff but merged after counts as before, so any doubt keeps a question out of the after group.
+**Why the weights date:** It is as certain as the revision date and lets more questions count as after. A documented date would let in more still, but it relies on the documentation naming every source, and the base model's data has no date. The committer date changes whenever a commit is rewritten, so a commit object dated after the cutoff was made after it. That doesn't make the work new. A pull request merged with a merge commit keeps its commits' own dates, so work written before the cutoff counts as before. GitHub's squash merge gives the commit new author and committer dates, so a pull request opened before the cutoff can become a question dated after it. *Corrected after the result was in:* this entry first said that any doubt keeps a question out of the after group. That holds for merge commits but not for squash merges; see the corrected split below.
 
 **Why 100:** Flask's per-question differences in recall@5, vector minus BM25, have a standard deviation of 0.485 (from `flask-search.json`). Scrapy's published interval, +7.3 [+4.6, +9.9] over 1,398 questions, implies about 0.5. With 100 questions the 95% interval is about ±10 points. The two cases to tell apart are Scrapy overall, +7.3, and Flask, −11.5, about 19 points apart, which ±10 can just separate. At 100, a true +7.3 would likely still come out with an interval that includes zero. A fall toward Flask's −11.5 is what the split can show.
 
@@ -500,7 +500,7 @@ Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, pr
 | Combined − BM25, names a function | +13.0 [+7.9, +18.4] | +6.0 [−0.2, +13.1] |
 | Combined − BM25, doesn't | +11.6 [+9.3, +13.9] | +9.2 [+5.2, +13.2] |
 
-**What it means, by the reading fixed beforehand:** On questions committed after the model's weights existed, vector search beats BM25 by +6.4 points, with an interval above zero. Memory of commit messages can't explain vector search's win on Scrapy. With 356 questions instead of the minimum 100, the after interval is about ±5 points, not ±10.
+**What it means, by the reading fixed beforehand:** On questions committed after the model's weights existed, vector search beats BM25 by +6.4 points, with an interval above zero. Memory of commit messages can't explain vector search's win on Scrapy. With 356 questions instead of the minimum 100, the after interval is about ±5 points, not ±10. Five of the 356 came from pull requests opened before the cutoff, so the model could in principle have seen them. The corrected split below leaves them out and gets +6.2 [+1.4, +11.1].
 
 **What doesn't favour us:**
 - On questions that name a function, vector's lead over BM25 is +12.1 before the cutoff and +1.5 after, an interval that includes zero, on 59 questions.
@@ -511,3 +511,30 @@ Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, pr
 **What it doesn't show:** The model may have seen Scrapy's code before the cutoff, and the functions searched for later questions may include code that existed then. By this test's definition that isn't a leak, since that code is what gets searched. Why vector search beats BM25 on Scrapy but loses on Flask stays open.
 
 **Would change our mind:** A grouped bootstrap (see `docs/later.md`) that widens the after interval for vector − BM25 to include zero. Evidence that the weights at the pinned revision aren't the 2024-11-03 upload.
+
+### A corrected split, chosen after seeing the scores
+
+**Choice:** A second split is reported next to the fixed one. In it, a question counts as after only if it was committed and authored after the cutoff, and isn't a GitHub squash merge of a pull request opened by the cutoff. The other questions count as before, because their work may have been public by then. The fixed split stays the headline. Mahad chose this after the problem below was found, which was after the fixed split's scores had been seen.
+
+**Why:** GitHub's squash merge gives the commit new dates, the author date included. All 442 squash-merged questions have an author date within a minute of their committer date (computed from the file's per-question dates). So neither date shows when a pull request was opened, but its number does: issues and pull requests share one numbering, handed out in order. GitHub's search API, queried on 2026-12-20, gives #6524, a pull request opened 2024-11-02 20:02 UTC, as the last issue or pull request opened before the cutoff, and #6525, an issue opened 2024-11-04, as the first after it. Of the 356 after questions, 0 were authored on or before the cutoff and 329 are squash merges. 5 of those came from pull requests opened before the cutoff, numbered #2746, #3426, #4731, #6151 and #6164.
+
+**Result:** From `uv run python -m evals.leak`, in `evals/results/scrapy-date-split.json` under `corrected`. The 5 questions move from after to before, giving 1,047 before and 351 after. All 5 are questions that don't name a function.
+
+| Difference in recall@5, 95% interval | Fixed, after (356) | Corrected, after (351) |
+|---|---|---|
+| Vector − BM25, all | +6.4 [+1.5, +11.3] | +6.2 [+1.4, +11.1] |
+| Vector − BM25, names a function (59) | +1.5 [−6.8, +10.2] | +1.5 [−6.8, +10.2] |
+| Vector − BM25, doesn't | +7.4 [+1.7, +12.9] | +7.1 [+1.4, +12.9] |
+| Combined − BM25, all | +8.7 [+5.2, +12.2] | +8.5 [+5.0, +12.1] |
+| Combined − BM25, names a function (59) | +6.0 [−0.2, +13.1] | +6.0 [−0.2, +13.1] |
+| Combined − BM25, doesn't | +9.2 [+5.2, +13.2] | +9.0 [+4.9, +13.2] |
+
+On the corrected before part, vector − BM25 is +7.6 [+4.6, +10.7] and combined − BM25 is +11.8 [+9.7, +13.9].
+
+**What it means:** The conclusion holds. On questions whose work can't have been public before the weights existed, vector search beats BM25 by +6.2 points, with an interval above zero. Because the rule was chosen after the scores were seen, this is a check on the fixed result, not a new test.
+
+**Not checked:** Work can be public before its pull request is opened, for example on a contributor's fork.
+
+**Rejected:** Dropping the 5 questions rather than moving them to before: before means "may have been public", which fits them. Replacing the fixed split with the corrected one, which would hide that the rule changed after the scores were seen. Looking up each pull request's opening date, when two searches for the numbering boundary give the same answer.
+
+**Would change our mind:** Evidence that GitHub's numbering isn't in the order of opening, or that many after questions were public on forks before their pull requests were opened.
