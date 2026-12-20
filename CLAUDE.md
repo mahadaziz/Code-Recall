@@ -176,6 +176,6 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 5. Cited answers
 - [x] 6. Agent
 - [x] 7. Final score and release
-- [ ] 8. Did the embedding model learn Scrapy's history? (version 2)
+- [x] 8. Did the embedding model learn Scrapy's history? (version 2)
 
-**Current stage:** 8. Version 1 is done: settings were frozen in the commit tagged `frozen-v1`, and Scrapy's results are final. Ideas not built are in `docs/later.md`.
+**Current stage:** none. Stage 8 is done. Version 1 is done: settings were frozen in the commit tagged `frozen-v1`, and Scrapy's results are final. Ideas not built are in `docs/later.md`.

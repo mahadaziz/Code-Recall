@@ -480,3 +480,34 @@ Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, pr
 **Rejected:** Splitting at the revision date, which has fewer after questions for the same certainty. Splitting at 2023-09-06, which isn't a hard bound. Choosing the minimum after counting.
 
 **Would change our mind:** Nothing, once the count is known. Before that, finding that the weights at the pinned revision differ from the 2024-11-03 upload.
+
+### Vector search still beats BM25 on questions the model can't have seen
+
+**Result:** 356 of Scrapy's 1,398 questions were committed after the cutoff, from 2024-11-05 to 2026-12-16; 1,042 were before. Committer times were read from the commit objects with `git cat-file`, and `git log`'s committer dates agree on every question. From `uv run python -m evals.leak`, in `evals/results/scrapy-date-split.json`:
+
+| Recall@5 | Before, 1,042 | After, 356 |
+|---|---|---|
+| BM25 | 41.5% | 37.3% |
+| Vector | 49.0% | 43.7% |
+| Combined | 53.3% | 46.0% |
+
+| Difference in recall@5, 95% interval | Before | After |
+|---|---|---|
+| Vector − BM25, all | +7.6 [+4.5, +10.7] | +6.4 [+1.5, +11.3] |
+| Vector − BM25, names a function (151 / 59) | +12.1 [+6.3, +18.2] | +1.5 [−6.8, +10.2] |
+| Vector − BM25, doesn't (891 / 297) | +6.8 [+3.2, +10.3] | +7.4 [+1.7, +12.9] |
+| Combined − BM25, all | +11.8 [+9.7, +13.9] | +8.7 [+5.2, +12.2] |
+| Combined − BM25, names a function | +13.0 [+7.9, +18.4] | +6.0 [−0.2, +13.1] |
+| Combined − BM25, doesn't | +11.6 [+9.3, +13.9] | +9.2 [+5.2, +13.2] |
+
+**What it means, by the reading fixed beforehand:** On questions committed after the model's weights existed, vector search beats BM25 by +6.4 points, with an interval above zero. Memory of commit messages can't explain vector search's win on Scrapy. With 356 questions instead of the minimum 100, the after interval is about ±5 points, not ±10.
+
+**What doesn't favour us:**
+- On questions that name a function, vector's lead over BM25 is +12.1 before the cutoff and +1.5 after, an interval that includes zero, on 59 questions.
+- Combined's lead over BM25 is smaller after the cutoff in all three rows.
+- Neither was the test fixed beforehand, and no interval was computed for before minus after, so this doesn't show that the parts differ. It doesn't rule out memory helping a little on the earlier questions either, above all those that name a function.
+- Every method, BM25 included, scores lower after the cutoff than before.
+
+**What it doesn't show:** The model may have seen Scrapy's code before the cutoff, and the functions searched for later questions may include code that existed then. By this test's definition that isn't a leak, since that code is what gets searched. Why vector search beats BM25 on Scrapy but loses on Flask stays open.
+
+**Would change our mind:** A grouped bootstrap (see `docs/later.md`) that widens the after interval for vector − BM25 to include zero. Evidence that the weights at the pinned revision aren't the 2024-11-03 upload.
