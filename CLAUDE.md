@@ -168,6 +168,6 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 4. MCP server
 - [x] 5. Cited answers
 - [x] 6. Agent
-- [ ] 7. Final score and release
+- [x] 7. Final score and release
 
-**Current stage:** 7, in progress. Settings were frozen in the commit tagged `frozen-v1`; the Scrapy search and agent results are recorded (`docs/decisions.md`, stage 7). README and CI are written. **Next action:** check that a fresh clone works by following the README alone, then the stage review.
+**Current stage:** none. All seven stages are done. Settings were frozen in the commit tagged `frozen-v1`, and Scrapy's results are final. Ideas not built are in `docs/later.md`.

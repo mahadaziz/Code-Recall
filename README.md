@@ -87,7 +87,7 @@ A question is a real commit message, and the right answers are the functions tha
 
 ## Setup
 
-You need git, [Docker](https://docs.docker.com/get-docker/) and [uv](https://docs.astral.sh/uv/). The first run downloads the Python packages (a few GB, mostly PyTorch) and the embedding model (about 0.5 GB). Write paths in full.
+You need git, [Docker](https://docs.docker.com/get-docker/) and [uv](https://docs.astral.sh/uv/). The first run downloads the Python packages and the embedding model (about 0.5 GB). The packages take 1.1 GB once installed on Windows. On Linux the download is over 3 GB, most of it NVIDIA libraries that come with PyTorch and go unused, because code-recall runs on the CPU. Write paths in full.
 
 ```bash
 git clone https://github.com/mahadaziz/Code-Recall.git code-recall && cd code-recall

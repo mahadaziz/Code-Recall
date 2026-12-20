@@ -434,3 +434,25 @@ Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, pr
 **Rejected:** Skipping database tests on CI too, or downloading the model in CI.
 
 **Would change our mind:** A smaller embedding model that a test could download quickly, or CI caching the model.
+
+### The README was checked on a fresh clone, with an empty database
+
+**Choice:** On 2026-12-20, the README was followed on a new clone from GitHub at commit 9a6ae16, in an empty folder with a new database volume, rather than in the working copy.
+
+**Why:** The working copy has an index, a virtual environment and files git ignores, any of which could hide a missing step. The working copy's database was stopped during the check, so the new one held only what the README's commands put in it.
+
+**What was run, in order:**
+1. `git clone`, then `docker compose up -d`, which made a new container and volume.
+2. `uv run code-recall index` on a separate Flask clone at the pinned commit, with `--include src/flask/`: 359 functions in 5 min 5 s, including creating the virtual environment.
+3. `claude mcp add` in the Flask clone. `claude mcp list` showed the server connected, and it was removed afterwards. A script that starts the server with the same command over stdio connected after 13.7 s; `search_code` put `SecureCookieSessionInterface.save_session` in the top 3, and `get_function` returned the top hit's source.
+4. `code-recall ask` gave a cited answer in 1 min 36 s.
+5. `CI=true uv run pytest`: 154 passed.
+6. `uv run python -m evals.run flask` took 64 minutes. On all 383 questions and all 11 methods in the file, recall@5 and reciprocal rank equal the committed `flask-search.json`'s. `git diff evals/results/` showed only the date, the commit, the number of functions embedded, and times.
+
+**Not checked:** This laptop's caches were warm. uv's packages, the embedding model and Ollama's model were already downloaded, so the first-run downloads the README describes weren't tested, and step 2's time leaves them out. Scrapy's search run and the agent run weren't repeated from the fresh clone. The clone used Mahad's GitHub login, because the repo is private. Separately, Claude Code once failed to connect to the working copy's server within its default 30 s, while the fresh clone's database was running in its place on the same port; the cause wasn't found. With the database back up, the same command connected after 18.8 s. The README's `MCP_TIMEOUT` note covers a slow start.
+
+**Fixed after the check:** The README said the packages take "a few GB, mostly PyTorch". The fresh clone's environment is 1.1 GB on Windows, 576 MB of it PyTorch. On Linux, CI's log shows at least 3,127 MiB downloaded, 2,465 MiB of it NVIDIA libraries and `triton` that code-recall never uses, because `embed.py` runs the model on the CPU. The README now says so, and `docs/later.md` has the fix.
+
+**Rejected:** A clean virtual machine or a second computer, which would also test the downloads. Not done in this stage.
+
+**Would change our mind:** Someone following the README on another machine and getting stuck at a step.
