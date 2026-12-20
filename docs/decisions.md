@@ -360,3 +360,77 @@ The three fixes below came from reading trial runs, on 10 questions kept out of 
 5. Pick the agent's questions with seed 0 and run the 100-question sample once. No trial and no second run on Scrapy.
 
 **Would change our mind:** Nothing, for version 1. A bug that makes a Scrapy score wrong, rather than low, gets fixed and rerun once, and both results are reported.
+
+### Scrapy search results, as they are
+
+Numbers come from `evals/results/scrapy-search.json`, produced by `uv run python -m evals.run scrapy` from commit 61a8c43, whose code is the code tagged `frozen-v1`. The Flask numbers next to them come from `evals/results/flask-search.json`, rerun with the same command from 58dc6c8 (the tag itself). That rerun gave the same recall@5 and reciprocal rank as stage 3 on every method and question; only times differ.
+
+The Scrapy test set has 1,398 questions (210 name a changed function), against the prototype's "about 1,390". Only 4 commits were dropped because a touched file doesn't parse as Python 3, so the worry in stage 1's entry on unparseable files didn't come true. A Scrapy question has 1,497 functions to choose from on average, against Flask's 318.
+
+| recall@5 | Flask, all | names a function | doesn't | Scrapy, all | names a function | doesn't |
+|---|---|---|---|---|---|---|
+| Random | 2.0% | 2.9% | 1.7% | 0.3% | 0.5% | 0.2% |
+| Grep-style | 49.9% | 58.4% | 47.7% | 27.5% | 39.7% | 25.4% |
+| BM25 | 63.2% | 88.9% | 56.4% | 40.4% | 72.5% | 34.7% |
+| Vector | 51.7% | 90.9% | 41.3% | 47.7% | 81.6% | 41.7% |
+| Combined | 64.9% | 92.2% | 57.7% | 51.4% | 83.5% | 45.7% |
+
+| Difference in recall@5, 95% interval | Flask, all | Scrapy, all |
+|---|---|---|
+| Combined − BM25 | +1.7 [−1.2, +4.6] | +11.0 [+9.1, +12.8] |
+| Vector − BM25 | −11.5 [−16.5, −6.7] | +7.3 [+4.6, +9.9] |
+| Combined − vector | +13.2 [+9.5, +16.9] | +3.7 [+1.9, +5.6] |
+| BM25 − grep-style | +13.2 [+8.5, +18.0] | +12.9 [+10.6, +15.2] |
+
+- **Combined search beats BM25 on Scrapy,** with an interval above zero on all three rows. Stage 3 couldn't show this on Flask.
+- **Vector search alone beats BM25 on Scrapy,** after losing to it by 11.5 points on Flask. This test can't say why. Two guesses, not checked: with almost five times as many functions per question, shared words single out the right function less often; or the embedding model saw Scrapy's code in training.
+- **Every method scores lower on Scrapy.** With almost five times as many functions, even random falls from 2.0% to 0.3%.
+- **k=1 was also the best of the six fusion settings on Scrapy** (51.4%, down to 46.9% at k=60). It was chosen on Flask and wasn't changed.
+- **MRR** on Scrapy: BM25 0.371, vector 0.437, combined 0.455.
+- **Search time,** 95th percentile on all questions: BM25 13.7 ms, vector 154.1 ms, combined 253.4 ms. Combined's median, computed from the file's per-question times, is 128.6 ms. Its 95th percentile is well above BM25's plus vector's on the same question (187.8 ms, the "combined k=1" row), because 84 of the 1,398 searches (counted the same way) had pauses of more than 50 ms that the separate timings don't have. Flask shows no such gap (133.2 against 134.5 ms). A guess, not checked: Python's garbage collector, in an eval process that holds every parsed file of Scrapy's history. The server holds one commit.
+
+### Exact vector search stays, but its database part grew
+
+**Choice:** Keep exact vector search. Stage 3 asked to check the database part on Scrapy, timed without embedding the question.
+
+**Why:** Its 95th percentile is 54.9 ms on Scrapy against 16.8 ms on Flask, about a third of vector search's 154.1 ms; embedding the question is still the larger part. An approximate index covers every commit's vectors while each search wants one commit's, and filtering after an approximate search can drop results.
+
+**Rejected:** An HNSW or IVFFlat index. Not tried; the settings were frozen.
+
+**Would change our mind:** A repo with many thousands of functions per commit, or `EXPLAIN ANALYZE` showing the time is spent comparing vectors rather than joining the tables (see `docs/later.md`).
+
+### Scrapy agent results, as they are
+
+Numbers come from `evals/results/scrapy-agent-sample-llama3.1-agent-8b.json`, produced by `uv run python -m evals.agent scrapy --run sample --model llama3.1-agent:8b` from commit e505368, whose code is the frozen code. `uv run python -m evals.agent scrapy --pick` chose the questions with seed 0 in the same commit, before any run. Only the 100-question sample was run, once; 24 of its questions name a changed function.
+
+| | recall@5 | names a function | doesn't | MRR | mean seconds | p95 seconds | mean tool calls | no answer |
+|---|---|---|---|---|---|---|---|---|
+| Agent with grep | 8.7% | 20.8% | 4.8% | 0.095 | 95.8 | 187.1 | 3.9 | 42 |
+| Agent with search_code | 41.2% | 80.9% | 28.7% | 0.462 | 110.7 | 143.9 | 2.2 | 6 |
+| Agent with both | 45.5% | 73.6% | 36.6% | 0.505 | 167.2 | 164.4 | 2.8 | 5 |
+| One combined search | 52.7% | 74.7% | 45.7% | 0.514 | | | | |
+| One BM25 search | 41.9% | 68.8% | 33.4% | 0.404 | | | | |
+
+**The agent doesn't beat a single search on Scrapy either.** Against one combined search, the search_code agent is −11.4 points [−18.6, −4.7] and the agent with both tools is −7.2 [−14.0, −0.6]. Against one BM25 search they are −0.7 [−9.5, +8.0] and +3.6 [−5.0, +12.0]: a tie, where on Flask both lost to BM25. On Scrapy, combined search's fusion setting has no home advantage, so it is the fairer comparison here. Both minus search_code alone is +4.3 [−2.3, +11.0]. Given search_code instead of grep, the agent gains +32.6 [+23.2, +42.2], close to Flask's +32.1. On the 24 questions that name a function, the search_code agent is +6.2 [−6.2, +20.8] against one combined search; no difference is shown.
+
+**What it cost.** Mean prompt tokens per run were 4,772, 3,288 and 4,589, with 182, 183 and 185 output tokens. The 300 runs took 10.4 hours. Runs ended without an answer 42, 6 and 5 times, mostly by repeating an identical call (37, 5 and 5). Two runs crashed: a grep run whose reply passed the 1,024-token limit, as once on Flask, and a search_code run that timed out while the laptop was in standby (below).
+
+### A run that crashed in standby counts as a wrong answer
+
+**Choice:** The search_code run on question 733309affa crashed with a timeout and counts as a wrong answer, as the frozen rules say for any crash. Mahad chose this.
+
+**Why:** Windows' System log shows the laptop in standby from 00:50:22 to 02:55:13 (Kernel-Power events 506 and 507, local time). The run started at 00:50:12. Its first reply took 121 s for 40 tokens, while the two replies of the same question's grep run, just before, took 6.8 and 9.6 s, and its next request passed the 900 s limit. The cause was the laptop, not the agent, but counting it can only lower our score, by at most one question on one setup. The same question's run with both tools also spanned the standby. It submitted an answer, but took 6,420 s, which raises that setup's mean time to 167.2 s from 104.1 s for the other 99 runs (computed from the file's per-run times); its 95th percentile, 164.4 s, is barely touched.
+
+**Rejected:** Rerunning, once each, every run that overlapped the standby window, picked by time and not by score, and reporting both results.
+
+**Would change our mind:** Nothing for this run. A future long run should keep the laptop awake (see `docs/later.md`).
+
+### CI runs lint and unit tests, and fails a database test instead of skipping it
+
+**Choice:** GitHub Actions runs `ruff check`, `ruff format --check` and `pytest` on every push and pull request, with Postgres and pgvector as a service. On CI, where GitHub sets `CI=true`, the `db` fixture raises instead of skipping when it can't connect. The embedding tests still skip, because the model isn't downloaded there.
+
+**Why:** Stage 2's entry on database tests asked for it: on CI, a skip would hide a broken database service. The model is 523 MB, and the plan asks for no download in CI.
+
+**Rejected:** Skipping database tests on CI too, or downloading the model in CI.
+
+**Would change our mind:** A smaller embedding model that a test could download quickly, or CI caching the model.

@@ -73,10 +73,14 @@ def db():
     """A connection to the local Postgres, with empty tables in a throwaway schema.
 
     Skips the test if Postgres isn't running (start it with `docker compose up -d`).
+    On CI, where GitHub sets CI=true and Postgres runs as a service, it fails
+    instead, so a broken database can't hide behind a skip.
     """
     try:
         conn = psycopg.connect(store.DATABASE_URL, autocommit=True, connect_timeout=3)
     except psycopg.OperationalError:
+        if os.environ.get("CI"):
+            raise
         pytest.skip("Postgres isn't running; start it with: docker compose up -d")
     schema = f"test_{uuid.uuid4().hex}"
     conn.execute(f"CREATE SCHEMA {schema}")

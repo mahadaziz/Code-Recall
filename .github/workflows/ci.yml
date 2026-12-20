@@ -1,0 +1,34 @@
+# Lint and unit tests on every push and pull request. No embedding model is
+# downloaded: the embedding tests skip when the model isn't on disk. Postgres runs
+# as a service, and on CI a database test fails instead of skipping (GitHub sets
+# CI=true), so a broken database can't hide behind a skip.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg19-trixie
+        env:
+          POSTGRES_USER: code_recall
+          POSTGRES_PASSWORD: code_recall
+          POSTGRES_DB: code_recall
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U code_recall"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q -rs

@@ -170,4 +170,4 @@ Test in memory with `async with Client(mcp) as client:` (`from mcp import Client
 - [x] 6. Agent
 - [ ] 7. Final score and release
 
-**Current stage:** 7, in progress. Settings are frozen in the commit tagged `frozen-v1` (listed in `docs/decisions.md`, stage 7). Nothing under `src/`, `evals/*.py`, the Modelfile, `pyproject.toml` or `uv.lock` changes until the Scrapy results are recorded. **Next action:** follow the order in that decision: rerun Flask search, build the Scrapy test set, project embedding time, score search, then the agent sample.
+**Current stage:** 7, in progress. Settings were frozen in the commit tagged `frozen-v1`; the Scrapy search and agent results are recorded (`docs/decisions.md`, stage 7). README and CI are written. **Next action:** check that a fresh clone works by following the README alone, then the stage review.
